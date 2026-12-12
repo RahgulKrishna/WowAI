@@ -5,10 +5,8 @@ namespace TimeWindow.Core;
 /// <summary>All the app's content: the books and their stories, read from stories.json.</summary>
 public sealed record Catalog(IReadOnlyList<string> Books, IReadOnlyList<Story> Stories)
 {
-    private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
-
     public static Catalog Parse(string json) =>
-        JsonSerializer.Deserialize<Catalog>(json, Options) ?? throw new InvalidDataException("stories.json is empty");
+        JsonSerializer.Deserialize(json, CoreJson.Default.Catalog) ?? throw new InvalidDataException("stories.json is empty");
 
     public Story Story(int number) => Stories.First(s => s.Number == number);
 

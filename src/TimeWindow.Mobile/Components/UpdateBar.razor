@@ -1,0 +1,130 @@
+@implements IDisposable
+@inject AppUpdates Updates
+
+@* Offers a newer WOW AI from GitHub Releases at the top of the screen (as in Enso). Update downloads it while the
+   app stays usable, then opens Android's installer, which installs it over this app: stars and progress stay. *@
+@if (_release is not null && !_closed)
+{
+    <div class="update-bar" role="status">
+        <div class="grow">
+            <b>@Title</b>
+            <small>@Detail</small>
+        </div>
+        @if (_stage is UpdateStage.Ready or UpdateStage.Failed or UpdateStage.NoSpace)
+        {
+            <button type="button" class="btn by" @onclick="InstallAsync">@(_stage == UpdateStage.Ready ? "Update" : "Try again")</button>
+            <button type="button" class="later" @onclick="() => _closed = true" aria-label="Later">Later</button>
+        }
+        else if (_stage == UpdateStage.Downloaded)
+        {
+            <button type="button" class="btn by" @onclick="InstallAsync">Install</button>
+        }
+    </div>
+}
+
+@code {
+    private readonly CancellationTokenSource _stop = new();
+    private AppRelease? _release;
+    private UpdateStage _stage;
+    private int _percent;
+    private string? _downloaded;
+    private bool _closed; // until the app opens next time, or a newer version comes out
+
+    private string Title => _stage switch
+    {
+        UpdateStage.Downloading => $"Downloading… {_percent}%",
+        UpdateStage.Downloaded => "Ready to install",
+        UpdateStage.Failed => "The update didn't download",
+        UpdateStage.NoSpace => "The phone is full",
+        _ => "A new WOW AI is ready",
+    };
+
+    private string Detail => _stage switch
+    {
+        UpdateStage.NoSpace => "Free some space, then try again.",
+        UpdateStage.Failed => "Check the internet, then try again.",
+        _ => $"Version {_release?.Version}. Stars and progress stay.",
+    };
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+        await CheckAsync();
+        _ = KeepCheckingAsync();
+    }
+
+    /// <summary>The app can stay open in the background for days, so look again every few hours.</summary>
+    private async Task KeepCheckingAsync()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromHours(4));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(_stop.Token))
+                await CheckAsync();
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private async Task CheckAsync()
+    {
+        if (_stage == UpdateStage.Downloading)
+            return;
+        AppRelease? newer;
+        try
+        {
+            newer = await Updates.CheckAsync(_stop.Token);
+        }
+        catch (Exception)
+        {
+            return; // never let the update check take the app down
+        }
+        if (newer is not null && newer.Code != _release?.Code)
+        {
+            _release = newer;
+            _stage = UpdateStage.Ready;
+            _downloaded = null;
+            _closed = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task InstallAsync()
+    {
+        try
+        {
+            if (_downloaded is null || !File.Exists(_downloaded))
+            {
+                _stage = UpdateStage.Downloading;
+                _percent = 0;
+                var progress = new Progress<double>(p =>
+                {
+                    var now = (int)(p * 100);
+                    if (now == _percent)
+                        return;
+                    _percent = now;
+                    _ = InvokeAsync(StateHasChanged);
+                });
+                _downloaded = await Updates.DownloadAsync(_release!, progress, _stop.Token);
+            }
+            _stage = UpdateStage.Downloaded;
+            StateHasChanged();
+            await Updates.OpenInstallerAsync(_downloaded, _release!.Code);
+        }
+        catch (Exception e) when (!_stop.IsCancellationRequested)
+        {
+            _stage = e is NotEnoughSpaceException || e.Message.Contains("space", StringComparison.OrdinalIgnoreCase)
+                ? UpdateStage.NoSpace
+                : UpdateStage.Failed;
+            _downloaded = null;
+        }
+    }
+
+    public void Dispose()
+    {
+        _stop.Cancel();
+        _stop.Dispose();
+    }
+}

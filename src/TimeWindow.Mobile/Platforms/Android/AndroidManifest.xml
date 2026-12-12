@@ -2,9 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round"
                  android:supportsRtl="true" android:label="WOW AI" />
-    <!-- The app makes no network calls (offline only). Android's web view still needs this permission to show the
-         app's own built-in pages, as in every Blazor Hybrid app. -->
+    <!-- The only network call is the update check (GitHub Releases); the stories and progress stay on the phone.
+         The web view also needs this permission to show the app's own built-in pages. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- the Update notice hands new versions (from GitHub Releases) to Android's installer -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- the phone's speech engine, for Sunny's voice -->
     <queries>
         <intent>

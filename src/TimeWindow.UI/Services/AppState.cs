@@ -30,13 +30,13 @@ public sealed class AppState(IJSRuntime js)
         var json = await js.InvokeAsync<string?>("tw.load", Key);
         if (!string.IsNullOrEmpty(json))
         {
-            try { Progress = JsonSerializer.Deserialize<Progress>(json) ?? new(); }
+            try { Progress = JsonSerializer.Deserialize(json, CoreJson.Default.Progress) ?? new(); }
             catch (JsonException) { Progress = new(); } // an old or broken save: start again rather than crash
         }
         _loaded = true;
     }
 
-    public Task SaveAsync() => js.InvokeVoidAsync("tw.save", Key, JsonSerializer.Serialize(Progress)).AsTask();
+    public Task SaveAsync() => js.InvokeVoidAsync("tw.save", Key, JsonSerializer.Serialize(Progress, CoreJson.Default.Progress)).AsTask();
 
     public async Task ResetAsync()
     {

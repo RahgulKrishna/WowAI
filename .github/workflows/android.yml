@@ -1,13 +1,15 @@
 name: Android
 
-# Builds the WOW AI Android app (src/TimeWindow.Mobile) into an APK you can install on a phone.
-# Download it from the run page: Artifacts → wow-ai-android.
+# Builds the WOW AI Android app (src/TimeWindow.Mobile), tests it on an emulator and, when it passes, publishes it as
+# a GitHub Release. Phones with WOW AI see "A new WOW AI is ready" and update in place (like Enso).
+# First install: https://github.com/RahgulKrishna/WowAI/releases/latest/download/WowAI.apk
 on:
   push:
     branches: [main]
     paths:
       - 'src/**'
       - '.github/workflows/android.yml'
+      - 'scripts/android/**'
   workflow_dispatch:
 
 concurrency:
@@ -18,8 +20,10 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    permissions:
-      contents: write # to put the APK on the Releases page
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
+      code: ${{ steps.version.outputs.code }}
+      name: ${{ steps.version.outputs.name }}
     steps:
       - uses: actions/checkout@v5
 
@@ -35,28 +39,51 @@ jobs:
       - name: Install the .NET Android tools
         run: dotnet workload install maui-android
 
-      # Optional: the app's own key (repo secrets TW_KEYSTORE, base64, and TW_KEYSTORE_PASSWORD), so every build has the
-      # same signature and updates install over the old app. Without it the APK still installs, with a throwaway key.
+      # Every build gets a higher version number by itself (this workflow's run number), so every push to main is an
+      # update phones can install. Version "0.1.<n>" is what people see; <n> is what Android compares.
+      - name: Number this version
+        id: version
+        run: |
+          code=$((100 + ${{ github.run_number }}))
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "name=0.1.$code" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Version::0.1.$code"
+
+      # The WOW AI key (repo secrets TW_KEYSTORE, base64, and TW_KEYSTORE_PASSWORD; the files are in
+      # Documents\WOW AI signing key on the owner's PC): every build gets the same signature, so updates install over
+      # the old app and keep the child's stars.
       - name: Use the WOW AI signing key
+        id: key
         env:
           KEYSTORE: ${{ secrets.TW_KEYSTORE }}
           TW_KEYSTORE_PASSWORD: ${{ secrets.TW_KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE" ]; then
-            echo "::warning title=Throwaway key::Add the TW_KEYSTORE secrets so new versions install over old ones."
+            echo "::warning title=Not signed with the WOW AI key::Add the TW_KEYSTORE and TW_KEYSTORE_PASSWORD secrets (see Documents\WOW AI signing key\HOW TO USE.txt). Until then nothing is released and phones get no updates."
             exit 0
           fi
-          printf '%s' "$KEYSTORE" | tr -d '[:space:]' | base64 -d -i > "$RUNNER_TEMP/tw.keystore"
-          echo "SIGNING=-p:AndroidKeyStore=true -p:AndroidSigningKeyStore=$RUNNER_TEMP/tw.keystore -p:AndroidSigningKeyAlias=wowai -p:AndroidSigningKeyPass=env:TW_KEYSTORE_PASSWORD -p:AndroidSigningStorePass=env:TW_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          # pasted secrets can carry spaces or Windows line ends
+          printf '%s' "$KEYSTORE" | tr -d '[:space:]' | base64 -d -i > "$RUNNER_TEMP/wowai.keystore" || {
+            echo "::error title=TW_KEYSTORE isn't valid::Paste the whole of keystore-base64.txt again."; exit 1; }
+          sha1=$(keytool -list -v -keystore "$RUNNER_TEMP/wowai.keystore" -storepass "$TW_KEYSTORE_PASSWORD" -alias wowai 2>&1 | grep -m1 'SHA1:' | sed 's/.*SHA1: //' || true)
+          if [ -z "$sha1" ]; then
+            echo "::error title=Key and password don't match::Check that TW_KEYSTORE_PASSWORD is exactly the text in password.txt, and TW_KEYSTORE the whole of keystore-base64.txt."
+            exit 1
+          fi
+          echo "::notice title=WOW AI key::SHA-1 $sha1"
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+          echo "SIGNING=-p:AndroidKeyStore=true -p:AndroidSigningKeyStore=$RUNNER_TEMP/wowai.keystore -p:AndroidSigningKeyAlias=wowai -p:AndroidSigningKeyPass=env:TW_KEYSTORE_PASSWORD -p:AndroidSigningStorePass=env:TW_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Build the APK
         env:
           TW_KEYSTORE_PASSWORD: ${{ secrets.TW_KEYSTORE_PASSWORD }}
         run: |
           set -o pipefail
-          dotnet publish src/TimeWindow.Mobile -f net10.0-android -c Release -o apk -p:AndroidSdkDirectory="$ANDROID_HOME" $SIGNING 2>&1 | tee build.log || {
+          dotnet publish src/TimeWindow.Mobile -f net10.0-android -c Release -o apk -p:AndroidSdkDirectory="$ANDROID_HOME" \
+            -p:ApplicationVersion=${{ steps.version.outputs.code }} -p:ApplicationDisplayVersion=${{ steps.version.outputs.name }} \
+            $SIGNING 2>&1 | tee build.log || {
             # put the errors where they can be read without opening the log
-            grep -iE "error|exception|failed" build.log | grep -v "warning" | awk '!seen[$0]++' | head -25 \
+            grep -iE "error|exception|failed|duplicate|multiple times" build.log | grep -v "warning" | grep -vE "[[:space:]]at [a-z]" | awk '!seen[$0]++' | head -25 \
               | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | sed 's/^/::error title=Build errors::/'
             echo
             exit 1
@@ -64,10 +91,9 @@ jobs:
 
       - name: Keep only the installable APK
         run: |
-          ls -la apk
           mkdir -p out
           cp "$(ls apk/*-Signed.apk | head -1)" out/WowAI.apk
-          echo "::notice title=APK ready::Download 'wow-ai-android' from this run's Artifacts, unzip it, and open WowAI.apk on the phone."
+          ls -la out
 
       - uses: actions/upload-artifact@v5
         with:
@@ -75,25 +101,15 @@ jobs:
           path: out/WowAI.apk
           if-no-files-found: error
 
-      # The APK also goes on the repo's Releases page as a DRAFT: only the owner (signed in) can see and download it,
-      # the public can't. Older drafts are removed so there is always exactly one: the newest build.
-      - name: Put the APK on the Releases page (private draft)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft) | .id' \
-            | while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done
-          gh release create "apk-${GITHUB_SHA::7}" out/WowAI.apk --repo "$GITHUB_REPOSITORY" --draft \
-            --title "WOW AI app (newest build)" \
-            --notes "Tap **WowAI.apk** below on your Android phone to download it, then open it to install. Built from ${GITHUB_SHA::7}."
-          echo "::notice title=APK on Releases::Open the repo's Releases page (signed in) and tap WowAI.apk."
-
-  # Installs the APK on an Android emulator, opens it and takes a screenshot of the first screen.
+  # Installs the APK on an Android emulator and plays through first use (scripts/android/smoke.py).
+  # Each step's screen text and the app's errors show in this run's annotations and summary.
   emulator:
     needs: apk
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v5
+
       - uses: actions/download-artifact@v5
         with:
           name: wow-ai-android
@@ -105,7 +121,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Open the app on an emulator
+      - name: Open the app and play through first use
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -113,23 +129,40 @@ jobs:
           target: google_apis
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: |
-            adb install -r out/WowAI.apk
-            adb shell pm clear com.rahgulkrishna.wowai || true
-            adb shell monkey -p com.rahgulkrishna.wowai -c android.intent.category.LAUNCHER 1
-            sleep 40
-            adb exec-out screencap -p > first-screen.png
-            adb logcat -d > logcat.txt
-            grep -iE "wowai|blazor|chromium|AndroidRuntime|FATAL" logcat.txt | tail -80 || true
-            adb shell pidof com.rahgulkrishna.wowai || { echo "::error title=App closed::WOW AI was not running 40 seconds after opening."; exit 1; }
-            echo "::notice title=App log::$(grep -oE 'wowai:[a-z]+' logcat.txt | sort -u | tr '\n' ' ') chromium lines: $(grep -c chromium logcat.txt)"
-            grep -q "wowai:ready" logcat.txt || { echo "::error title=Stuck on the loading screen::WOW AI opened but never drew its first screen. See first-screen.png and the log above."; exit 1; }
+          script: python3 scripts/android/smoke.py out/WowAI.apk
 
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: first-screen
-          path: |
-            first-screen.png
-            logcat.txt
+          name: emulator-screens
+          path: shots
           if-no-files-found: ignore
+
+  # Publishes the tested APK as the latest GitHub Release (v0.1.<n>). The app checks the latest release and offers
+  # it as an update. Only builds signed with the WOW AI key, and only after the emulator test passed.
+  release:
+    needs: [apk, emulator]
+    if: github.ref == 'refs/heads/main' && needs.apk.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: wow-ai-android
+          path: out
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          tag="v${{ needs.apk.outputs.name }}"
+          # drafts from earlier test builds are no longer needed
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft) | .id' \
+            | while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done
+          # what's new: the commit's first line
+          printf -- '- %s\n' "$(printf '%s' "$MESSAGE" | head -1)" > notes.md
+          gh release create "$tag" out/WowAI.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "WOW AI ${{ needs.apk.outputs.name }}" --notes-file notes.md --latest
+          echo "::notice title=Released $tag::Phones with WOW AI get the Update notice. Download: https://github.com/$GITHUB_REPOSITORY/releases/latest/download/WowAI.apk"

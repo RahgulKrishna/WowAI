@@ -108,6 +108,12 @@ Built like Ensō: .NET 10 MAUI Blazor Hybrid. Every screen is written once in Ra
 Works now: welcome (age and name), home, books, all 25 stories playable (every age mode), time-travel, the 4 question types, stars, museum, rewards, Me, the grown-ups area, progress saved on the device, Sunny's voice.
 Not yet: music and sound effects, photos for most stages (they need permission to download), the Lexend font (needs permission), Little mode questions as pictures.
 
+**Phone app and updates (2026-12-13), the same way as Enso.**
+- Every push to main builds the APK, tests it on an emulator (`scripts/android/smoke.py`: welcome → age → name → home → Story 1), and, if it passes and is signed with the WOW AI key, publishes it as the latest GitHub Release `v0.1.<n>`.
+- The app checks GitHub Releases when it opens (and every 4 hours) and shows "A new WOW AI is ready" → Update. It installs over the old app; stars stay. This update check is the app's only network call.
+- First install: https://github.com/RahgulKrishna/WowAI/releases/latest/download/WowAI.apk
+- Signing key: `C:\Users\HP\Documents\WOW AI signing key\` (never in the repo). GitHub needs the secrets TW_KEYSTORE and TW_KEYSTORE_PASSWORD from that folder; without them nothing is released.
+
 ## 4. Pending, in order
 
 1. **Teacher fox:** the owner picks a route (section 2). If they choose the prompts route, they generate the images and save them in `prototype/img/teacher/fox/`. Then:

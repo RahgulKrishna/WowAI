@@ -1,6 +1,6 @@
 name: Android
 
-# Builds the Time Window Android app (src/TimeWindow.Mobile) into an APK you can install on a phone.
+# Builds the WOW AI Android app (src/TimeWindow.Mobile) into an APK you can install on a phone.
 # Download it from the run page: Artifacts → wow-ai-android.
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
 
       # Optional: the app's own key (repo secrets TW_KEYSTORE, base64, and TW_KEYSTORE_PASSWORD), so every build has the
       # same signature and updates install over the old app. Without it the APK still installs, with a throwaway key.
-      - name: Use the Time Window signing key
+      - name: Use the WOW AI signing key
         env:
           KEYSTORE: ${{ secrets.TW_KEYSTORE }}
           TW_KEYSTORE_PASSWORD: ${{ secrets.TW_KEYSTORE_PASSWORD }}
@@ -45,7 +45,7 @@ jobs:
             exit 0
           fi
           printf '%s' "$KEYSTORE" | tr -d '[:space:]' | base64 -d -i > "$RUNNER_TEMP/tw.keystore"
-          echo "SIGNING=-p:AndroidKeyStore=true -p:AndroidSigningKeyStore=$RUNNER_TEMP/tw.keystore -p:AndroidSigningKeyAlias=timewindow -p:AndroidSigningKeyPass=env:TW_KEYSTORE_PASSWORD -p:AndroidSigningStorePass=env:TW_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "SIGNING=-p:AndroidKeyStore=true -p:AndroidSigningKeyStore=$RUNNER_TEMP/tw.keystore -p:AndroidSigningKeyAlias=wowai -p:AndroidSigningKeyPass=env:TW_KEYSTORE_PASSWORD -p:AndroidSigningStorePass=env:TW_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Build the APK
         env:
@@ -100,11 +100,11 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: |
             adb install -r out/WowAI.apk
-            adb shell monkey -p com.rahgulkrishna.timewindow -c android.intent.category.LAUNCHER 1
+            adb shell monkey -p com.rahgulkrishna.wowai -c android.intent.category.LAUNCHER 1
             sleep 25
             adb exec-out screencap -p > first-screen.png
-            adb logcat -d | grep -iE "timewindow|blazor|AndroidRuntime|FATAL" | tail -60 || true
-            adb shell pidof com.rahgulkrishna.timewindow || { echo "::error title=App closed::Time Window was not running 25 seconds after opening."; exit 1; }
+            adb logcat -d | grep -iE "wowai|blazor|AndroidRuntime|FATAL" | tail -60 || true
+            adb shell pidof com.rahgulkrishna.wowai || { echo "::error title=App closed::WOW AI was not running 25 seconds after opening."; exit 1; }
 
       - uses: actions/upload-artifact@v5
         if: always()

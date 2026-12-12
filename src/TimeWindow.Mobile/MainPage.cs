@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Components.WebView.Maui;
 
 namespace TimeWindow.Mobile;
 
-/// <summary>The whole app is the Time Window Razor UI, shown full screen in a BlazorWebView.</summary>
+/// <summary>The whole app is the WOW AI Razor UI, shown full screen in a BlazorWebView.</summary>
 public sealed class MainPage : ContentPage
 {
     public MainPage()

@@ -95,6 +95,8 @@ Then open http://localhost:5077.
 
 ## 3a. The app code (Milestone 1, built 2026-12-12)
 
+The app is named **WOW AI** (tagline "World of Wonders"; Android id com.rahgulkrishna.wowai), chosen by the owner on 2026-12-13. The code projects keep the old TimeWindow.* names inside; only what people see was renamed. GitHub: RahgulKrishna/WowAI.
+
 Built like Ensō: .NET 10 MAUI Blazor Hybrid. Every screen is written once in Razor and shown both in a browser (for building) and in the Android app.
 
 - `src/TimeWindow.Core`: stories, questions, age plans, progress, stars and badges (no UI).

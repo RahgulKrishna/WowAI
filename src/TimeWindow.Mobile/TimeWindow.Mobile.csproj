@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <!--
-    Time Window for Android: a .NET MAUI Blazor Hybrid app, like Ensō. It shows the same Razor screens as the browser
+    WOW AI for Android: a .NET MAUI Blazor Hybrid app, like Ensō. It shows the same Razor screens as the browser
     preview (TimeWindow.UI) inside the app, so every screen is written once. Built by .github/workflows/android.yml.
     Not in TimeWindow.slnx, so the browser build and the tests don't need the Android tools.
   -->
@@ -17,8 +17,8 @@
     <!-- platform SDK warnings shouldn't stop the app from building -->
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
 
-    <ApplicationTitle>Time Window</ApplicationTitle>
-    <ApplicationId>com.rahgulkrishna.timewindow</ApplicationId>
+    <ApplicationTitle>WOW AI</ApplicationTitle>
+    <ApplicationId>com.rahgulkrishna.wowai</ApplicationId>
     <ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 

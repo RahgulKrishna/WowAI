@@ -131,6 +131,18 @@ def app_errors() -> str:
 
 def diagnose() -> None:
     """Why a screen couldn't be read: is the app running, what's in front, what the screen reader said, the app's log."""
+    devices = subprocess.run(["adb", "devices"], capture_output=True, text=True).stdout.strip().replace("\n", " ; ")
+    echo = subprocess.run(["adb", "shell", "echo", "alive"], capture_output=True, text=True)
+    annotate("warning", "Emulator", f"adb devices: {devices}\nshell echo: {echo.stdout.strip()} {echo.stderr.strip()}")
+    # the log recorded on this machine from launch, so it survives the emulator going away
+    try:
+        lines = open(f"{SHOTS}/logcat.txt", encoding="utf-8", errors="replace").read().splitlines()
+    except OSError:
+        lines = []
+    key = [l for l in lines if re.search(r"FATAL|AndroidRuntime|DEBUG|crash|Crash|ANR|chromium|CONSOLE|WowAI|monodroid|"
+                                         r"mono-rt|DOTNET|wowai|libc|lowmemory|Kill|died|tombstone", l)]
+    annotate("warning", "Log before it stopped", "\n".join(key[-45:]) or "(nothing)")
+    annotate("warning", "Last log lines", "\n".join(lines[-25:]) or "(nothing)")
     pid = adb("shell", "pidof", PKG).strip()
     focus = [line.strip() for line in adb("shell", "dumpsys", "window").splitlines() if "mCurrentFocus" in line][:1]
     ready = [line for line in adb("logcat", "-d", "-s", "WowAI:I", timeout=60).splitlines() if "ready" in line][:1]
@@ -161,6 +173,8 @@ except Exception as e:  # say why in the annotations, not only in the log
     annotate("error", "Could not install the APK", str(e))
     sys.exit(1)
 adb("logcat", "-c")
+recorder = subprocess.Popen(["adb", "logcat", "-v", "brief"], stdout=open(f"{SHOTS}/logcat.txt", "w"),
+                            stderr=subprocess.STDOUT)
 
 started = time.time()
 adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")

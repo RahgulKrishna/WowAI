@@ -128,6 +128,7 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
+          ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: python3 scripts/android/smoke.py out/WowAI.apk
 
@@ -137,6 +138,29 @@ jobs:
           name: emulator-screens
           path: shots
           if-no-files-found: ignore
+
+  # Every build, straight after it's made: a test copy at a fixed public link (no sign-in, no zip), so it can be tried
+  # on a real phone even while the emulator check runs or fails. A pre-release, so the app's Update notice ignores it.
+  test-build:
+    needs: apk
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: wow-ai-android
+          path: out
+
+      - name: Put the APK at the test link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete test --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes 2>/dev/null || true
+          gh release create test out/WowAI.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "WOW AI test build ${{ needs.apk.outputs.name }}" --notes "Newest build, for trying on a phone. Not checked on the emulator yet."
+          echo "::notice title=Test APK::https://github.com/$GITHUB_REPOSITORY/releases/download/test/WowAI.apk"
 
   # Publishes the tested APK as the latest GitHub Release (v0.1.<n>). The app checks the latest release and offers
   # it as an update. Only builds signed with the WOW AI key, and only after the emulator test passed.

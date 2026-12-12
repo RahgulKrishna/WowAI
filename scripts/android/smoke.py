@@ -35,9 +35,14 @@ def adb(*args: str, check: bool = False, timeout: int = 60) -> str:
     return r.stdout
 
 
+last_dump = ""
+
+
 def screen() -> str:
-    """The current screen as uiautomator XML ('' if the dump failed, e.g. while the screen is changing)."""
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", timeout=30)
+    """The current screen as uiautomator XML ('' if the dump failed, e.g. while the screen keeps moving)."""
+    global last_dump
+    adb("shell", "rm", "-f", "/sdcard/ui.xml")
+    last_dump = adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", timeout=30).strip()
     return adb("shell", "cat", "/sdcard/ui.xml", timeout=30)
 
 
@@ -124,7 +129,20 @@ def app_errors() -> str:
     return "\n".join(keep[-80:])
 
 
+def diagnose() -> None:
+    """Why a screen couldn't be read: is the app running, what's in front, what the screen reader said, the app's log."""
+    pid = adb("shell", "pidof", PKG).strip()
+    focus = [line.strip() for line in adb("shell", "dumpsys", "window").splitlines() if "mCurrentFocus" in line][:1]
+    ready = [line for line in adb("logcat", "-d", "-s", "WowAI:I", timeout=60).splitlines() if "ready" in line][:1]
+    tail = adb("logcat", "-d", "-v", "brief", "--pid", pid, timeout=60).splitlines()[-40:] if pid else []
+    annotate("warning", "Why", f"App process: {pid or 'NOT RUNNING'}\nIn front: {' '.join(focus) or '?'}\n"
+             f"Screen reader said: {last_dump or '(nothing)'}\nApp says: {' '.join(ready) or '(no ready line)'}\n\n"
+             + "\n".join(tail))
+
+
 def finish() -> None:
+    if failures:
+        diagnose()
     errors = app_errors()
     if errors:
         annotate("warning" if not failures else "error", "App log", errors)

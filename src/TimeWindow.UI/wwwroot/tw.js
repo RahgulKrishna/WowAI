@@ -55,6 +55,7 @@ window.Mascot = (() => {
   /* never still: blinks, glances, and now and then a surprise reaction */
   function live(el, moods = MOODS) {
     if (el._alive) return; el._alive = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // the phone asks for no motion: Sunny keeps still
     const loop = (fn, a, b) => { const t = () => { fn(); setTimeout(t, rnd(a, b)); }; setTimeout(t, rnd(a, b)); };
     loop(() => blink(el), 2200, 5000);
     loop(() => { if (Date.now() - pointerAt > 2500) look(el, rnd(-1, 1), rnd(-.8, .8)); }, 900, 2400);

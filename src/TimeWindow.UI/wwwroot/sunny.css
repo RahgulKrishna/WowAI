@@ -101,4 +101,4 @@
 @keyframes sunNod{50%{transform:translate(-50%,calc(-50% + 3em)) rotate(-4deg)}}
 @keyframes sunTalk{from{height:5em}to{height:14em}}
 @keyframes sunGlow{50%{filter:brightness(1.06) saturate(1.05)}}
-@media (prefers-reduced-motion:reduce){.sun *,.sun .sbg::before{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.sun,.sun *,.sun *::before,.sun *::after{animation:none!important;transition:none!important}}

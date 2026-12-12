@@ -23,6 +23,15 @@
 @code {
     private ErrorBoundary? _boundary;
 
+    // the Android build check (scripts/android/smoke.py) reads this line from the phone's log
+    protected override void OnAfterRender(bool firstRender)
+    {
+#if ANDROID
+        if (firstRender)
+            Android.Util.Log.Info("WowAI", "ready: first screen drawn");
+#endif
+    }
+
     private void Recover()
     {
         _boundary?.Recover();

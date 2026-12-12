@@ -115,15 +115,21 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: |
             adb install -r out/WowAI.apk
+            adb shell pm clear com.rahgulkrishna.wowai || true
             adb shell monkey -p com.rahgulkrishna.wowai -c android.intent.category.LAUNCHER 1
-            sleep 25
+            sleep 40
             adb exec-out screencap -p > first-screen.png
-            adb logcat -d | grep -iE "wowai|blazor|AndroidRuntime|FATAL" | tail -60 || true
-            adb shell pidof com.rahgulkrishna.wowai || { echo "::error title=App closed::WOW AI was not running 25 seconds after opening."; exit 1; }
+            adb logcat -d > logcat.txt
+            grep -iE "wowai|blazor|chromium|AndroidRuntime|FATAL" logcat.txt | tail -80 || true
+            adb shell pidof com.rahgulkrishna.wowai || { echo "::error title=App closed::WOW AI was not running 40 seconds after opening."; exit 1; }
+            echo "::notice title=App log::$(grep -oE 'wowai:[a-z]+' logcat.txt | sort -u | tr '\n' ' ') chromium lines: $(grep -c chromium logcat.txt)"
+            grep -q "wowai:ready" logcat.txt || { echo "::error title=Stuck on the loading screen::WOW AI opened but never drew its first screen. See first-screen.png and the log above."; exit 1; }
 
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: first-screen
-          path: first-screen.png
+          path: |
+            first-screen.png
+            logcat.txt
           if-no-files-found: ignore

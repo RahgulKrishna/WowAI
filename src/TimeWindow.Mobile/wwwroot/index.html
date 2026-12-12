@@ -15,7 +15,7 @@
     </style>
 </head>
 <body>
-    <div id="boot" class="boot">WOW&nbsp;<span style="color:#7B5CFF">AI</span></div>
+    <div id="boot" class="boot" role="status" aria-label="Loading WOW AI"><div>WOW <span style="color:#7B5CFF">AI</span></div></div>
     <div id="app"></div>
     <div id="blazor-error-ui">Something went wrong. <a href="." class="reload">Reload</a></div>
     <script>
@@ -24,10 +24,29 @@
             new MutationObserver(function (_, o) {
                 if (!app.firstElementChild) return;
                 o.disconnect(); boot.classList.add('out'); setTimeout(function () { boot.remove(); }, 450);
+                console.log('wowai:ready'); // the Android build check looks for this line
             }).observe(app, { childList: true });
         })();
     </script>
+    <script>
+        // If the app hasn't drawn after 20 s, say so on the loading screen, with any error, instead of hanging silently.
+        (function () {
+            var errors = [];
+            window.addEventListener('error', function (e) { errors.push(e.message || String(e)); });
+            window.addEventListener('unhandledrejection', function (e) { errors.push(String(e.reason && e.reason.message || e.reason)); });
+            setTimeout(function () {
+                var boot = document.getElementById('boot');
+                if (!boot || document.getElementById('app').firstElementChild) return;
+                var note = document.createElement('div');
+                note.style.cssText = 'margin-top:24px;max-width:300px;text-align:center;white-space:pre-wrap;font:500 14px Roboto,sans-serif';
+                note.textContent = 'WOW AI is taking too long to start.' + (errors.length ? '\n\n' + errors.join('\n') : '') + '\n\nClose the app and open it again.';
+                boot.firstElementChild.appendChild(note);
+                console.error('wowai:stuck ' + errors.join(' | '));
+            }, 20000);
+        })();
+    </script>
     <script src="_content/TimeWindow.UI/tw.js"></script>
-    <script src="_framework/blazor.webview.js"></script>
+    <!-- the app starts Blazor itself once the page and its message channel are ready (as in the MAUI template) -->
+    <script src="_framework/blazor.webview.js" autostart="false"></script>
 </body>
 </html>

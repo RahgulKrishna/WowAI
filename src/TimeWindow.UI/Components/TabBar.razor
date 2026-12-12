@@ -1,0 +1,13 @@
+<nav class="tabs">
+    @foreach (var (href, label, icon) in Tabs)
+    {
+        <NavLink href="@href" Match="@(href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)" ActiveClass="active">
+            <span><Icon Name="@icon" Size="22" /></span>@label
+        </NavLink>
+    }
+</nav>
+
+@code {
+    private static readonly (string, string, string)[] Tabs =
+        [("", "Learn", "book"), ("museum", "Museum", "museum"), ("rewards", "Rewards", "medal"), ("me", "Me", "me")];
+}

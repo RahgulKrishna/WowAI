@@ -1,0 +1,22 @@
+@* A stage's photo, or a calm placeholder that says which photo goes here (still to be found). *@
+<div class="photo @Class" style="@Style">
+    @if (Stage.Photo is { } src)
+    {
+        <img src="@Theme.Asset(src)" alt="@Stage.Title" class="@(Old ? "old" : null)" />
+    }
+    else
+    {
+        <div class="find"><Icon Name="camera" Size="30" />@if (Note) { <span>@Stage.Picture</span> }</div>
+    }
+    @ChildContent
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Stage Stage { get; set; } = default!;
+    [Parameter] public bool Old { get; set; } = true;
+    /// <summary>Say which photo goes here, when there isn't one yet.</summary>
+    [Parameter] public bool Note { get; set; } = true;
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public string? Style { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

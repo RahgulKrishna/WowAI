@@ -1,0 +1,48 @@
+@page "/"
+@inject AppState State
+@inject NavigationManager Nav
+
+@{
+    var p = State.Progress;
+    var c = State.Catalog;
+    var next = c.Story(p.Next(c));
+    var resumed = p.ResumeStory == next.Number;
+}
+<div class="hello row">
+    <Sunny Size="46" Mood="happy" />
+    <div class="grow"><small>@Theme.Greeting(DateTime.Now)</small><b>@(string.IsNullOrEmpty(p.Name) ? "Explorer" : p.Name)</b></div>
+    <span class="chip"><Star Size="17" /> @p.TotalStars</span>
+    <span class="chip" style="color:#D9822B"><Icon Name="sun" Color="#D9822B" Size="17" /> @p.Week(AppState.Today).Count(d => d)</span>
+</div>
+
+<a class="continue duo" style="--c:@Theme.BookColour(next.Book)" href="story/@next.Number">
+    @if (next.Cover is { } cover) { <img src="@Theme.Asset(cover)" alt="" /> }
+    <span><span class="chip" style="height:26px;font-size:12px;color:var(--ink)">Book @next.Book · Story @next.Number</span></span>
+    <div>
+        <h2>@next.Title</h2>
+        <p>@next.Question</p>
+        <div class="row">
+            <span class="btn by grow" style="min-height:46px;font-size:16px"><Icon Name="play" Size="15" /> @(resumed ? "Continue" : p.IsDone(next.Number) ? "Play again" : "Start")</span>
+            <span style="width:92px;font-size:12px;font-weight:600">@p.DoneCount of @c.Stories.Count stories<span class="bar" style="display:block;margin-top:4px"><i style="width:@(p.DoneCount * 100 / c.Stories.Count)%"></i></span></span>
+        </div>
+    </div>
+</a>
+
+<div class="sec-h"><b>My books</b><span>@p.DoneCount of @c.Stories.Count stories</span></div>
+<div class="shelf">
+    @for (var b = 1; b <= c.Books.Count; b++)
+    {
+        var book = b;
+        var first = c.InBook(book).First();
+        var open = p.IsUnlocked(first.Number);
+        var done = p.BookDone(c, book);
+        <a class="book @(open ? null : "locked")" href="@(open ? $"book/{book}" : null)">
+            <div class="duo" style="--c:@Theme.BookColour(book)">
+                @if (first.Cover is { } img) { <img src="@Theme.Asset(img)" alt="" /> }
+                <div class="row" style="justify-content:space-between"><span class="n">@book</span>@if (!open) { <Icon Name="lock" Color="#8E7F6C" Size="16" /> }</div>
+                @if (open) { <span class="bar"><i style="width:@(done * 20)%"></i></span> }
+            </div>
+            <div class="t">@c.BookTitle(book)</div>
+        </a>
+    }
+</div>

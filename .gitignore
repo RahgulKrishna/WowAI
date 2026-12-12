@@ -1,0 +1,17 @@
+# build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+out/
+apk/
+*.user
+*.binlog
+.vs/
+.vscode/*
+.idea/
+# local Claude Code settings and old session dumps
+.claude/
+session-transcript/
+# signing keys never go in the repository (they go in GitHub secrets)
+*.keystore
+*.jks

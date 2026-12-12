@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    Time Window for Android: a .NET MAUI Blazor Hybrid app, like Ensō. It shows the same Razor screens as the browser
+    preview (TimeWindow.UI) inside the app, so every screen is written once. Built by .github/workflows/android.yml.
+    Not in TimeWindow.slnx, so the browser build and the tests don't need the Android tools.
+  -->
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TimeWindow.Mobile</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCssItems>false</EnableDefaultCssItems>
+    <!-- platform SDK warnings shouldn't stop the app from building -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+
+    <ApplicationTitle>Time Window</ApplicationTitle>
+    <ApplicationId>com.rahgulkrishna.timewindow</ApplicationId>
+    <ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="0.7" Color="#FFC53D" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#FFC53D" BaseSize="160,160" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="$(MauiVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TimeWindow.UI\TimeWindow.UI.csproj" />
+    <ProjectReference Include="..\TimeWindow.Core\TimeWindow.Core.csproj" />
+  </ItemGroup>
+
+</Project>

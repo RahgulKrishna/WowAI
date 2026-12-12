@@ -1,0 +1,104 @@
+/* The guide: a glowing yellow orb with a face, lit from inside like a giant LED dome at night.
+   White eyes with pupils that look around and lids that droop, blink and squint; reactions are small and alive.
+   1em = 1% of the face size. Add data-plain for small sizes (no background). */
+.sun{position:relative;width:var(--s);height:var(--s);font-size:calc(var(--s) / 100);flex:none;
+  --lx:0;--ly:0;--lid:0%;--bc:#FFD84D;--ink:#2B1806;--skin:#FFD51F}
+.sun .sbg{position:absolute;inset:-42%;border-radius:50%;pointer-events:none}
+.sun .sbg::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--bc) 50%,#fff) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 34%,transparent 70%);mask:radial-gradient(circle,#000 34%,transparent 70%);opacity:.8;animation:sunSpin 50s linear infinite}
+.sun .sbg::after{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9) 28%,color-mix(in srgb,var(--bc) 65%,transparent) 48%,transparent 70%);transition:background .4s}
+.sun .pt{position:absolute;inset:-42%;pointer-events:none}
+.sun .pt span{position:absolute;width:15em;height:15em;margin:-7.5em 0 0 -7.5em;animation:sunPt 2.6s ease-in-out infinite}
+.sun .pt svg{width:100%;height:100%;display:block;overflow:visible}
+.sun[data-plain] .sbg,.sun[data-plain] .pt{display:none}
+
+/* the orb: an even, bright glow (not glossy plastic), shaded only at the rim, with a soft bloom of light around it */
+.sun .ball{position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 44% 38%,#FFF482 0,#FFE635 22%,#FFD61C 50%,#FDC40C 74%,#F2A600 94%,#E89400 100%);
+  box-shadow:inset -4em -6em 11em rgba(214,110,0,.30),inset 3em 4em 9em rgba(255,255,215,.40),
+    0 0 12em rgba(255,206,40,.6),0 0 38em rgba(255,186,0,.32),0 6em 12em rgba(120,60,0,.18);
+  animation:sunGlow 4.5s ease-in-out infinite}
+.sun .ball::before{content:"";position:absolute;left:22%;top:8%;width:40%;height:18%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));transform:rotate(-16deg)}
+/* very fine LED grain, only seen on big faces */
+.sun .ball::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.045;
+  background:radial-gradient(circle,#B36A00 0 32%,transparent 36%) 0 0/2.2em 2.2em}
+.sun[data-plain] .ball::after{display:none}
+
+.sun .face{position:absolute;left:50%;top:53%;width:66em;height:52em;
+  transform:translate(calc(-50% + var(--lx) * 6em),calc(-50% + var(--ly) * 5em));transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.sun .ck{position:absolute;top:30em;width:15em;height:8.5em;border-radius:50%;background:radial-gradient(closest-side,rgba(255,105,120,.5),transparent)}
+.sun .ck.l{left:0}.sun .ck.r{right:0}
+.sun .eye,.sun .brow,.sun .mouth{position:absolute;box-sizing:border-box;transition:all .22s ease}
+
+/* eyes: white, outlined, with a pupil (::before) and a lid of skin that closes from the top (::after) */
+.sun .eye{top:3em;width:23em;height:27.5em;border-radius:50%;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 62%,#FFFFFF 58%,#ECE5D8 100%);border:1.5em solid var(--ink)}
+.sun .eye.l{left:7em}.sun .eye.r{right:7em}
+.sun .eye::before{content:"";position:absolute;left:50%;top:52%;width:16.6em;height:19em;margin:-9.3em 0 0 -8.3em;border-radius:50%;
+  background:radial-gradient(circle at 31% 27%,#fff 0 19%,transparent 21%),radial-gradient(circle at 70% 70%,#fff 0 8%,transparent 10%),radial-gradient(circle at 50% 82%,#7A4518 0,#33190A 42%,#0C0501 74%);
+  transform:translate(calc(var(--lx) * 2.6em),calc(var(--ly) * 3.2em)) scale(var(--pup,1));transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.sun .eye::after{content:"";position:absolute;left:-12%;right:-12%;top:-1.5em;height:var(--lid);
+  background:linear-gradient(var(--skin) 70%,#FFCB10);border-bottom:1.5em solid var(--ink);transition:height .16s ease,transform .22s ease}
+.sun .brow{top:-4em;width:11em;height:2.6em;border-radius:3em;background:var(--ink);opacity:0}
+.sun .brow.l{left:12.5em}.sun .brow.r{right:12.5em}
+.sun .mouth{left:50%;top:35em;width:15em;height:7.5em;margin-left:-7.5em;border:2.8em solid var(--ink);border-top:0;border-radius:0 0 12em 12em}
+.sun.blink{--lid:104%!important}
+
+/* eyes that become shapes (smiling arcs, hearts, stars, squeezed shut) */
+.sun[data-m=laugh] .eye,.sun[data-m=wink] .eye.r,.sun[data-m=love] .eye,.sun[data-m=oops] .eye,.sun[data-m=excited] .eye{overflow:visible;background:transparent;border:0}
+.sun[data-m=laugh] .eye::before,.sun[data-m=laugh] .eye::after,.sun[data-m=wink] .eye.r::before,.sun[data-m=wink] .eye.r::after,
+.sun[data-m=love] .eye::after,.sun[data-m=oops] .eye::before,.sun[data-m=oops] .eye::after,
+.sun[data-m=excited] .eye::before,.sun[data-m=excited] .eye::after{display:none}
+.sun[data-m=laugh] .eye,.sun[data-m=wink] .eye.r{top:9em;height:11em;border:3.2em solid var(--ink);border-bottom:0;border-radius:12em 12em 0 0}
+.sun[data-m=laugh] .mouth,.sun[data-m=excited] .mouth,.sun.talk .mouth{border:0;width:24em;height:15em;margin-left:-12em;border-radius:3em 3em 14em 14em;
+  background:radial-gradient(ellipse 60% 45% at 50% 105%,#FF6F7D 0 70%,transparent 72%),#4A1A05;box-shadow:inset 0 3em 0 #fff}
+
+.sun[data-m=happy]{--bc:#FFD84D}
+.sun[data-m=happy] .mouth{width:21em;margin-left:-10.5em;height:10em}
+.sun[data-m=laugh]{--bc:#FFA94D}
+.sun[data-m=laugh] .face,.sun[data-m=excited] .face{animation:sunHop .5s ease-in-out infinite}
+.sun[data-m=wow]{--bc:#7FD3FF;--lid:0%;--pup:.78}
+.sun[data-m=wow] .eye{width:25em;height:30em;top:1.5em}
+.sun[data-m=wow] .eye::after{border-bottom-color:transparent}
+.sun[data-m=wow] .brow{opacity:1;top:-6.5em}
+.sun[data-m=wow] .mouth{width:11em;height:13em;margin-left:-5.5em;top:33em;border:0;border-radius:50%;background:#4A1A05}
+/* the unimpressed side-look: heavy lids, eyes slid to one side, one brow up */
+.sun[data-m=think]{--bc:#B9A7FF;--lid:42%;--lx:.95!important;--ly:.05!important}
+.sun[data-m=think] .brow{opacity:1}.sun[data-m=think] .brow.l{transform:translateY(2.5em) rotate(6deg)}.sun[data-m=think] .brow.r{transform:translateY(-1.5em) rotate(-10deg)}
+.sun[data-m=think] .mouth{width:12em;height:3em;margin-left:-2em;top:36em;border:0;background:var(--ink);border-radius:2em;transform:rotate(-6deg)}
+.sun[data-m=wink]{--bc:#FFD84D}
+.sun[data-m=wink] .mouth{width:24em;margin-left:-12em;transform:rotate(-5deg)}
+.sun[data-m=love]{--bc:#FF9EC4}
+.sun[data-m=love] .eye{width:18em;height:16em;top:6em;border-radius:0;background:linear-gradient(#FF5B78,#E8203F);clip-path:polygon(50% 100%,4% 52%,0 28%,8% 7%,27% 0,50% 16%,73% 0,92% 7%,100% 28%,96% 52%);animation:sunBeat .7s ease-in-out infinite}
+.sun[data-m=love] .eye::before{background:radial-gradient(circle at 30% 26%,#fff 0 13%,transparent 15%);transform:none;width:100%;height:100%;left:0;top:0;margin:0}
+.sun[data-m=love] .eye.l{left:11em}.sun[data-m=love] .eye.r{right:11em}
+/* drowsy: lids almost shut, eyes drifting down */
+.sun[data-m=sleepy]{--bc:#9DB6FF;--lid:80%;--lx:0!important;--ly:.5!important}
+.sun[data-m=sleepy] .mouth{width:8em;height:8em;margin-left:-4em;border:0;border-radius:50%;background:#4A1A05;top:35em}
+.sun[data-m=sleepy] .face{animation:sunNod 2.4s ease-in-out infinite}
+.sun[data-m=oops]{--bc:#FFC07A}
+.sun[data-m=oops] .eye{height:14em;top:8em;border-radius:0;background:var(--ink)}
+.sun[data-m=oops] .eye.l{clip-path:polygon(0 0,100% 50%,0 100%,0 76%,58% 50%,0 24%)}
+.sun[data-m=oops] .eye.r{clip-path:polygon(100% 0,0 50%,100% 100%,100% 76%,42% 50%,100% 24%)}
+.sun[data-m=oops] .mouth{border:0;width:24em;height:9em;margin-left:-12em;top:33em;border-radius:3em 3em 8em 8em;background:#fff;box-shadow:inset 0 0 0 2.4em var(--ink)}
+/* sad: lids slanting down to the outside, eyes looking down */
+.sun[data-m=sad]{--bc:#8EC5FF;--lid:34%;--ly:.6!important;--lx:0!important}
+.sun[data-m=sad] .eye.l::after{transform:rotate(-16deg);transform-origin:100% 0}
+.sun[data-m=sad] .eye.r::after{transform:rotate(16deg);transform-origin:0 0}
+.sun[data-m=sad] .brow{opacity:1}.sun[data-m=sad] .brow.l{transform:translateY(1em) rotate(-16deg)}.sun[data-m=sad] .brow.r{transform:translateY(1em) rotate(16deg)}
+.sun[data-m=sad] .mouth{width:16em;height:7em;margin-left:-8em;top:37em;border:3em solid var(--ink);border-bottom:0;border-radius:12em 12em 0 0}
+.sun[data-m=excited]{--bc:#FFE066}
+.sun[data-m=excited] .eye{width:20em;height:20em;top:3em;border-radius:0;background:linear-gradient(#FF9A1F,#F25A00);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}
+.sun[data-m=excited] .eye.l{left:10em}.sun[data-m=excited] .eye.r{right:10em}
+.sun.talk .mouth{width:19em;margin-left:-9.5em;animation:sunTalk .24s ease-in-out infinite alternate}
+
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+@keyframes sunPt{0%,100%{transform:translateY(0) scale(.9);opacity:.85}50%{transform:translateY(-6em) scale(1.08);opacity:1}}
+@keyframes sunHop{50%{margin-top:-4em}}
+@keyframes sunBeat{50%{transform:scale(1.14)}}
+@keyframes sunNod{50%{transform:translate(-50%,calc(-50% + 3em)) rotate(-4deg)}}
+@keyframes sunTalk{from{height:5em}to{height:14em}}
+@keyframes sunGlow{50%{filter:brightness(1.06) saturate(1.05)}}
+@media (prefers-reduced-motion:reduce){.sun *,.sun .sbg::before{animation:none!important;transition:none!important}}

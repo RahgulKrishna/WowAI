@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Window: pick the teacher</title>
+<link rel="stylesheet" href="duck.css">
+<link rel="stylesheet" href="fox.css">
+<style>
+  body { margin: 0; background: #FFF8EC; font-family: Andika, "Segoe UI", system-ui, sans-serif; color: #2B2118; padding: 24px; }
+  h1 { margin: 0 0 4px; font-size: 32px; } p.lead { margin: 0 0 20px; font-size: 19px; color: #6B5E52; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  .card { background: #FFF; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 4px 0 rgba(43,33,24,.12); }
+  .card h2 { margin: 0; font-size: 24px; }
+  .row { display: flex; gap: 8px; width: 100%; }
+  button, a.btn { font-family: inherit; flex: 1; height: 56px; border-radius: 28px; border: 3px solid #2B2118; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #2B2118; }
+  button { background: #FFF; } a.btn { background: #FFC83D; box-shadow: 0 4px 0 #E0A400; }
+  .moods { display: flex; gap: 6px; } .moods button { height: 40px; font-size: 15px; border-width: 2px; padding: 0 10px; }
+</style>
+</head>
+<body>
+<h1>Who should teach?</h1>
+<p class="lead">Tap <b>Hear me</b> to hear each teacher talk. Tap <b>Try in lesson</b> to play Lesson 1 with that teacher.</p>
+<div class="grid" id="grid"></div>
+<script src="duck.js"></script>
+<script src="fox.js"></script>
+<script src="mascots.js"></script>
+<script>
+const LINE = (n) => `Hi! I'm BYTE, your time-travel ${n}. Let's see how people sent letters long ago!`;
+const voice = () => (speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)).find(v => /aria|jenny|zira|samantha|female/i.test(v.name)) || null);
+function hear(id) {
+  const m = MASCOTS[id], el = document.querySelector(`#c-${id} .duck`);
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(LINE(m.name)); const v = voice(); if (v) u.voice = v;
+  u.pitch = m.pitch; u.rate = .95;
+  el.classList.add('talking'); const stop = () => el.classList.remove('talking');
+  u.onend = stop; u.onerror = stop; setTimeout(stop, 6000);
+  speechSynthesis.speak(u);
+}
+function mood(id, c) {
+  const el = document.querySelector(`#c-${id} .duck`);
+  el.classList.remove('happy', 'oops', 'dance'); void el.getBBox(); el.classList.add(c);
+  if (c !== 'dance') setTimeout(() => el.classList.remove(c), 1800);
+}
+document.getElementById('grid').innerHTML = Object.entries(MASCOTS).map(([id, m]) => `
+  <div class="card" id="c-${id}">
+    ${m.svg(200)}
+    <h2>BYTE the ${m.name}</h2>
+    <div class="moods"><button onclick="mood('${id}','happy')">Happy</button><button onclick="mood('${id}','oops')">Oops</button><button onclick="mood('${id}','dance')">Dance</button></div>
+    <div class="row"><button onclick="hear('${id}')">Hear me</button><a class="btn" href="index.html?m=${id}">Try in lesson</a></div>
+  </div>`).join('');
+</script>
+</body>
+</html>

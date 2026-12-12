@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Window: prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="duck.css">
+<link rel="stylesheet" href="fox.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #E9DFCF; display: flex; align-items: center; justify-content: center; font-family: Andika, "Segoe UI", system-ui, sans-serif; color: #2B2118; }
+  #phone { width: 390px; height: 844px; background: #FFF8EC; border-radius: 40px; overflow: hidden; position: relative; box-shadow: 0 30px 60px rgba(43,33,24,.25); }
+  @media (max-width: 500px) { body { display: block; } #phone { width: 100vw; height: 100vh; border-radius: 0; } }
+  button { font-family: inherit; color: inherit; cursor: pointer; border: none; background: none; padding: 0; }
+  .tap { transition: transform .12s; } .tap:active { transform: scale(.96) translateY(2px); }
+  .screen { position: absolute; inset: 0; animation: fadein .35s ease-out; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+  .scroll > * { flex-shrink: 0; }
+  .ph { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .btn { height: 80px; border-radius: 40px; font-size: 24px; font-weight: 700; border: 3px solid #2B2118; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .primary { background: #FFC83D; box-shadow: 0 5px 0 #E0A400; }
+  .secondary { background: #FFFFFF; box-shadow: 0 5px 0 rgba(43,33,24,.15); }
+  .disabled { background: #EFE7DA; border-color: #DCCFBC; color: #8C7F72; box-shadow: 0 5px 0 #DCCFBC; }
+  .round { width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 rgba(43,33,24,.15); flex-shrink: 0; }
+  .bar { flex-grow: 1; height: 18px; border-radius: 9px; background: #EADFCD; overflow: hidden; }
+  .bar > div { height: 100%; border-radius: 9px; background: #4CC38A; transition: width .4s; }
+  .top { position: absolute; left: 24px; right: 24px; top: 24px; display: flex; align-items: center; gap: 16px; }
+  .bubble { position: relative; background: #FFFFFF; border-radius: 24px; padding: 14px 18px; font-size: 20px; line-height: 1.35; box-shadow: 0 4px 0 rgba(43,33,24,.12); }
+  .bubble::before { content: ""; position: absolute; left: -12px; bottom: 26px; border: 12px solid transparent; border-right-color: #FFFFFF; border-left: 0; }
+  .bubble.up::before { left: 40px; bottom: auto; top: -12px; border: 12px solid transparent; border-bottom-color: #FFFFFF; border-top: 0; }
+  .duckbtn { position: relative; display: block; }
+  .duckbtn .spk { position: absolute; right: 2px; bottom: 18px; width: 34px; height: 34px; border-radius: 50%; background: #7B5CFF; border: 3px solid #FFFFFF; display: flex; align-items: center; justify-content: center; }
+  .chip { height: 44px; padding: 0 16px; border-radius: 22px; background: #FFC83D; border: 3px solid #2B2118; display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; animation: pop .45s ease-out; }
+  @keyframes pop { 0% { transform: scale(.6) } 60% { transform: scale(1.12) } 100% { transform: scale(1) } }
+  .credit { position: absolute; right: 10px; bottom: 10px; padding: 2px 8px; border-radius: 8px; background: rgba(43,33,24,.7); color: #FFF; font-size: 11px; font-family: "Segoe UI", system-ui, sans-serif; }
+  .opt { display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; border-radius: 24px; background: #FFFFFF; border: 4px solid #E6DCCB; box-shadow: 0 4px 0 rgba(43,33,24,.12); width: 100%; }
+  .wob { animation: wob .4s ease-in-out; } @keyframes wob { 25% { transform: translateX(-8px) } 75% { transform: translateX(8px) } }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 24px 28px; border-radius: 28px 28px 0 0; display: flex; flex-direction: column; gap: 12px; animation: up .3s ease-out; }
+  @keyframes up { from { transform: translateY(100%) } to { transform: none } }
+  .conf { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: fall 3.2s linear infinite; }
+  @keyframes fall { to { transform: translateY(900px) rotate(600deg) } }
+  .star { animation: drop .9s cubic-bezier(.3,.7,.4,1.3) both; }
+  @keyframes drop { 0% { transform: translateY(-120px) scale(1.8) rotate(-120deg); opacity: 0 } 70% { opacity: 1 } 100% { transform: none } }
+  .wipe { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+</style>
+</head>
+<body>
+<div id="phone"><div id="app"></div></div>
+<script src="duck.js"></script>
+<script src="fox.js"></script>
+<script src="mascots.js"></script>
+<script>
+/* ---------- lesson content (in the app this is w1_l1.json) ---------- */
+const IMG = (n) => 'img/' + n + '.jpg';
+const STEPS = [
+  { ch: 0, img: 'envelope', alt: 'An old envelope with a stamp', credit: 'Public domain', t: 'How did people send a letter to Grandma?', say: 'Hi friend! Grandma lives far away. How did people send her a letter? Let’s travel back in time!' },
+  { ch: 0, img: 'writing_letter', pos: '50% 70%', alt: 'A painting of a woman writing a letter with a feather pen', credit: 'Public domain · Gerard ter Borch', t: 'First, people wrote it by hand.', say: 'Long ago, people wrote letters by hand, with a feather pen and ink.' },
+  { ch: 0, img: 'postman_bike', alt: 'A postman riding a mail bicycle', credit: 'Public domain', t: 'A postman carried it.', say: 'Then a postman carried the letter on his bicycle, from house to house.' },
+  { ch: 0, img: 'mail_train', alt: 'A mail clerk at the door of a train mail car', credit: 'Public domain', t: 'A train took it far away.', chip: 'Many days', say: 'A train carried it far, far away. The letter took many days to reach Grandma!' },
+  { ch: 1, jump: '#2E6F95', t: 'Then computers came!', say: 'Whoosh! Then computers came. Now letters could fly through wires!' },
+  { ch: 1, img: 'computer_woman', pos: '30% 70%', alt: 'A woman typing on an early portable computer', credit: 'Public domain · Bill Branson', t: 'Email flew through wires.', chip: '1 second', say: 'This is email. You type your letter, press send, and it arrives in one second!' },
+  { ch: 2, jump: '#7B5CFF', t: 'Now, AI can help!', say: 'Whoosh! Now, AI can help us write. It suggests words. But you choose!' },
+  { ch: 2, img: 'typing', alt: 'Hands typing on a laptop', credit: 'CC0', t: 'AI suggests. You choose.', ai: true, say: 'The AI helper gives two ideas. Which message would you send to Grandma? Tap one!' },
+  { ch: 3, img: 'phones', alt: 'People reading messages on their phones', credit: 'CC0', t: 'Now families talk every day.', say: 'Now families can talk every day. Fast or slow, a message made with love makes Grandma smile!' },
+];
+const CHAPTERS = [['Long ago', '#B5653A'], ['Computers', '#2E6F95'], ['AI', '#7B5CFF'], ['Today', '#3FAE6A']];
+
+/* ---------- voice: the duck reads everything ---------- */
+let voice = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  voice = vs.find(v => /aria|jenny|ana|zira|samantha|google us english|female/i.test(v.name)) || vs[0] || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+let talkTimer = null;
+function setTalking(on) { document.querySelectorAll('.duck').forEach(d => d.classList.toggle('talking', on)); }
+function say(text) {
+  clearTimeout(talkTimer);
+  setTalking(true);
+  const stop = () => setTalking(false);
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) u.voice = voice;
+    u.pitch = MASCOT.pitch; u.rate = 0.95;           // a bright, cheerful duck voice
+    u.onend = stop; u.onerror = stop;
+    speechSynthesis.speak(u);
+    talkTimer = setTimeout(stop, 600 + text.length * 75); // safety net if onend never fires
+  } else talkTimer = setTimeout(stop, text.length * 65);
+}
+function react(cls, ms) {
+  document.querySelectorAll('.duck').forEach(d => { d.classList.remove('happy', 'oops'); void d.getBBox(); d.classList.add(cls); });
+  setTimeout(() => document.querySelectorAll('.duck').forEach(d => d.classList.remove(cls)), ms || 1700);
+}
+function whoosh() {
+  try {
+    const A = new (window.AudioContext || window.webkitAudioContext)();
+    const n = A.sampleRate * .6, b = A.createBuffer(1, n, A.sampleRate), d = b.getChannelData(0);
+    for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.sin(Math.PI * k / n);
+    const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain();
+    s.buffer = b; f.type = 'bandpass'; f.frequency.setValueAtTime(300, 0); f.frequency.exponentialRampToValueAtTime(3000, .55); g.gain.value = .3;
+    s.connect(f); f.connect(g); g.connect(A.destination); s.start();
+  } catch (e) {}
+}
+function chime(ok) {
+  try {
+    const A = new (window.AudioContext || window.webkitAudioContext)();
+    (ok ? [660, 880, 1320] : [330, 262]).forEach((hz, k) => {
+      const o = A.createOscillator(), g = A.createGain(); o.type = 'sine'; o.frequency.value = hz;
+      g.gain.setValueAtTime(0, A.currentTime + k * .11); g.gain.linearRampToValueAtTime(.18, A.currentTime + k * .11 + .02); g.gain.exponentialRampToValueAtTime(.001, A.currentTime + k * .11 + .35);
+      o.connect(g); g.connect(A.destination); o.start(A.currentTime + k * .11); o.stop(A.currentTime + k * .11 + .4);
+    });
+  } catch (e) {}
+}
+
+/* ---------- small pieces ---------- */
+const ICON = {
+  close: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B5E52" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  spk: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>',
+  clock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+  star: (f, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${f}" stroke="#2B2118" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+  lock: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8C7F72" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+};
+// the duck is also the "hear it again" button
+const duckButton = (size, line) => `<button class="duckbtn tap" aria-label="Hear BYTE again" onclick="say(${JSON.stringify(line).replace(/"/g, '&quot;')})">${mascotSvg(size)}<span class="spk">${ICON.spk}</span></button>`;
+const closeBtn = `<button class="round tap" aria-label="Close lesson" onclick="go('home')">${ICON.close}</button>`;
+const topBar = (pct) => `<div class="top">${closeBtn}<div class="bar"><div style="width:${pct}%"></div></div></div>`;
+
+/* ---------- screens ---------- */
+const S = { screen: 'splash', i: 0, pick: -1, q: 0, sel: -1, seq: [], result: '', tries: 0, pos: 50 };
+function go(screen, extra) { Object.assign(S, { screen }, extra || {}); render(); }
+
+const screens = {
+  splash() {
+    return `<div class="screen" style="background:linear-gradient(#FFF8EC,#FFE9B8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px">
+      ${mascotSvg(260)}
+      <div style="font-size:40px;font-weight:700">Time Window</div>
+      <div style="font-size:21px;color:#6B5E52;text-align:center">Travel through time with BYTE the ${MASCOT.name}</div>
+      <button class="btn primary tap" style="width:100%;margin-top:24px" onclick="go('home');say(LINES.home)">Let's go!</button>
+    </div>`;
+  },
+  home() {
+    const locked = [['Lesson 2', 'Taking a test', 'classroom'], ['Lesson 3', 'Doing sums', 'abacus'], ['Lesson 4', 'Finding an answer', 'library']];
+    return `<div class="screen scroll" style="overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:24px;font-weight:700">Time Window</div>
+        <div style="height:48px;padding:0 16px;border-radius:24px;background:#FFF;display:flex;align-items:center;gap:6px;font-size:22px;font-weight:700;box-shadow:0 4px 0 rgba(43,33,24,.15)">${ICON.star('#FFC83D', 26)}${S.stars || 0}</div>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:10px">
+        ${duckButton(120, LINES.home)}
+        <div class="bubble" style="flex:1;margin-bottom:30px">Hi! I'm <b>BYTE</b>. Let's see how people did things long ago!</div>
+      </div>
+      <div style="border-radius:24px;background:#B5653A;color:#FFF;padding:18px 20px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 #8C4A27">
+        <span style="font-size:15px;font-weight:700;letter-spacing:.08em;opacity:.9">WORLD 1</span>
+        <span style="font-size:28px;font-weight:700">Everyday Things</span>
+        <div style="height:12px;border-radius:6px;background:rgba(255,255,255,.3);margin-top:4px"><div style="width:${S.stars ? 20 : 4}%;height:12px;border-radius:6px;background:#FFD66B"></div></div>
+      </div>
+      <button class="tap" onclick="go('story',{i:0,pick:-1});say(STEPS[0].say)" style="display:flex;border-radius:24px;background:#FFF;border:3px solid #2B2118;overflow:hidden;box-shadow:0 6px 0 #E0A400;text-align:left">
+        <div style="width:120px;height:130px;flex-shrink:0"><img class="ph" src="${IMG('envelope')}" alt="An old letter"></div>
+        <div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px;justify-content:center">
+          <span style="font-size:14px;font-weight:700;color:#6B5E52">LESSON 1</span>
+          <span style="font-size:22px;font-weight:700;line-height:1.15">Sending a message</span>
+          <span style="align-self:flex-start;height:40px;padding:0 18px;border-radius:20px;background:#FFC83D;display:flex;align-items:center;font-size:18px;font-weight:700">${S.stars ? 'Play again' : 'Start'}</span>
+        </div>
+      </button>
+      ${locked.map(([n, t, img]) => `<div style="display:flex;border-radius:24px;background:#FFF;overflow:hidden;box-shadow:0 4px 0 rgba(43,33,24,.1)" aria-label="${n}: ${t}, locked">
+        <div style="width:120px;height:96px;flex-shrink:0"><img class="ph" src="${IMG(img)}" alt="" style="filter:grayscale(1);opacity:.55"></div>
+        <div style="padding:12px 16px;display:flex;flex-direction:column;gap:2px;justify-content:center;flex:1"><span style="font-size:14px;font-weight:700;color:#8C7F72">${n.toUpperCase()}</span><span style="font-size:20px;font-weight:700;color:#6B5E52">${t}</span></div>
+        <div style="width:52px;display:flex;align-items:center;justify-content:center">${ICON.lock}</div></div>`).join('')}
+      <div style="font-size:22px;font-weight:700;margin-top:6px">Coming up</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:8px">
+        <div style="border-radius:20px;overflow:hidden;background:#FFF"><div style="height:104px"><img class="ph" src="${IMG('eniac')}" alt="ENIAC, an early computer as big as a room"></div><div style="padding:10px 12px"><div style="font-size:13px;font-weight:700;color:#8C6A3F">WORLD 2</div><div style="font-size:18px;font-weight:700">Machines Grow Up</div></div></div>
+        <div style="border-radius:20px;overflow:hidden;background:#FFF"><div style="height:104px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px"><img class="ph" src="${IMG('doctor')}" alt="A doctor"><img class="ph" src="${IMG('tractor')}" alt="Tractors on a farm"><img class="ph" src="${IMG('phonograph')}" alt="An early phonograph"></div><div style="padding:10px 12px"><div style="font-size:13px;font-weight:700;color:#2E6F95">WORLD 3</div><div style="font-size:18px;font-weight:700">Helpers at Work</div></div></div>
+      </div>
+    </div>`;
+  },
+  story() {
+    const s = STEPS[S.i], last = S.i === STEPS.length - 1, waiting = s.ai && S.pick < 0;
+    const chapters = CHAPTERS.map(([n, c], k) => `<span style="flex:1;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;white-space:nowrap;${k === s.ch ? `background:${c};color:#FFF` : k < s.ch ? 'background:#FFF;color:#6B5E52' : 'color:#A89B8D;border:2px dashed #DCCFBC'}">${n}</span>`).join('');
+    const picks = ['Happy birthday, Grandma! I miss you.', 'Happy birthday! See you soon.'];
+    const body = s.jump
+      ? `<div style="position:absolute;left:24px;right:24px;top:150px;height:570px;border-radius:28px;background:${s.jump};color:#FFF;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;animation:pop .5s ease-out">
+          <span style="font-size:16px;font-weight:700;letter-spacing:.12em;opacity:.85">TIME JUMP</span>
+          ${duckButton(190, s.say)}
+          <span style="font-size:36px;font-weight:700;line-height:1.15">${s.t}</span>
+        </div>`
+      : `<div style="position:absolute;left:24px;top:150px;width:342px;height:300px;border-radius:24px;overflow:hidden;background:#2B2118">
+          <img class="ph" src="${IMG(s.img)}" alt="${s.alt}" style="object-position:${s.pos || '50% 50%'}">
+          ${s.chip ? `<span class="chip" style="position:absolute;left:14px;top:14px">${ICON.clock}${s.chip}</span>` : ''}
+          <span class="credit">${s.credit}</span>
+          ${s.ai ? `<div style="position:absolute;left:12px;right:12px;bottom:34px;padding:12px;border-radius:20px;background:rgba(255,255,255,.96);display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(59,63,191,.35)">
+              <div style="font-size:15px;font-weight:700;color:#3B3FBF">Writing helper: pick one</div>
+              ${picks.map((p, k) => `<button class="tap" onclick="S.pick=${k};chime(true);react('happy');render()" style="min-height:50px;padding:8px 12px;border-radius:14px;background:#FFF;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:3px solid ${S.pick === k ? '#4CC38A' : '#C9C0F7'}">${p}${S.pick === k ? `<span style="width:28px;height:28px;flex-shrink:0;border-radius:50%;background:#4CC38A;display:flex;align-items:center;justify-content:center">${ICON.check}</span>` : ''}</button>`).join('')}
+            </div>` : ''}
+        </div>
+        <div style="position:absolute;left:24px;right:24px;top:466px;font-size:28px;font-weight:700;line-height:1.2">${s.t}</div>
+        <div style="position:absolute;left:14px;right:24px;top:540px;display:flex;align-items:flex-end;gap:6px">
+          ${duckButton(124, s.say)}
+          <div class="bubble" style="flex:1;margin-bottom:34px;font-size:19px">${s.say}</div>
+        </div>`;
+    const next = last ? `go('compare');say(LINES.compare)` : `S.i++;S.pick=-1;render();const n=STEPS[S.i];if(n.jump)whoosh();say(n.say)`;
+    return `<div class="screen">
+      ${topBar(Math.round((S.i + 1) / (STEPS.length + 3) * 100))}
+      <div style="position:absolute;left:24px;right:24px;top:102px;display:flex;gap:6px">${chapters}</div>
+      ${body}
+      <div style="position:absolute;left:24px;right:24px;top:740px;display:flex">
+        <button class="btn tap ${waiting ? 'disabled' : 'primary'}" style="flex:1" ${waiting ? 'disabled' : ''} onclick="${next}">${waiting ? 'Pick a message first' : 'Continue'}</button>
+      </div>
+    </div>`;
+  },
+  compare() {
+    return `<div class="screen">
+      ${topBar(80)}
+      <div style="position:absolute;left:24px;right:24px;top:100px;font-size:28px;font-weight:700">Same job, two times</div>
+      <div id="cmp" style="position:absolute;left:24px;top:146px;width:342px;height:390px;border-radius:24px;overflow:hidden;background:#2B2118">
+        <img class="ph" src="${IMG('writing_letter')}" alt="Long ago: writing by hand" style="position:absolute;inset:0;object-position:50% 70%">
+        <div id="cmpNew" style="position:absolute;inset:0;clip-path:inset(0 0 0 ${S.pos}%)"><img class="ph" src="${IMG('typing')}" alt="Today: typing on a laptop" style="object-position:40% 50%"></div>
+        <span style="position:absolute;left:14px;top:14px;height:38px;padding:0 14px;border-radius:19px;background:#B5653A;color:#FFF;display:flex;align-items:center;font-size:17px;font-weight:700">Long ago</span>
+        <span style="position:absolute;right:14px;top:14px;height:38px;padding:0 14px;border-radius:19px;background:#7B5CFF;color:#FFF;display:flex;align-items:center;font-size:17px;font-weight:700">Today</span>
+        <div id="cmpLine" style="position:absolute;top:0;bottom:0;width:6px;background:#FFF;left:calc(${S.pos}% - 3px);pointer-events:none"></div>
+        <div id="cmpKnob" style="position:absolute;top:155px;width:80px;height:80px;border-radius:50%;background:#FFC83D;border:3px solid #2B2118;box-shadow:0 4px 0 #E0A400;left:calc(${S.pos}% - 40px);display:flex;align-items:center;justify-content:center;pointer-events:none"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2B2118" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
+        <input class="wipe" type="range" min="3" max="97" value="${S.pos}" aria-label="Slide between long ago and today" oninput="slide(this.value)">
+      </div>
+      <div style="position:absolute;left:14px;right:24px;top:548px;display:flex;align-items:flex-end;gap:6px">
+        ${duckButton(110, LINES.compare)}
+        <div class="bubble" style="flex:1;margin-bottom:30px;font-size:19px">Long ago: <b>many days</b>. Today: <b>one second!</b> Slide to see.</div>
+      </div>
+      <div style="position:absolute;left:24px;right:24px;top:740px;display:flex"><button class="btn primary tap" style="flex:1" onclick="go('quiz',{q:0,sel:-1,seq:[],result:'',tries:0});say(Q[0].say)">Continue</button></div>
+    </div>`;
+  },
+  quiz() {
+    const q = Q[S.q], items = [['Letter by hand', 'writing_letter', '50% 72%'], ['Email', 'computer_woman', '30% 70%'], ['AI writing helper', 'typing', '50% 50%']];
+    const right = S.result === 'right', wrong = S.result === 'wrong', ready = S.q === 0 ? S.sel >= 0 : S.seq.length === 3;
+    const opts = q.shown.map(id => {
+      const picked = S.q === 0 ? S.sel === id : S.seq.includes(id);
+      const col = picked ? (right ? '#4CC38A' : wrong ? '#FF9F43' : '#7B5CFF') : '#E6DCCB';
+      return `<button class="opt tap ${wrong && picked ? 'wob' : ''}" aria-pressed="${picked}" onclick="pickOpt(${id})" style="border-color:${col};box-shadow:0 4px 0 ${picked ? col : 'rgba(43,33,24,.12)'}">
+        <span style="width:128px;height:100px;flex-shrink:0;border-radius:16px;overflow:hidden"><img class="ph" src="${IMG(items[id][1])}" alt="" style="object-position:${items[id][2]}"></span>
+        <span style="flex:1;text-align:left;font-size:22px;font-weight:700">${items[id][0]}</span>
+        ${S.q === 1 && S.seq.includes(id) ? `<span style="width:40px;height:40px;border-radius:50%;background:#7B5CFF;color:#FFF;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:pop .4s">${S.seq.indexOf(id) + 1}</span>` : ''}
+      </button>`;
+    }).join('');
+    const fb = right ? q.right : S.tries > 1 ? q.show : q.hint;
+    return `<div class="screen">
+      ${topBar(S.q === 0 ? 86 : 94)}
+      <div style="position:absolute;left:14px;right:24px;top:96px;display:flex;align-items:center;gap:8px">
+        ${duckButton(92, q.say)}
+        <div style="flex:1"><div style="font-size:14px;font-weight:700;color:#7B5CFF;letter-spacing:.06em">QUESTION ${S.q + 1} OF 2</div><div style="font-size:26px;font-weight:700;line-height:1.2">${q.text}</div></div>
+      </div>
+      <div style="position:absolute;left:24px;right:24px;top:210px;display:flex;flex-direction:column;gap:14px">${opts}</div>
+      ${S.result ? `<div class="sheet" style="background:${right ? '#DDF4E7' : '#FFE7CF'}">
+          <div style="font-size:28px;font-weight:700;color:${right ? '#1F7A4D' : '#A65A12'}">${right ? (S.tries ? 'You got it!' : 'Great thinking!') : 'Not quite. Try again!'}</div>
+          <div style="font-size:20px;line-height:1.35">${fb}</div>
+          ${right ? `<button class="btn primary tap" onclick="${S.q === 0 ? `go('quiz',{q:1,sel:-1,seq:[],result:'',tries:0});say(Q[1].say)` : `S.stars=S.tries?2:3;go('done');chime(true);say(LINES.done)`}">Continue</button>`
+                  : `<button class="btn tap" style="background:#FF9F43;box-shadow:0 5px 0 #D9822F" onclick="go('quiz',{sel:-1,seq:[],result:''});say(Q[S.q].say)">Try again</button>`}
+        </div>`
+      : `<div style="position:absolute;left:24px;right:24px;top:740px;display:flex;gap:12px">
+          ${S.q === 1 && S.seq.length ? `<button class="btn secondary tap" style="width:120px;font-size:20px" onclick="S.seq=[];render()">Clear</button>` : ''}
+          <button class="btn tap ${ready ? 'primary' : 'disabled'}" style="flex:1" ${ready ? '' : 'disabled'} onclick="checkQ()">Check</button>
+        </div>`}
+    </div>`;
+  },
+  done() {
+    const n = S.stars || 3, cols = ['#FFC83D', '#7B5CFF', '#4CC38A', '#FF9F43', '#5AB8FF', '#FFB38A', '#2E6F95'];
+    return `<div class="screen">
+      ${Array.from({ length: 16 }, (_, k) => `<span class="conf" style="left:${(k * 53) % 370 + 6}px;background:${cols[k % 7]};animation-delay:${((k * .37) % 3).toFixed(2)}s"></span>`).join('')}
+      <div style="position:absolute;left:24px;right:24px;top:28px;display:flex;justify-content:center;gap:6px;align-items:flex-end">
+        ${[0, 1, 2].map(k => `<span class="star" style="animation-delay:${.2 + k * .3}s">${ICON.star(k < n ? '#FFC83D' : '#EADFCD', k === 1 ? 76 : 58)}</span>`).join('')}
+      </div>
+      <div style="position:absolute;left:24px;right:24px;top:118px;display:flex;align-items:center;gap:6px">
+        ${mascotSvg(150, 'dance')}
+        <div class="bubble" style="flex:1"><b style="font-size:26px;line-height:1.2">Lesson complete!</b><br>You did it! Hooray!</div>
+      </div>
+      <div style="position:absolute;left:24px;right:24px;top:312px;padding:16px;border-radius:24px;background:#FFF;box-shadow:0 4px 0 rgba(43,33,24,.12)">
+        <div style="font-size:18px;font-weight:700;color:#6B5E52;margin-bottom:10px">What you learned</div>
+        <div style="display:flex;justify-content:space-between;text-align:center">
+          ${[['Letter', 'many days', 'writing_letter', '#B5653A', '50% 72%'], ['Email', 'one second', 'computer_woman', '#2E6F95', '30% 70%'], ['AI helper', 'you choose', 'typing', '#7B5CFF', '50% 50%']].map(([a, b, img, c, p]) => `<div style="width:92px;display:flex;flex-direction:column;gap:4px;align-items:center"><div style="width:92px;height:92px;border-radius:18px;overflow:hidden;border:3px solid ${c}"><img class="ph" src="${IMG(img)}" alt="" style="object-position:${p}"></div><b style="font-size:17px">${a}</b><span style="font-size:15px;color:#6B5E52">${b}</span></div>`).join('')}
+        </div>
+      </div>
+      <div style="position:absolute;left:24px;right:24px;top:560px;display:flex;align-items:center;gap:14px;padding:12px;border-radius:24px;background:#F6E9D2">
+        <div style="width:84px;height:62px;flex-shrink:0;border-radius:12px;overflow:hidden;box-shadow:0 0 22px 6px rgba(255,214,107,.9)"><img class="ph" src="${IMG('envelope')}" alt="The old letter"></div>
+        <span style="font-size:19px;font-weight:700;line-height:1.3">The old letter goes into Tara's Museum!</span>
+      </div>
+      <div style="position:absolute;left:24px;right:24px;top:740px;display:flex;gap:14px">
+        <button class="btn secondary tap" style="width:130px;font-size:22px" onclick="go('story',{i:0,pick:-1});say(STEPS[0].say)">Again</button>
+        <button class="btn primary tap" style="flex:1" onclick="go('home');say('Great job! You earned ' + S.stars + ' stars. Lesson two opens soon!')">Next</button>
+      </div>
+    </div>`;
+  },
+};
+
+const LINES = {
+  home: 'Hi! I’m BYTE, your time-travel ' + MASCOT.name + '. Let’s see how people did things long ago. Tap Sending a message to start!',
+  compare: 'Look! The same job, long ago and today. Long ago a letter took many days. Today it takes one second! Slide the yellow button to see.',
+  done: 'Hooray! Lesson complete! You learned how letters became email, and how AI helps us today. The old letter goes into Tara’s Museum!',
+};
+const Q = [
+  { text: 'Which came first?', say: 'Question one. Which came first? Tap the picture.', shown: [1, 0, 2],
+    right: 'Yes! People wrote letters by hand long before computers.', hint: 'Hmm, look for the one with no screen.', show: 'It’s the letter written with a feather pen.' },
+  { text: 'Put them in order: oldest first', say: 'Question two. Put them in order. Tap the oldest one first!', shown: [2, 0, 1],
+    right: 'Letter, then email, then AI. Every new tool grew from an older one!', hint: 'Which one needs a stamp? Start there.', show: 'Letter first, then email, then the AI helper.' },
+];
+function pickOpt(id) {
+  if (S.result) return;
+  if (S.q === 0) S.sel = id; else if (!S.seq.includes(id)) S.seq.push(id);
+  render();
+}
+function checkQ() {
+  const ok = S.q === 0 ? S.sel === 0 : S.seq.join() === '0,1,2';
+  S.result = ok ? 'right' : 'wrong'; if (!ok) S.tries++;
+  render(); chime(ok); react(ok ? 'happy' : 'oops');
+  const q = Q[S.q]; say(ok ? q.right : S.tries > 1 ? q.show : q.hint);
+}
+function slide(v) {
+  S.pos = +v;
+  document.getElementById('cmpNew').style.clipPath = `inset(0 0 0 ${v}%)`;
+  document.getElementById('cmpLine').style.left = `calc(${v}% - 3px)`;
+  document.getElementById('cmpKnob').style.left = `calc(${v}% - 40px)`;
+}
+function render() { document.getElementById('app').innerHTML = screens[S.screen](); }
+render();
+</script>
+</body>
+</html>

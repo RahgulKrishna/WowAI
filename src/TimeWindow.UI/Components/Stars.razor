@@ -1,0 +1,6 @@
+<span class="row" style="gap:0">@for (var i = 0; i < 3; i++) { <Star Size="Size" Color="@(i < Count ? "#FFC53D" : "#E6DDCC")" /> }</span>
+
+@code {
+    [Parameter] public int Count { get; set; }
+    [Parameter] public int Size { get; set; } = 14;
+}

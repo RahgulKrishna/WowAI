@@ -1,0 +1,11 @@
+/* BYTE the fox: shows Google's laughing animation while talking or celebrating */
+.fox .d-bob { transform-origin: 128px 256px; animation: none; }
+.fox .d-head { transform-origin: 128px 220px; }
+.fox .f-anim { display: none; }
+.fox.talking .f-anim, .fox.happy .f-anim, .fox.dance .f-anim { display: inline; }
+.fox.talking .f-still, .fox.happy .f-still, .fox.dance .f-still { display: none; }
+.fox.talking .d-head { animation: f-nod 1.3s ease-in-out infinite; }
+.fox.oops .d-head { animation: f-tilt 1.2s ease-in-out; }
+@keyframes f-nod { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-3deg) } 75% { transform: rotate(3deg) } }
+@keyframes f-tilt { 0%, 100% { transform: rotate(0) } 25%, 70% { transform: rotate(-11deg) } }
+@media (prefers-reduced-motion: reduce) { .fox * { animation: none !important; } }

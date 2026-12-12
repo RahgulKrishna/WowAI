@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny's reactions</title>
+<meta name="claude:search" content="Character demo for the app's guide, a glossy yellow emoji face on a spinning sunburst background with floating hearts, stars, notes and sparkles. It blinks, looks around, follows the pointer and shows ten reactions; buttons trigger each reaction and make it talk.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mascot.css">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#FFF6E0;color:#2A1A0A;font:16px/1.5 Lexend,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(38px,5vw,58px);line-height:1.05;margin:0}
+h2{font-size:28px;margin:0 0 6px}
+p{color:#7A6550;margin:8px 0 0;max-width:40em}
+.hero{background:linear-gradient(#FFE27A,#FFF6E0)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.big{display:grid;place-items:center;min-height:440px;overflow:hidden}
+.say{margin-top:70px;background:#fff;border-radius:18px;padding:12px 18px;min-height:50px;text-align:center;max-width:330px;box-shadow:0 3px 0 #F0DDB0;font-weight:600;position:relative;z-index:1}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{font:600 16px Lexend,system-ui,sans-serif;height:48px;padding:0 18px;border-radius:14px;border:0;background:#fff;color:#2A1A0A;cursor:pointer;box-shadow:0 3px 0 #EBD49E}
+button:hover{background:#FFF9EA}
+button:focus-visible{outline:3px solid #7A5CFF;outline-offset:2px}
+button.on{background:#2A1A0A;color:#FFE27A;box-shadow:0 3px 0 #000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;margin-top:24px}
+.cell{background:#fff;border-radius:24px;padding:46px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:40px;overflow:hidden;box-shadow:0 3px 0 #F0DDB0}
+.cell b{font-weight:700;display:block;text-align:center}
+.cell small{display:block;color:#8A7560;font-size:13px;text-align:center}
+@media (max-width:760px){.stage{grid-template-columns:1fr}.big{min-height:380px}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="wrap stage">
+  <div>
+    <h1>Meet Sunny</h1>
+    <p>A working name. Sunny is never still: it blinks, looks around, follows your finger or mouse, and keeps changing its face. The background around it changes with every reaction: hearts, stars, music notes, raindrops and more.</p>
+    <div class="btns" id="btns"></div>
+    <div class="btns"><button id="talk">Make Sunny talk</button><button id="auto" class="on">Auto reactions: on</button></div>
+  </div>
+  <div class="big"><div id="hero"></div><div class="say" id="say">Move your mouse. I'm watching you!</div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>When each face appears in the app</h2>
+  <p>Ten reactions so far. More can be added the same way.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<script src="mascot.js"></script>
+<script>
+{
+const USE = {
+  happy: ['Happy', 'Story pages, saying hello'], laugh: ['Laugh', 'A right answer'], wow: ['Wow', 'A big fact: "As big as a room!"'],
+  think: ['Think', 'Asking a question'], wink: ['Wink', 'Giving a hint'], love: ['Love', 'A new card or museum object'],
+  sleepy: ['Sleepy', 'Time for a break'], oops: ['Oops', 'Sunny makes a mistake on purpose'],
+  sad: ['Sad', 'A wrong answer: "Let\'s try again"'], excited: ['Excited', 'Lesson and book complete'],
+};
+const LINES = ['Hi! I\'m Sunny. Let\'s see how people did things long ago!', 'Wow! This computer was as big as a room!', 'Hmm, which one came first?', 'You got it! Great thinking!'];
+const hero = document.getElementById('hero');
+hero.innerHTML = Mascot.html(230, { mood: 'happy' });
+const m = hero.firstElementChild, say = document.getElementById('say');
+Mascot.live(m);
+
+const btns = document.getElementById('btns');
+btns.innerHTML = Mascot.MOODS.map(k => `<button data-k="${k}">${USE[k][0]}</button>`).join('');
+btns.addEventListener('click', e => { const k = e.target.dataset.k; if (!k) return; Mascot.react(m, k, 3200); say.textContent = USE[k][0] + ': ' + USE[k][1]; });
+
+let n = 0;
+document.getElementById('talk').onclick = () => {
+  const line = LINES[n++ % LINES.length], ms = 600 + line.length * 65;
+  say.textContent = line; Mascot.react(m, 'happy');
+  Mascot.talk(m, ms);
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(line); u.pitch = 1.3;
+    u.onstart = () => Mascot.talk(m, 20000);
+    u.onend = () => m.classList.remove('talk');
+    speechSynthesis.speak(u);
+  }
+};
+const auto = document.getElementById('auto');
+auto.onclick = () => { const on = m.dataset.auto === 'off'; m.dataset.auto = on ? 'on' : 'off'; auto.classList.toggle('on', on); auto.textContent = 'Auto reactions: ' + (on ? 'on' : 'off'); };
+
+document.getElementById('grid').innerHTML = Mascot.MOODS.map(k => `<div class="cell"><div style="position:relative">${Mascot.html(96, { mood: k })}</div><div><b>${USE[k][0]}</b><small>${USE[k][1]}</small></div></div>`).join('');
+document.querySelectorAll('#grid .sun').forEach(el => { el.dataset.auto = 'off'; Mascot.live(el); });
+}
+</script>
+</body>
+</html>

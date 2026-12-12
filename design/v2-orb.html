@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit's Big Story design</title>
+<meta name="claude:search" content="Design mock-up, version 2, of a children's learning app about how AI grew up, told as seven storybooks with Bit, a glowing light-orb guide. Shows phone screens for welcome, bookshelf, timeline map, story page, chat game, level complete and trophies, using colour-tinted archival photos and clean line icons on a dark stage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bit.css">
+<style>
+:root{color-scheme:dark;--stage:#101219;--ink:#151826;--soft:#6A6F85;--line:#E9E6DF;--app:#F7F5F0;--y:#FFC53D;--yD:#D99A00;--g:#2FBF71;--gD:#1E9455}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--stage);color:#F4F2EC;font:16px/1.55 Lexend,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* Bit: a living light orb. Each finished book adds an orbit ring in that book's colour. */
+.orb{position:relative;flex:none}
+.orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0 7%,#D8F6FF 16%,#7FD0FF 34%,#6B5BFF 64%,#2B1E86 100%);box-shadow:0 0 calc(var(--s)*.45) rgba(110,170,255,.55),inset calc(var(--s)*-.06) calc(var(--s)*-.09) calc(var(--s)*.18) rgba(25,10,90,.55)}
+.orb i::after{content:"";position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.55),transparent 62%);animation:breathe 3s ease-in-out infinite}
+.orb b{position:absolute;inset:-14%;border-radius:50%;border:2px solid var(--c);transform:rotateX(70deg) rotateZ(var(--r));opacity:.9}
+.orb .w{position:absolute;left:50%;bottom:-16%;transform:translateX(-50%);display:flex;gap:3px;align-items:center;height:calc(var(--s)*.14)}
+.orb .w s{width:4px;border-radius:2px;background:#7A6BFF;animation:wave .9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.7}}
+@keyframes wave{50%{height:30%}}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;min-height:460px}
+.hero h1{font-size:clamp(46px,7vw,86px);line-height:1}
+.hero p{font-size:19px;color:#B9BCCB;max-width:32em;margin:18px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}
+.facts b{display:block;font-size:34px;color:#fff;line-height:1}
+.facts span{color:#8D91A6;font-size:14px}
+.heroOrb{justify-self:center;display:grid;place-items:center;width:min(380px,80vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(107,91,255,.28),transparent 65%)}
+.heroOrb .orb{animation:float 4s ease-in-out infinite}
+
+/* storyline */
+.sec h2{font-size:clamp(30px,4vw,44px);line-height:1.05}
+.sec .lead{color:#A3A7B9;max-width:46em;margin:10px 0 28px;font-size:17px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.bk{border-radius:22px;overflow:hidden;background:#1A1D29;display:flex;flex-direction:column}
+.bk .cv{height:150px;position:relative}
+.bk .cv h3{position:absolute;left:16px;right:16px;bottom:14px;font-size:22px;line-height:1.1;color:#fff}
+.bk .cv small{position:absolute;left:16px;top:14px;font-weight:600;color:#fff;opacity:.85;font-size:13px}
+.bk ol{list-style:none;margin:0;padding:12px 16px 16px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;color:#D2D4DE}
+.bk li{display:flex;justify-content:space-between;gap:10px}
+.bk li span{color:#7E8399;white-space:nowrap}
+.bk .rw{margin:0 16px 16px;padding-top:12px;border-top:1px solid #2A2E3D;display:flex;align-items:center;gap:10px;font-size:14px;color:#fff}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:20px}
+.mode{border:1px solid #2A2E3D;border-radius:20px;padding:18px}
+.mode b{font-size:20px;display:block;color:#fff}
+.mode em{font-style:normal;color:var(--y);font-weight:600;font-size:14px}
+.mode p{margin:6px 0 0;color:#A3A7B9;font-size:15px}
+
+/* duotone photos: grey photo multiplied over the book colour */
+.duo{position:relative;background:var(--c);overflow:hidden}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(1.08);mix-blend-mode:multiply}
+.duo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,12,20,.6))}
+.duo.clean::after{display:none}
+.duo>:not(img){z-index:1}
+
+/* phones */
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:40px 24px;justify-items:center}
+figure{margin:0;width:300px}
+figcaption{text-align:center;margin-top:14px;font-weight:600}
+figcaption small{display:block;color:#8D91A6;font-weight:400;font-size:14px}
+.dev{height:630px;border-radius:44px;background:#2A2D38;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 1px #3A3E4C}
+.scr{height:100%;border-radius:36px;overflow:hidden;position:relative;background:var(--app);color:var(--ink);display:flex;flex-direction:column}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:18px}
+.by{background:var(--y);box-shadow:0 4px 0 var(--yD);color:var(--ink)}
+.bg{background:var(--g);box-shadow:0 4px 0 var(--gD);color:#fff}
+.bw{background:#fff;box-shadow:0 4px 0 var(--line);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;font-weight:600;font-size:14px;background:#fff;box-shadow:0 2px 0 var(--line)}
+.say{background:#fff;border-radius:18px;padding:11px 14px;font-size:14.5px;line-height:1.4;box-shadow:0 2px 0 var(--line);font-weight:500}
+.ic{width:20px;height:20px;flex:none}
+.cap{font-size:12px;font-weight:600;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:780px){.hero{grid-template-columns:1fr}.heroOrb{grid-row:1;width:240px}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Bit's Big Story</h1>
+    <p>Bit is a little spark of AI with a glowing face that is never still. Bit has forgotten how it was born. Children travel with Bit through seven storybooks, from clever machines long ago to the AI of today, and help him remember.</p>
+    <div class="facts"><div><b>7</b><span>storybooks</span></div><div><b>35</b><span>levels</span></div><div><b>3–13</b><span>years old</span></div><div><b>0</b><span>ads or purchases</span></div></div>
+    <a href="bit.html" style="display:inline-flex;margin-top:26px;height:50px;align-items:center;padding:0 20px;border-radius:16px;background:#FFC53D;color:#151826;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #D99A00">See all of Bit's faces</a>
+  </div>
+  <div class="heroOrb" id="heroOrb"></div>
+</div></header>
+
+<section class="band sec"><div class="wrap">
+  <h2>The story, book by book</h2>
+  <p class="lead">Each book is one chapter of how AI grew up. Finish a book and Bit remembers that chapter: a new ring of light joins his orbit, in that book's colour.</p>
+  <div class="books" id="books"></div>
+  <div class="modes" id="modes"></div>
+</div></section>
+
+<section class="band sec" style="padding-top:12px"><div class="wrap">
+  <h2>The app screens</h2>
+  <p class="lead">Calm, grown-up polish that small children still love: real archival photos tinted in each book's colour, one icon style, big tactile buttons, and Bit glowing and speaking on every screen.</p>
+  <div class="phones" id="phones"></div>
+</div></section>
+
+<footer class="band" style="color:#7E8399;font-size:14px;padding-top:0;text-align:center">Design draft v2 for review. Photos are public domain (see PHOTO_CREDITS.md). Fonts and icons are open licence.</footer>
+
+<script src="bit.js"></script>
+<script>
+{
+const P = n => '../prototype/img/' + n + '.jpg';
+/* one icon style: 2px rounded line icons */
+const I = {
+  star: (c = '#FFC53D', s = 20) => `<svg class="ic" style="width:${s}px;height:${s}px" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="${c}"/></svg>`,
+  L: (d, c = 'currentColor', s = 20) => `<svg class="ic" style="width:${s}px;height:${s}px" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,
+};
+const D = {
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  spk: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 5 3M17 6h2.5a2.5 2.5 0 0 1-5 3M12 14v3M8.5 20h7l-1-3h-5z"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>',
+  chess: '<circle cx="12" cy="6" r="2.5"/><path d="M9.5 20h5l-1-8h-3zM7 21h10"/>',
+  lens: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  crown: '<path d="M3.5 8l4 4 4.5-6 4.5 6 4-4-2 11h-13z"/>',
+};
+
+const orb = (s, rings = [], talk = false, mood = '') => Bit.html(s, rings, `data-follow data-m="${mood}" data-rest="${mood}" ${talk ? 'data-talk' : ''}`);
+const orbOld = (s, rings = [], talk = false) => `<div class="orb" style="--s:${s}px;width:${s}px;height:${s}px">${rings.map((c, k) => `<b style="--c:${c};--r:${k * 38 - 20}deg"></b>`).join('')}<i></i>${talk ? `<span class="w">${[40, 80, 55, 100, 60, 85, 45].map((h, k) => `<s style="height:${h}%;animation-delay:${k * .1}s"></s>`).join('')}</span>` : ''}</div>`;
+
+const BOOKS = [
+  ['Clever Machines Long Ago', '#E8892B', 'abacus', [['Hero\'s self-opening doors', 'about 50 AD'], ['Al-Jazari\'s robot band', '1206'], ['The loom that read cards', '1804'], ['Ada writes the first program', '1843']], 'Amber ring · Ada Lovelace card'],
+  ['Can Machines Think?', '#15A39A', 'eniac', [['Turing\'s big idea', '1936'], ['ENIAC, the giant computer', '1945'], ['The thinking-machine test', '1950'], ['AI gets its name', '1956']], 'Teal ring · Alan Turing card'],
+  ['Machines That Follow Rules', '#E2553B', 'computer_woman', [['Rules like a recipe', '1950s'], ['ELIZA, the first chatbot', '1966'], ['Shakey the robot', '1966'], ['The long AI winter', '1970s']], 'Red ring · Shakey card'],
+  ['Machines That Learn', '#D14C86', 'library', [['Learning from examples', '1958'], ['Deep Blue plays chess', '1997'], ['A robot that cleans', '2002'], ['Seeing cats in pictures', '2012']], 'Pink ring · Chess Master badge'],
+  ['AI in Our Pockets', '#2D74D8', 'phones', [['Talking helpers', '2011'], ['Hello in any language', '2010s'], ['AlphaGo plays Go', '2016'], ['AI helps doctors and farmers', 'today']], 'Blue ring · Helper badge'],
+  ['AI That Talks and Creates', '#7A55E6', 'typing', [['Paying attention', '2017'], ['The protein puzzle', '2020'], ['Chatbots that write', '2022'], ['When AI gets it wrong', 'today']], 'Violet ring · Super Checker badge'],
+  ['You Build the Future', '#1E9E62', 'classroom', [['Let\'s check it!', 'always'], ['Keep secrets safe', 'always'], ['Be kind online', 'always'], ['Invent your own helper', 'you']], 'Green ring · Future Inventor crown'],
+];
+const ALL = BOOKS.map(b => b[1]);
+document.getElementById('heroOrb').innerHTML = orb(220, ALL.slice(0, 3));
+document.getElementById('books').innerHTML = BOOKS.map(([t, c, img, lv, rw], i) => `<article class="bk">
+  <div class="cv duo" style="--c:${c}"><img src="${P(img)}" alt=""><small>Book ${i + 1}</small><h3>${t}</h3></div>
+  <ol>${lv.map(([a, y]) => `<li>${a}<span>${y}</span></li>`).join('')}</ol>
+  <div class="rw"><span class="dot" style="background:${c}"></span>${rw}</div></article>`).join('');
+document.getElementById('modes').innerHTML = [
+  ['Little', '3 to 5 years', 'Everything is spoken. One big tap or drag per page. No reading and no dates.'],
+  ['Explorer', '6 to 9 years', 'Short captions. Tap, drag, match and order games. A few inventor names.'],
+  ['Innovator', '10 to 13 years', 'Dates, inventors and how-it-works cards, plus a 3-question quiz each level.'],
+].map(([t, a, d]) => `<div class="mode"><b>${t}</b><em>${a}</em><p>${d}</p></div>`).join('');
+
+/* ---------- screens ---------- */
+const S = [];
+const top = (pct, c) => `<div style="display:flex;align-items:center;gap:12px;padding:20px 18px 12px"><span style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 0 var(--line);display:grid;place-items:center;color:var(--soft)">${I.L(D.x)}</span><div style="flex:1;height:12px;border-radius:6px;background:#E6E2D9"><div style="width:${pct}%;height:12px;border-radius:6px;background:${c}"></div></div></div>`;
+
+S.push(['Welcome', 'Bit says hello, talking and smiling; a grown-up picks the age once', `
+<div class="scr" style="background:radial-gradient(circle at 50% 32%,#3B2FA8,#171447 62%);color:#fff">
+  <div style="margin:92px auto 0">${orb(150, [], true, 'happy')}</div>
+  <div class="say" style="margin:38px 26px 0;background:rgba(255,255,255,.1);color:#fff;box-shadow:none;text-align:center">Hi, I'm Bit! I forgot how I was born. Will you help me remember?</div>
+  <h2 style="text-align:center;font-size:34px;margin-top:22px">Bit's Big Story</h2>
+  <div style="margin:auto 20px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,.1);border-radius:16px;padding:4px">${['3–5', '6–9', '10–13'].map((a, k) => `<div style="height:42px;border-radius:12px;display:grid;place-items:center;font-weight:600;${k == 1 ? 'background:#fff;color:var(--ink)' : 'color:#C9C6F2'}">${a}</div>`).join('')}</div>
+  <div class="btn by" style="margin:0 20px 26px">Let's go</div>
+</div>`]);
+
+S.push(['Bookshelf (home)', 'The open book is big; the rest wait on the shelf', `
+<div class="scr">
+  <div style="display:flex;align-items:center;gap:8px;padding:20px 18px 6px">
+    ${orb(38, ALL.slice(0, 1))}<div style="flex:1;font-weight:700;font-size:18px;margin-left:6px">My books</div>
+    <span class="chip">${I.star()} 9</span><span class="chip" style="color:#E8892B">${I.L(D.sun, '#E8892B', 18)} 3</span>
+  </div>
+  <div class="duo" style="--c:#15A39A;margin:10px 16px 0;height:250px;border-radius:24px">
+    <img src="${P('eniac')}" alt="">
+    <div style="position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:#fff">
+      <div style="font-size:13px;font-weight:600;opacity:.85">Book 2 · Level 3 of 5</div>
+      <div style="font-size:25px;font-weight:700;line-height:1.1;margin:2px 0 12px">Can Machines Think?</div>
+      <div class="btn by" style="height:46px;font-size:16px">${I.L(D.play, 'currentColor', 16)} Continue</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0">
+    ${BOOKS.filter((_, i) => i != 1).slice(0, 4).map(([t, c, img], k) => `<div class="duo ${k ? 'clean' : ''}" style="--c:${k ? '#DCD8CF' : c};height:112px;border-radius:18px">
+      <img src="${P(img)}" alt="" style="${k ? 'opacity:.35' : ''}">
+      <div style="position:absolute;left:10px;right:10px;bottom:9px;z-index:1;font-weight:600;font-size:13px;line-height:1.2;color:${k ? '#6A6F85' : '#fff'}">${k ? I.L(D.lock, '#6A6F85', 16) + '<br>' : `<span style="display:flex;margin-bottom:3px">${I.star('#FFC53D', 14).repeat(3)}</span>`}${t}</div></div>`).join('')}
+  </div>
+</div>`]);
+
+const LV = [['Turing\'s big idea', '1936', 3, 'computer_woman'], ['ENIAC, the giant computer', '1945', 2, 'eniac'], ['The thinking-machine test', '1950', 0, 'typing'], ['AI gets its name', '1956', -1, 'library']];
+S.push(['Book map', 'A timeline of levels; Bit waits at the next one', `
+<div class="scr">
+  <div class="duo" style="--c:#15A39A;height:150px;flex:none"><img src="${P('eniac')}" alt=""><div style="position:absolute;left:18px;bottom:16px;z-index:1;color:#fff"><div style="font-size:13px;font-weight:600;opacity:.85">Book 2</div><div style="font-size:26px;font-weight:700;line-height:1.05">Can Machines Think?</div></div></div>
+  <div style="position:relative;padding:18px 16px 0 16px;flex:1">
+    <div style="position:absolute;left:51px;top:30px;bottom:40px;width:3px;background:repeating-linear-gradient(#C9C4B8 0 6px,transparent 6px 12px)"></div>
+    ${LV.map(([t, y, s, img]) => { const cur = s === 0, lock = s < 0;
+      return `<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative">
+        <div style="width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;${cur ? 'background:#fff;box-shadow:0 0 0 4px #15A39A' : ''}">
+          ${cur ? orb(50, ALL.slice(0, 1), false, 'think') : `<div class="duo clean" style="--c:${lock ? '#DCD8CF' : '#15A39A'};width:60px;height:60px;border-radius:50%"><img src="${P(img)}" alt="" style="${lock ? 'opacity:.3' : ''}"></div>`}
+        </div>
+        <div style="flex:1;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 2px 0 var(--line);${cur ? 'outline:2px solid #15A39A' : ''};${lock ? 'opacity:.55' : ''}">
+          <div class="cap">${y}</div><div style="font-weight:600;font-size:15px;line-height:1.25">${t}</div>
+          ${s > 0 ? `<div style="display:flex;margin-top:3px">${[0, 1, 2].map(k => I.star(k < s ? '#FFC53D' : '#E3DED3', 15)).join('')}</div>` : cur ? `<div style="color:#15A39A;font-weight:700;font-size:13px;margin-top:2px">Play now</div>` : I.L(D.lock, '#6A6F85', 15)}
+        </div></div>`; }).join('')}
+  </div>
+</div>`]);
+
+S.push(['Story page', 'Real photo, Bit tells it, the year sits on the picture', `
+<div class="scr">
+  ${top(45, '#15A39A')}
+  <div style="margin:0 16px;height:228px;border-radius:24px;overflow:hidden;position:relative">
+    <img src="${P('eniac')}" alt="ENIAC, an early computer that filled a room" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)">
+    <span class="chip" style="position:absolute;left:12px;top:12px;background:#15A39A;color:#fff;box-shadow:none">1945</span>
+    <span class="chip" style="position:absolute;right:12px;bottom:12px">As big as a room</span>
+  </div>
+  <h3 style="font-size:24px;line-height:1.15;margin:18px 18px 0">ENIAC, the giant computer</h3>
+  <div style="display:flex;gap:12px;align-items:flex-start;margin:14px 16px 0">${orb(52, ALL.slice(0, 1), true, 'wow')}<div class="say" style="flex:1">This is one of my great-grandparents! It filled a whole room and did sums faster than anyone.</div></div>
+  <div style="margin:auto 16px 22px;display:flex;gap:10px"><div class="btn bw" style="width:56px">${I.L(D.spk, '#15A39A', 24)}</div><div class="btn bg" style="flex:1">Next</div></div>
+</div>`]);
+
+S.push(['Game: the thinking-machine test', 'Two chats; tap the one a machine wrote', `
+<div class="scr">
+  ${top(70, '#15A39A')}
+  <div style="padding:0 18px"><div class="cap" style="color:#15A39A">Turing's test</div><div style="font-size:23px;font-weight:700;line-height:1.15">Which chat is the machine?</div></div>
+  ${[['A', 'Hi! I love mangoes. They are so sweet and sticky!', 0], ['B', 'HELLO. I LIKE FRUIT. FRUIT IS FOOD.', 1]].map(([n, m, ok]) => `
+  <div style="margin:10px 16px 0;background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 2px 0 var(--line);${ok ? 'outline:3px solid #2FBF71' : ''}">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:26px;height:26px;border-radius:50%;background:${ok ? '#2FBF71' : '#EEEAE1'};color:${ok ? '#fff' : 'var(--soft)'};display:grid;place-items:center;font-weight:700;font-size:14px">${ok ? I.L(D.check, '#fff', 16) : n}</span><span class="cap">Chat ${n}</span></div>
+    <div style="background:#F1EEE7;border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:15px;font-weight:500;${ok ? 'font-family:Consolas,monospace;letter-spacing:.02em' : ''}">${m}</div></div>`).join('')}
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#E3F6EA;padding:14px 18px 20px;border-radius:26px 26px 0 0">
+    <div style="display:flex;align-items:center;gap:10px;color:#167A45;font-weight:700;font-size:21px">${orb(48, [], false, 'laugh')} You spotted it!</div>
+    <div style="font-size:14.5px;margin:6px 0 14px;color:#24523A">Early machines talked like a list. Today's AI sounds like people.</div>
+    <div class="btn bg">Continue</div>
+  </div>
+</div>`]);
+
+S.push(['Level complete', 'Stars, a new collector card, Bit remembers', `
+<div class="scr" style="background:radial-gradient(circle at 50% 26%,#3B2FA8,#171447 64%);color:#fff">
+  <div style="display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:30px">${I.star('#FFC53D', 52)}${I.star('#FFC53D', 70)}${I.star('#FFC53D', 52)}</div>
+  <div style="text-align:center;font-size:30px;font-weight:700;margin-top:6px">Level complete</div>
+  <div style="margin:18px auto 0">${orb(104, ALL.slice(0, 2), false, 'excited')}</div>
+  <div style="text-align:center;color:#C9C6F2;font-size:14.5px;margin:20px 30px 0">Bit remembered 1945! A teal ring joins his light.</div>
+  <div style="margin:18px 34px 0;background:#fff;color:var(--ink);border-radius:20px;padding:10px;display:flex;gap:12px;align-items:center;transform:rotate(-2deg)">
+    <div class="duo clean" style="--c:#15A39A;width:70px;height:88px;border-radius:12px;flex:none"><img src="${P('eniac')}" alt=""></div>
+    <div><div class="cap" style="color:#15A39A">New card</div><div style="font-weight:700;font-size:19px;line-height:1.1">ENIAC</div><div style="font-size:13px;color:var(--soft)">The room-sized computer</div></div>
+  </div>
+  <div style="margin:auto 18px 22px;display:flex;gap:10px"><div class="btn" style="width:96px;background:rgba(255,255,255,.12);color:#fff">Again</div><div class="btn by" style="flex:1">Next level</div></div>
+</div>`]);
+
+const BADGE = [['gear', 'Gear Heart', '#E8892B', 1], ['chip', 'Code Breaker', '#15A39A', 1], ['chess', 'Chess Master', '#D14C86', 1], ['lens', 'Super Checker', '#7A55E6', 1], ['sun', 'Week of Sunshine', '#E8892B', 0], ['crown', 'Future Inventor', '#1E9E62', 0]];
+S.push(['Trophies', 'Badges, collector cards and Bit\'s rings', `
+<div class="scr">
+  <div style="display:flex;align-items:center;gap:14px;padding:22px 18px 6px">${orb(64, ALL.slice(0, 2), false, 'love')}<div><div style="font-size:24px;font-weight:700;line-height:1">My trophies</div><div style="color:var(--soft);font-size:14px;margin-top:4px">Bit has 2 of 7 rings</div></div></div>
+  <div style="margin:12px 16px 0;background:#fff;border-radius:22px;padding:16px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 4px;box-shadow:0 2px 0 var(--line)">
+    ${BADGE.map(([ic, t, c, on]) => `<div style="text-align:center"><div style="width:62px;height:62px;margin:0 auto;border-radius:50%;display:grid;place-items:center;${on ? `background:${c};box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 0 4px ${c}33` : 'background:#F0EDE6;border:2px dashed #D3CEC3'}">${I.L(D[ic], on ? '#fff' : '#B6B0A3', 28)}</div><div style="font-size:12px;font-weight:600;margin-top:6px;line-height:1.2;color:${on ? 'var(--ink)' : '#A39E92'}">${t}</div></div>`).join('')}
+  </div>
+  <div style="font-weight:700;margin:18px 18px 8px">Collector cards <span style="color:var(--soft);font-weight:400">3 of 35</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px">
+    ${[['Abacus', '#E8892B', 'abacus'], ['ENIAC', '#15A39A', 'eniac'], ['Email', '#15A39A', 'computer_woman']].map(([n, c, img]) => `<div class="duo" style="--c:${c};height:118px;border-radius:14px"><img src="${P(img)}" alt=""><b style="position:absolute;left:8px;bottom:7px;z-index:1;color:#fff;font-size:13px">${n}</b></div>`).join('')}
+  </div>
+</div>`]);
+
+document.getElementById('phones').innerHTML = S.map(([t, d, h]) => `<figure><div class="dev">${h}</div><figcaption>${t}<small>${d}</small></figcaption></figure>`).join('');
+document.querySelectorAll('.bit').forEach(el => {
+  Bit.live(el);
+  if (el.hasAttribute('data-talk')) { const t = () => { Bit.talk(el, 2200); setTimeout(t, 4200 + Math.random() * 2000); }; setTimeout(t, 800); }
+});
+}
+</script>
+</body>
+</html>

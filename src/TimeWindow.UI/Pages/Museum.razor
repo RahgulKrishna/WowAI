@@ -1,0 +1,42 @@
+@page "/museum"
+@inject AppState State
+
+@{
+    var c = State.Catalog;
+    var p = State.Progress;
+    var shown = _book == 0 ? c.Stories : c.InBook(_book).ToList();
+}
+<div class="title-row">
+    <Sunny Size="58" Mood="love" />
+    <div><h1>My museum</h1><p>@p.DoneCount of @c.Stories.Count objects</p></div>
+</div>
+<div class="filter">
+    <button class="chip @(_book == 0 ? "on" : null)" @onclick="() => _book = 0">All</button>
+    @for (var b = 1; b <= c.Books.Count; b++)
+    {
+        var book = b;
+        <button class="chip @(_book == book ? "on" : null)" @onclick="() => _book = book">Book @book</button>
+    }
+</div>
+<div class="museum">
+    @foreach (var s in shown)
+    {
+        var have = p.IsDone(s.Number);
+        <div class="exhibit @(have ? null : "locked")">
+            <div class="duo clean" style="--c:@Theme.BookColour(s.Book)">
+                @if (s.Cover is { } img) { <img src="@Theme.Asset(img)" alt="" /> }
+                @if (!have) { <span class="lock"><Icon Name="lock" Color="#9A8A76" Size="20" /></span> }
+            </div>
+            <div class="stand"></div>
+            <p>@(have ? s.MuseumObject : "?")</p>
+        </div>
+    }
+</div>
+@if (p.DoneCount == 0)
+{
+    <div class="say" style="margin:0 16px 20px;flex:none">Finish a story to put its old object here.</div>
+}
+
+@code {
+    private int _book;
+}

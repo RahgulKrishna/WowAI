@@ -1,0 +1,33 @@
+@page "/rewards"
+@inject AppState State
+
+@{
+    var p = State.Progress;
+    var week = p.Week(AppState.Today);
+    string[] days = ["M", "T", "W", "T", "F", "S", "S"];
+    var colours = new Dictionary<string, string> { ["book"] = "#C8652F", ["clock"] = "#2E6F95", ["mag"] = "#2FBF71", ["spark"] = "#7B5CFF", ["medal"] = "#D9822B", ["museum"] = "#9B4F96" };
+}
+<div class="hero-stars row">
+    <Sunny Size="64" Mood="excited" />
+    <div class="grow"><b><Star Size="30" Color="#fff" />@p.TotalStars</b><span style="font-weight:600;color:#6E4A10;font-size:13.5px">stars collected</span></div>
+</div>
+<div class="card" style="margin:12px 16px 0;padding:12px 14px">
+    <div class="row" style="justify-content:space-between"><b style="font-size:15px">This week</b><span style="color:#D9822B;font-weight:700;font-size:13px">@week.Count(d => d) sunny days</span></div>
+    <div class="week">
+        @for (var i = 0; i < 7; i++)
+        {
+            <div class="@(week[i] ? "on" : null)"><span><Icon Name="sun" Color="@(week[i] ? "#D9822B" : "#CDBFA9")" Size="18" /></span>@days[i]</div>
+        }
+    </div>
+</div>
+<div class="sec-h"><b>Badges</b><span>@p.Badges(State.Catalog).Count(b => b.Earned) of 6</span></div>
+<div class="badges">
+    @foreach (var b in p.Badges(State.Catalog))
+    {
+        var colour = colours[b.Icon];
+        <div class="badge card @(b.Earned ? "on" : null)">
+            <i style="@(b.Earned ? $"background:{colour};box-shadow:0 0 0 4px {colour}33" : null)"><Icon Name="@b.Icon" Color="@(b.Earned ? "#fff" : "#BCAE99")" Size="24" /></i>
+            <p>@b.Name</p>
+        </div>
+    }
+</div>

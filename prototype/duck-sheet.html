@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BYTE the duck: character sheet</title>
+<link rel="stylesheet" href="duck.css">
+<style>body{margin:0;background:#FFF8EC;font-family:Andika,system-ui,sans-serif;color:#2B2118;display:flex;flex-wrap:wrap;gap:24px;padding:24px}figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:24px;padding:16px}figcaption{font-size:18px;font-weight:700}</style>
+</head><body>
+<script src="duck.js"></script>
+<script>
+for (const [c, n] of [['', 'Idle'], ['talking', 'Talking'], ['happy', 'Happy'], ['oops', 'Oops'], ['dance', 'Dance']])
+  document.write(`<figure>${duckSvg(n === 'Idle' ? 420 : 200, c)}<figcaption>${n}</figcaption></figure>`);
+</script>
+</body></html>

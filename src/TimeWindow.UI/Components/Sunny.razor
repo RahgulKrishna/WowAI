@@ -1,0 +1,55 @@
+@* Sunny, the guide: a glossy yellow face that blinks, glances and reacts (wwwroot/sunny.css, tw.js). *@
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<div @ref="_host" class="@Class" style="width:@(Size)px;height:@(Size)px;flex:none" aria-hidden="true"></div>
+
+@code {
+    private ElementReference _host;
+    private string? _shownMood;
+    private bool _mounted;
+
+    [Parameter] public int Size { get; set; } = 60;
+    [Parameter] public string Mood { get; set; } = "happy";
+    /// <summary>Show the turning rays and sparkles around the face (default: only when big).</summary>
+    [Parameter] public bool? Rays { get; set; }
+    /// <summary>Now and then pull a surprise face on its own.</summary>
+    [Parameter] public bool Auto { get; set; }
+    [Parameter] public bool Follow { get; set; } = true;
+    [Parameter] public string? Class { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        try
+        {
+            if (firstRender)
+            {
+                await JS.InvokeVoidAsync("tw.mount", _host, Size, Mood, !(Rays ?? Size >= 100), Auto, Follow);
+                _shownMood = Mood;
+                _mounted = true;
+            }
+            else if (_mounted && _shownMood != Mood)
+            {
+                _shownMood = Mood;
+                await JS.InvokeVoidAsync("tw.mood", _host, Mood);
+            }
+        }
+        catch (JSDisconnectedException) { } // the screen closed meanwhile
+    }
+
+    /// <summary>A quick reaction, then back to the resting mood.</summary>
+    public async Task React(string mood, int ms = 1800)
+    {
+        if (_mounted)
+            await JS.InvokeVoidAsync("tw.react", _host, mood, ms);
+    }
+
+    /// <summary>Moves the mouth as if talking.</summary>
+    public async Task Talk(int ms)
+    {
+        if (_mounted)
+            await JS.InvokeVoidAsync("tw.talk", _host, ms);
+    }
+
+    public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+}

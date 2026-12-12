@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TimeWindow.Core/TimeWindow.Core.csproj" />
+    <Project Path="src/TimeWindow.UI/TimeWindow.UI.csproj" />
+    <Project Path="src/TimeWindow.Web/TimeWindow.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TimeWindow.Core.Tests/TimeWindow.Core.Tests.csproj" />
+  </Folder>
+</Solution>

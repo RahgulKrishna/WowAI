@@ -1,0 +1,114 @@
+name: Android
+
+# Builds the Time Window Android app (src/TimeWindow.Mobile) into an APK you can install on a phone.
+# Download it from the run page: Artifacts → wow-ai-android.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: microsoft
+          java-version: '17'
+
+      - name: Install the .NET Android tools
+        run: dotnet workload install maui-android
+
+      # Optional: the app's own key (repo secrets TW_KEYSTORE, base64, and TW_KEYSTORE_PASSWORD), so every build has the
+      # same signature and updates install over the old app. Without it the APK still installs, with a throwaway key.
+      - name: Use the Time Window signing key
+        env:
+          KEYSTORE: ${{ secrets.TW_KEYSTORE }}
+          TW_KEYSTORE_PASSWORD: ${{ secrets.TW_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::warning title=Throwaway key::Add the TW_KEYSTORE secrets so new versions install over old ones."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE" | tr -d '[:space:]' | base64 -d -i > "$RUNNER_TEMP/tw.keystore"
+          echo "SIGNING=-p:AndroidKeyStore=true -p:AndroidSigningKeyStore=$RUNNER_TEMP/tw.keystore -p:AndroidSigningKeyAlias=timewindow -p:AndroidSigningKeyPass=env:TW_KEYSTORE_PASSWORD -p:AndroidSigningStorePass=env:TW_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Build the APK
+        env:
+          TW_KEYSTORE_PASSWORD: ${{ secrets.TW_KEYSTORE_PASSWORD }}
+        run: |
+          set -o pipefail
+          dotnet publish src/TimeWindow.Mobile -f net10.0-android -c Release -o apk -p:AndroidSdkDirectory="$ANDROID_HOME" $SIGNING 2>&1 | tee build.log || {
+            # put the errors where they can be read without opening the log
+            grep -iE "error|exception|failed" build.log | grep -v "warning" | awk '!seen[$0]++' | head -25 \
+              | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | sed 's/^/::error title=Build errors::/'
+            echo
+            exit 1
+          }
+
+      - name: Keep only the installable APK
+        run: |
+          ls -la apk
+          mkdir -p out
+          cp "$(ls apk/*-Signed.apk | head -1)" out/WowAI.apk
+          echo "::notice title=APK ready::Download 'wow-ai-android' from this run's Artifacts, unzip it, and open WowAI.apk on the phone."
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: wow-ai-android
+          path: out/WowAI.apk
+          if-no-files-found: error
+
+  # Installs the APK on an Android emulator, opens it and takes a screenshot of the first screen.
+  emulator:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: wow-ai-android
+          path: out
+
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Open the app on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: |
+            adb install -r out/WowAI.apk
+            adb shell monkey -p com.rahgulkrishna.timewindow -c android.intent.category.LAUNCHER 1
+            sleep 25
+            adb exec-out screencap -p > first-screen.png
+            adb logcat -d | grep -iE "timewindow|blazor|AndroidRuntime|FATAL" | tail -60 || true
+            adb shell pidof com.rahgulkrishna.timewindow || { echo "::error title=App closed::Time Window was not running 25 seconds after opening."; exit 1; }
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: first-screen
+          path: first-screen.png
+          if-no-files-found: ignore

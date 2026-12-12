@@ -1,0 +1,2 @@
+- [Time Window design direction](time-window-design-direction.md) — real images, story-led, English-only UI; toy mockups rejected
+- [Teacher character source](teacher-character-source.md) — use pro 2D animal art from the net, not Claude-drawn SVG

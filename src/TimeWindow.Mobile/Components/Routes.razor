@@ -1,0 +1,30 @@
+@inject NavigationManager Nav
+
+@* If a screen fails, show what went wrong (so it can be reported) instead of a blank screen. *@
+<ErrorBoundary @ref="_boundary">
+    <ChildContent>
+        <Router AppAssembly="@typeof(MauiProgram).Assembly" AdditionalAssemblies="new[] { typeof(TimeWindow.UI.Layout.AppLayout).Assembly }">
+            <Found Context="routeData">
+                <RouteView RouteData="@routeData" DefaultLayout="@typeof(AppLayout)" />
+            </Found>
+        </Router>
+    </ChildContent>
+    <ErrorContent Context="error">
+        <div class="app-error" role="alert">
+            <h1>Something went wrong</h1>
+            <p>Take a screenshot of this and send it, then tap Try again.</p>
+            <pre>@error.GetType().Name: @error.Message</pre>
+            <button type="button" class="btn bk" @onclick="Recover">Try again</button>
+        </div>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    private ErrorBoundary? _boundary;
+
+    private void Recover()
+    {
+        _boundary?.Recover();
+        Nav.NavigateTo("", replace: true);
+    }
+}

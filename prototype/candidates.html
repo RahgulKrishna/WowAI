@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Teacher candidates (review only)</title>
+<style>
+body{margin:0;background:#FFF8EC;font-family:"Segoe UI",system-ui,sans-serif;color:#2B2118;padding:20px}
+h2{margin:18px 0 4px}p{margin:0 0 10px;color:#6B5E52}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+figure{margin:0;background:#fff;border-radius:20px;padding:10px;text-align:center}
+figure img{width:120px;height:120px;object-fit:contain}figcaption{font-weight:700}
+</style></head><body>
+<h2>A. Microsoft Fluent 3D (MIT licence, free for apps)</h2><p>Glossy 3D look, still image.</p>
+<div class="g" id="a"></div>
+<h2>B. Google Noto animated (CC BY 4.0, credit needed)</h2><p>Moves on its own (blinks, smiles).</p>
+<div class="g" id="b"></div>
+<script>
+const F=[['Lion','lion'],['Owl','owl'],['Fox','fox'],['Panda','panda'],['Rabbit face','rabbit_face'],['Monkey face','monkey_face'],['Tiger face','tiger_face'],['Koala','koala'],['Penguin','penguin'],['Baby chick','baby_chick'],['Parrot','parrot'],['Frog','frog'],['Dog face','dog_face'],['Unicorn','unicorn'],['Cat face','cat_face'],['Bear','bear']];
+a.innerHTML=F.map(([d,f])=>`<figure><img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/${encodeURIComponent(d)}/3D/${f}_3d.png" onerror="this.parentNode.remove()"><figcaption>${d}</figcaption></figure>`).join('');
+const N=[['Lion','1f981'],['Owl','1f989'],['Fox','1f98a'],['Panda','1f43c'],['Rabbit','1f430'],['Monkey','1f435'],['Tiger','1f42f'],['Koala','1f428'],['Penguin','1f427'],['Chick','1f425'],['Parrot','1f99c'],['Frog','1f438'],['Dog','1f436'],['Unicorn','1f984'],['Cat','1f431'],['Bear','1f43b']];
+b.innerHTML=N.map(([d,c])=>`<figure><img src="https://fonts.gstatic.com/s/e/notoemoji/latest/${c}/512.gif" onerror="this.parentNode.remove()"><figcaption>${d}</figcaption></figure>`).join('');
+</script></body></html>

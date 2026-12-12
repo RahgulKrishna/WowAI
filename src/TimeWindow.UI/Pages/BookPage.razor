@@ -1,0 +1,47 @@
+@page "/book/{Number:int}"
+@inject AppState State
+@inject NavigationManager Nav
+
+@{
+    var c = State.Catalog;
+    var p = State.Progress;
+    var stories = c.InBook(Number).ToList();
+    var colour = Theme.BookColour(Number);
+    var current = stories.FirstOrDefault(s => p.IsUnlocked(s.Number) && !p.IsDone(s.Number));
+}
+<div class="cover duo" style="--c:@colour">
+    @if (stories[0].Cover is { } img) { <img src="@Theme.Asset(img)" alt="" /> }
+    <a class="x" href="" style="background:rgba(255,255,255,.92)"><Icon Name="back" Color="var(--ink)" Size="18" /></a>
+    <div>
+        <div style="font-size:13px;font-weight:600;opacity:.9">Book @Number · @p.BookDone(c, Number) of @stories.Count done</div>
+        <h1>@c.BookTitle(Number)</h1>
+        <div class="bar" style="margin-top:10px"><i style="width:@(p.BookDone(c, Number) * 100 / stories.Count)%"></i></div>
+    </div>
+</div>
+<div class="path">
+    @foreach (var s in stories)
+    {
+        var open = p.IsUnlocked(s.Number);
+        var isNow = s == current;
+        <button class="step @(isNow ? "now" : null) @(open ? null : "locked")" disabled="@(!open)" @onclick="@(() => Nav.NavigateTo($"story/{s.Number}"))">
+            <span class="dot">
+                @if (isNow) { <Sunny Size="60" Mood="think" /> }
+                else
+                {
+                    <span class="duo clean" style="--c:@(open ? colour : "#E4DBCB")">@if (s.Cover is { } cv) { <img src="@Theme.Asset(cv)" alt="" style="@(open ? null : "opacity:.3")" /> }</span>
+                }
+            </span>
+            <span class="info card">
+                <span class="cap">Story @s.Number</span>
+                <b>@s.Title</b>
+                @if (p.IsDone(s.Number)) { <Stars Count="p.StarsFor(s.Number)" /> }
+                else if (isNow) { <span class="go">@(p.ResumeStory == s.Number ? "Continue" : "Start now")</span> }
+                else { <span style="display:block;margin-top:3px"><Icon Name="lock" Color="#7A6A58" Size="14" /></span> }
+            </span>
+        </button>
+    }
+</div>
+
+@code {
+    [Parameter] public int Number { get; set; }
+}

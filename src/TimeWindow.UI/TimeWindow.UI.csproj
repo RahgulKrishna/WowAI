@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!-- The app's screens, written once: shown by the Android app (TimeWindow.Mobile) and the browser preview (TimeWindow.Web). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the stories, read straight from the assembly so the app needs no network or file access -->
+    <EmbeddedResource Include="wwwroot\stories.json" LogicalName="stories.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TimeWindow.Core\TimeWindow.Core.csproj" />
+  </ItemGroup>
+
+</Project>

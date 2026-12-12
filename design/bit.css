@@ -1,0 +1,70 @@
+/* Bit: a dark glass ball with a glowing screen face. 1em = 1% of Bit's size. */
+.bit{position:relative;width:var(--s);height:var(--s);font-size:calc(var(--s) / 100);flex:none;--lx:0;--ly:0;--fc:#8EF3FF}
+.bit .ring{position:absolute;inset:-13%;border-radius:50%;border:max(2px,1.4em) solid var(--c);transform:rotateX(72deg) rotateZ(var(--r));opacity:.85}
+.bit .ball{position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 34% 24%,#6466E0 0,#30309A 28%,#16154F 62%,#090A24 100%);
+  box-shadow:inset -6em -9em 16em rgba(0,0,0,.55),inset 4em 5em 12em rgba(140,160,255,.22),0 0 26em rgba(100,130,255,.38)}
+.bit .ball::before{content:"";position:absolute;left:17%;top:7%;width:44%;height:23%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,0));transform:rotate(-18deg)}
+.bit .face{position:absolute;left:50%;top:50%;width:60em;height:46em;
+  transform:translate(calc(-50% + var(--lx) * 13em),calc(-50% + var(--ly) * 11em));transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.bit .eye,.bit .mouth{position:absolute;box-sizing:border-box;transition:all .2s ease}
+.bit .eye{top:4em;width:13em;height:21em;border-radius:7em;background:var(--fc);box-shadow:0 0 5em var(--fc)}
+.bit .eye.l{left:10em}.bit .eye.r{right:10em}
+.bit .mouth{left:50%;top:31em;width:18em;height:8em;margin-left:-9em;border:3.4em solid var(--fc);border-top:0;border-radius:0 0 10em 10em;filter:drop-shadow(0 0 2em var(--fc))}
+.bit .fx{position:absolute;right:6%;top:-12%;font:700 15em/1 Lexend,system-ui,sans-serif;color:var(--fc);text-shadow:0 0 .3em var(--fc)}
+.bit.blink .eye{transform:scaleY(.1)}
+
+/* happy: closed smiling eyes */
+.bit[data-m=happy] .eye,.bit[data-m=laugh] .eye,.bit[data-m=wink] .eye.r{top:9em;height:10em;background:transparent;border:3.6em solid var(--fc);border-bottom:0;border-radius:10em 10em 0 0;box-shadow:none;filter:drop-shadow(0 0 2em var(--fc))}
+.bit[data-m=happy] .mouth{width:24em;margin-left:-12em;height:10em}
+/* laugh: open mouth, bouncing */
+.bit[data-m=laugh]{--fc:#9DFFC9}
+.bit[data-m=laugh] .mouth,.bit[data-m=excited] .mouth{width:22em;height:13em;margin-left:-11em;border:0;background:var(--fc);border-radius:2em 2em 12em 12em}
+.bit[data-m=laugh] .face,.bit[data-m=excited] .face{animation:bitHop .45s ease-in-out infinite}
+/* wow: round eyes, small o */
+.bit[data-m=wow]{--fc:#B8F4FF}
+.bit[data-m=wow] .eye{width:16em;height:16em;top:5em;border-radius:50%}
+.bit[data-m=wow] .eye.l{left:8em}.bit[data-m=wow] .eye.r{right:8em}
+.bit[data-m=wow] .mouth{width:10em;height:11em;margin-left:-5em;border:3.4em solid var(--fc);border-radius:50%}
+/* think: looks up to the side, flat mouth, a question mark */
+.bit[data-m=think]{--fc:#FFE27A;--lx:.7!important;--ly:-.7!important}
+.bit[data-m=think] .eye{height:15em}
+.bit[data-m=think] .mouth{width:10em;height:3.4em;margin-left:-2em;border:0;background:var(--fc);border-radius:2em}
+.bit[data-m=think] .fx::after{content:"?";animation:bitFloat 1.6s ease-in-out infinite;display:block}
+/* wink */
+.bit[data-m=wink] .mouth{width:22em;margin-left:-11em;transform:rotate(-6deg)}
+/* love: heart eyes */
+.bit[data-m=love]{--fc:#FF8FC8}
+.bit[data-m=love] .eye{width:19em;height:17em;top:5em;border-radius:0;box-shadow:none;clip-path:polygon(50% 100%,4% 52%,0 28%,8% 7%,27% 0,50% 16%,73% 0,92% 7%,100% 28%,96% 52%);animation:bitBeat .7s ease-in-out infinite}
+.bit[data-m=love] .eye.l{left:7em}.bit[data-m=love] .eye.r{right:7em}
+/* sleepy: heavy eyes, z z */
+.bit[data-m=sleepy]{--fc:#7DAFD6;--lx:0!important;--ly:.35!important}
+.bit[data-m=sleepy] .eye{height:5em;top:12em;border-radius:3em}
+.bit[data-m=sleepy] .mouth{width:7em;height:7em;margin-left:-3.5em;border:3em solid var(--fc);border-radius:50%}
+.bit[data-m=sleepy] .fx::after{content:"z";display:block;animation:bitZ 2s ease-out infinite}
+/* oops: squeezed eyes > < */
+.bit[data-m=oops]{--fc:#FFB46B}
+.bit[data-m=oops] .eye{height:16em;top:6em;border-radius:0;box-shadow:none}
+.bit[data-m=oops] .eye.l{clip-path:polygon(0 0,100% 50%,0 100%,0 74%,56% 50%,0 26%)}
+.bit[data-m=oops] .eye.r{clip-path:polygon(100% 0,0 50%,100% 100%,100% 74%,44% 50%,100% 26%)}
+.bit[data-m=oops] .mouth{width:14em;height:6em;margin-left:-7em;border:3.4em solid var(--fc);border-bottom:0;border-radius:8em 8em 0 0;top:33em}
+/* sad: drooping lids, frown */
+.bit[data-m=sad]{--fc:#93B7FF;--ly:.3!important}
+.bit[data-m=sad] .eye{height:17em;top:7em}
+.bit[data-m=sad] .eye.l{clip-path:polygon(0 38%,100% 0,100% 100%,0 100%)}
+.bit[data-m=sad] .eye.r{clip-path:polygon(0 0,100% 38%,100% 100%,0 100%)}
+.bit[data-m=sad] .mouth{width:16em;height:7em;margin-left:-8em;top:34em;border:3.4em solid var(--fc);border-bottom:0;border-radius:9em 9em 0 0}
+/* excited: star eyes, jumping */
+.bit[data-m=excited]{--fc:#FFE066}
+.bit[data-m=excited] .eye{width:20em;height:20em;top:3em;border-radius:0;box-shadow:none;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);animation:bitSpin 1.2s linear infinite}
+.bit[data-m=excited] .eye.l{left:7em}.bit[data-m=excited] .eye.r{right:7em}
+/* talking: the mouth opens and closes while Bit speaks */
+.bit.talk .mouth{border:0!important;background:var(--fc);width:16em;margin-left:-8em;border-radius:3em 3em 9em 9em;animation:bitTalk .26s ease-in-out infinite alternate}
+
+@keyframes bitHop{50%{margin-top:-4em}}
+@keyframes bitFloat{50%{transform:translateY(-.15em) rotate(8deg)}}
+@keyframes bitBeat{50%{transform:scale(1.15)}}
+@keyframes bitSpin{to{transform:rotate(360deg)}}
+@keyframes bitZ{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(.4em,-.7em) scale(1.1)}}
+@keyframes bitTalk{from{height:3em}to{height:12em}}
+@media (prefers-reduced-motion:reduce){.bit *{animation:none!important;transition:none!important}}

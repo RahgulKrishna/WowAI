@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- Time Window for Android: the host page inside the app. Kept in step with src/TimeWindow.Web/wwwroot/index.html. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Time Window</title>
+    <base href="/" />
+    <link rel="stylesheet" href="_content/TimeWindow.UI/app.css" />
+    <link rel="stylesheet" href="_content/TimeWindow.UI/sunny.css" />
+    <style>
+        .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #FFC53D; font: 800 34px Lexend, Roboto, sans-serif; color: #22170C; transition: opacity .4s; }
+        .boot.out { opacity: 0; pointer-events: none; }
+        .app { max-width: none; border-radius: 0; box-shadow: none; margin: 0; height: 100dvh; }
+    </style>
+</head>
+<body>
+    <div id="boot" class="boot">Time Window</div>
+    <div id="app"></div>
+    <div id="blazor-error-ui">Something went wrong. <a href="." class="reload">Reload</a></div>
+    <script>
+        (function () {
+            var boot = document.getElementById('boot'), app = document.getElementById('app');
+            new MutationObserver(function (_, o) {
+                if (!app.firstElementChild) return;
+                o.disconnect(); boot.classList.add('out'); setTimeout(function () { boot.remove(); }, 450);
+            }).observe(app, { childList: true });
+        })();
+    </script>
+    <script src="_content/TimeWindow.UI/tw.js"></script>
+    <script src="_framework/blazor.webview.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Window design</title>
+<meta name="claude:search" content="Design mock-up, version 3, of a children's learning app that shows how everyday jobs were done long ago, with computers and with AI, told in six books with a yellow emoji guide on a sunburst background. Shows phone screens for welcome, bookshelf, lesson map, story page, ordering game, lesson complete and museum.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mascot.css">
+<style>
+:root{color-scheme:light;--ink:#22170C;--soft:#7A6A58;--line:#EDE3D0;--app:#FFFBF3;--y:#FFC53D;--yD:#D99A00;--g:#2FBF71;--gD:#1E9455}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#FFF4DC;color:var(--ink);font:16px/1.55 Lexend,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(#FFD84D,#FFE89A 60%,#FFF4DC);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;min-height:470px}
+.hero h1{font-size:clamp(46px,7vw,86px);line-height:1}
+.hero p{font-size:19px;color:#5E4A2E;max-width:32em;margin:18px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px}
+.facts b{display:block;font-size:34px;line-height:1}
+.facts span{color:#7A6440;font-size:14px}
+.cta{display:inline-flex;margin-top:26px;height:50px;align-items:center;padding:0 20px;border-radius:16px;background:var(--ink);color:#FFE27A;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #000}
+.heroM{justify-self:center;padding:90px}
+.sec h2{font-size:clamp(30px,4vw,44px);line-height:1.05}
+.sec .lead{color:var(--soft);max-width:48em;margin:10px 0 28px;font-size:17px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.bk{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 3px 0 var(--line);display:flex;flex-direction:column}
+.bk .cv{height:140px}
+.bk .cv h3{position:absolute;left:16px;right:16px;bottom:14px;font-size:23px;line-height:1.1;color:#fff}
+.bk .cv small{position:absolute;left:16px;top:14px;font-weight:600;color:#fff;font-size:13px}
+.bk ol{list-style:none;margin:0;padding:12px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.bk li{display:flex;gap:10px}.bk li span{color:var(--soft);width:28px;flex:none}
+.bk .rw{margin:auto 16px 16px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.bk .rw b{color:var(--ink);font-weight:600}
+.pattern{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:26px}
+.pattern div{border-radius:18px;padding:14px 16px;color:#fff;font-weight:600}
+.pattern small{display:block;font-weight:400;opacity:.9}
+.duo{position:relative;background:var(--c);overflow:hidden}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(1.08);mix-blend-mode:multiply}
+.duo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,12,4,.55))}
+.duo.clean::after{display:none}
+.duo>:not(img){z-index:1}
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:40px 24px;justify-items:center}
+figure{margin:0;width:300px}
+figcaption{text-align:center;margin-top:14px;font-weight:600}
+figcaption small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.dev{height:630px;border-radius:44px;background:#2B2118;padding:8px;box-shadow:0 26px 50px rgba(80,50,10,.28)}
+.scr{height:100%;border-radius:36px;overflow:hidden;position:relative;background:var(--app);display:flex;flex-direction:column}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:18px}
+.by{background:var(--y);box-shadow:0 4px 0 var(--yD)}
+.bg{background:var(--g);box-shadow:0 4px 0 var(--gD);color:#fff}
+.bw{background:#fff;box-shadow:0 4px 0 var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;font-weight:600;font-size:14px;background:#fff;box-shadow:0 2px 0 var(--line)}
+.say{background:#fff;border-radius:18px;padding:11px 14px;font-size:14.5px;line-height:1.4;box-shadow:0 2px 0 var(--line);font-weight:500}
+.ic{flex:none}
+.cap{font-size:12px;font-weight:600;color:var(--soft)}
+@media (max-width:780px){.hero .wrap{grid-template-columns:1fr}.heroM{grid-row:1;padding:70px}}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Time Window</h1>
+    <p>How did people do everyday jobs long ago? How did computers change them? How does AI help now? Six books, from sending a letter to building the future, with a smiling guide who reacts to everything the child does.</p>
+    <div class="facts"><div><b>6</b><span>books</span></div><div><b>30</b><span>lessons</span></div><div><b>3–13</b><span>years old</span></div><div><b>0</b><span>ads or purchases</span></div></div>
+    <a class="cta" href="mascot.html">See all of Sunny's faces</a>
+  </div>
+  <div class="heroM" id="heroM"></div>
+</div></header>
+
+<section class="band sec"><div class="wrap">
+  <h2>Every lesson tells one job in three steps</h2>
+  <p class="lead">Taken from your brief: same job, three times. Then a Duolingo-style game and a star.</p>
+  <div class="pattern">
+    <div style="background:#C8652F">Long ago<small>Letters by hand, cycle and train: many days</small></div>
+    <div style="background:#2E6F95">With computers<small>Email through wires: one second</small></div>
+    <div style="background:#7B5CFF">With AI<small>AI suggests words, the child chooses</small></div>
+    <div style="background:#1E9455">Game and star<small>Put them in order, oldest first</small></div>
+  </div>
+  <h2 style="margin-top:12px">The six books</h2>
+  <p class="lead">In order of development: everyday jobs, machines growing up, helpers at work, how AI learns, using AI wisely, and the future. Each finished book puts an old object into the child's museum.</p>
+  <div class="books" id="books"></div>
+</div></section>
+
+<section class="band sec" style="padding-top:8px"><div class="wrap">
+  <h2>The app screens</h2>
+  <p class="lead">Sunny (a working name) is on every screen and reacts: happy on stories, thinking on questions, laughing at right answers, star eyes when a lesson is done, heart eyes in the museum.</p>
+  <div class="phones" id="phones"></div>
+</div></section>
+
+<footer class="band" style="color:var(--soft);font-size:14px;padding-top:0;text-align:center">Design draft v3 for review. Lessons from brief/LESSONS.md. Photos are public domain (see PHOTO_CREDITS.md).</footer>
+
+<script src="mascot.js"></script>
+<script>
+{
+const P = n => '../prototype/img/' + n + '.jpg';
+const M = (s, mood, o = {}) => Mascot.html(s, Object.assign({ mood }, o));
+const star = (c = '#FFC53D', s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="${c}"/></svg>`;
+const L = (d, c = 'currentColor', s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const D = {
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  spk: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
+};
+
+const BOOKS = [
+  ['Everyday Things', '#C8652F', 'envelope', ['Message to Grandma', 'Taking a test', 'Doing sums', 'Finding an answer', 'Review game'], 'An old letter with a stamp'],
+  ['Machines Grow Up', '#A87B3E', 'eniac', ['How big was a computer?', 'Taking a photo', 'Finding the way: maps and driving', 'Talking far away', 'Review'], 'A room-sized computer photo'],
+  ['Helpers at Work', '#2E6F95', 'doctor', ['Visiting the doctor', 'Growing food', 'Making music', 'When AI gets it wrong', 'Review'], 'A stethoscope'],
+  ['How AI Learns', '#7B5CFF', 'library', ['Follow the recipe', 'Learning from examples', 'Spotting patterns', 'Guess the next word', 'Review'], 'A box of picture cards'],
+  ['Being AI-Smart', '#15958C', 'typing', ['Let\'s check it!', 'Real or made by AI?', 'Keep secrets safe', 'Who decides?', 'Review'], 'A magnifying glass'],
+  ['Build the Future', '#D9822B', 'classroom', ['Robots that help', 'To the Moon and beyond', 'Jobs of tomorrow', 'Invent something!', 'Museum opening'], 'A model rocket'],
+];
+document.getElementById('heroM').innerHTML = M(200, 'happy');
+document.getElementById('books').innerHTML = BOOKS.map(([t, c, img, lv, obj], i) => `<article class="bk">
+  <div class="cv duo" style="--c:${c}"><img src="${P(img)}" alt=""><small>Book ${i + 1}</small><h3>${t}</h3></div>
+  <ol>${lv.map((a, k) => `<li><span>${i + 1}.${k + 1}</span>${a}</li>`).join('')}</ol>
+  <div class="rw">Museum object: <b>${obj}</b></div></article>`).join('');
+
+/* ---------- screens ---------- */
+const S = [];
+const top = (pct, c) => `<div style="display:flex;align-items:center;gap:12px;padding:20px 18px 10px"><span style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 0 var(--line);display:grid;place-items:center;color:var(--soft)">${L(D.x)}</span><div style="flex:1;height:12px;border-radius:6px;background:#EEE5D3"><div style="width:${pct}%;height:12px;border-radius:6px;background:${c}"></div></div></div>`;
+const steps = on => `<div style="display:flex;gap:6px;margin:0 16px 10px">${[['Long ago', '#C8652F'], ['Computers', '#2E6F95'], ['AI', '#7B5CFF']].map(([n, c], k) => `<span style="flex:1;height:30px;border-radius:15px;display:grid;place-items:center;font-size:13px;font-weight:600;${k === on ? `background:${c};color:#fff` : 'background:#fff;color:#A8998A;box-shadow:0 2px 0 var(--line)'}">${n}</span>`).join('')}</div>`;
+
+S.push(['Welcome', 'Sunny says hello and talks; a grown-up picks the age once', `
+<div class="scr" style="background:linear-gradient(#FFD84D,#FFF1C2 70%)">
+  <div style="margin:110px auto 0">${M(140, 'happy', { talk: true })}</div>
+  <div class="say" style="margin:76px 24px 0;text-align:center">Hi, I'm Sunny! Let's see how people did things long ago!</div>
+  <h2 style="text-align:center;font-size:34px;margin-top:16px">Time Window</h2>
+  <div style="margin:auto 20px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,.6);border-radius:16px;padding:4px">${['3–5', '6–9', '10–13'].map((a, k) => `<div style="height:42px;border-radius:12px;display:grid;place-items:center;font-weight:600;${k == 1 ? 'background:var(--ink);color:#FFE27A' : 'color:#6E5A3A'}">${a}</div>`).join('')}</div>
+  <div class="btn bw" style="margin:0 20px 26px">Let's go</div>
+</div>`]);
+
+S.push(['Bookshelf (home)', 'The open book is big; the rest wait on the shelf', `
+<div class="scr">
+  <div style="display:flex;align-items:center;gap:8px;padding:18px 16px 6px">
+    ${M(40, 'wink', { plain: true })}<div style="flex:1;font-weight:700;font-size:18px;margin-left:6px">My books</div>
+    <span class="chip">${star()} 7</span><span class="chip" style="color:#D9822B">${L(D.sun, '#D9822B', 18)} 3</span>
+  </div>
+  <div class="duo" style="--c:#A87B3E;margin:10px 16px 0;height:250px;border-radius:24px">
+    <img src="${P('eniac')}" alt="">
+    <div style="position:absolute;left:16px;right:16px;bottom:16px;color:#fff">
+      <div style="font-size:13px;font-weight:600;opacity:.9">Book 2 · Lesson 3 of 5</div>
+      <div style="font-size:25px;font-weight:700;line-height:1.1;margin:2px 0 12px">Machines Grow Up</div>
+      <div class="btn by" style="height:46px;font-size:16px;color:var(--ink)">${L(D.play, 'currentColor', 16)} Continue</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0">
+    ${BOOKS.filter((_, i) => i != 1).slice(0, 4).map(([t, c, img], k) => `<div class="duo ${k ? 'clean' : ''}" style="--c:${k ? '#E4DBCB' : c};height:112px;border-radius:18px">
+      <img src="${P(img)}" alt="" style="${k ? 'opacity:.35' : ''}">
+      <div style="position:absolute;left:10px;right:10px;bottom:9px;font-weight:600;font-size:13px;line-height:1.2;color:${k ? '#7A6A58' : '#fff'}">${k ? L(D.lock, '#7A6A58', 16) + '<br>' : `<span style="display:flex;margin-bottom:3px">${star('#FFC53D', 14).repeat(3)}</span>`}${t}</div></div>`).join('')}
+  </div>
+</div>`]);
+
+const LV = [['2.1', 'How big was a computer?', 3, 'eniac'], ['2.2', 'Taking a photo', 2, 'phones'], ['2.3', 'Finding the way', 0, 'mail_train'], ['2.4', 'Talking far away', -1, 'phonograph'], ['2.5', 'Review game', -1, 'computer_woman']];
+S.push(['Book map', 'Lessons in order; Sunny waits at the next one', `
+<div class="scr">
+  <div class="duo" style="--c:#A87B3E;height:130px;flex:none"><img src="${P('eniac')}" alt=""><div style="position:absolute;left:18px;bottom:14px;color:#fff"><div style="font-size:13px;font-weight:600;opacity:.9">Book 2</div><div style="font-size:26px;font-weight:700;line-height:1.05">Machines Grow Up</div></div></div>
+  <div style="position:relative;padding:14px 16px 0;flex:1">
+    <div style="position:absolute;left:51px;top:28px;bottom:40px;width:3px;background:repeating-linear-gradient(#D6C9B2 0 6px,transparent 6px 12px)"></div>
+    ${LV.map(([n, t, s, img]) => { const cur = s === 0, lock = s < 0;
+      return `<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;position:relative">
+        <div style="width:72px;height:72px;flex:none;display:grid;place-items:center">
+          ${cur ? M(54, 'think', { plain: true }) : `<div class="duo clean" style="--c:${lock ? '#E4DBCB' : '#A87B3E'};width:58px;height:58px;border-radius:50%"><img src="${P(img)}" alt="" style="${lock ? 'opacity:.3' : ''}"></div>`}
+        </div>
+        <div style="flex:1;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 2px 0 var(--line);${cur ? 'outline:2px solid #A87B3E;' : ''}${lock ? 'opacity:.55' : ''}">
+          <div class="cap">Lesson ${n}</div><div style="font-weight:600;font-size:15px;line-height:1.25">${t}</div>
+          ${s > 0 ? `<div style="display:flex;margin-top:2px">${[0, 1, 2].map(k => star(k < s ? '#FFC53D' : '#E6DDCC', 15)).join('')}</div>` : cur ? `<div style="color:#8A6022;font-weight:700;font-size:13px">Play now</div>` : L(D.lock, '#7A6A58', 15)}
+        </div></div>`; }).join('')}
+  </div>
+</div>`]);
+
+S.push(['Story page', 'Lesson 2.1, long ago: a real photo and Sunny says "Wow!"', `
+<div class="scr">
+  ${top(30, '#A87B3E')}
+  ${steps(0)}
+  <div style="margin:0 16px;height:220px;border-radius:24px;overflow:hidden;position:relative">
+    <img src="${P('eniac')}" alt="ENIAC, an early computer that filled a room" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)">
+    <span class="chip" style="position:absolute;right:12px;bottom:12px">As big as a room!</span>
+  </div>
+  <h3 style="font-size:23px;line-height:1.15;margin:16px 18px 0">The first computers were as big as a room!</h3>
+  <div style="display:flex;gap:10px;align-items:flex-start;margin:14px 16px 0">${M(54, 'wow', { plain: true, talk: true })}<div class="say" style="flex:1">People plugged long cables between tall cabinets to make it work.</div></div>
+  <div style="margin:auto 16px 22px;display:flex;gap:10px"><div class="btn bw" style="width:56px">${L(D.spk, '#8A6022', 24)}</div><div class="btn bg" style="flex:1">Next</div></div>
+</div>`]);
+
+S.push(['Game: big to small', 'Lesson 2.1 game: tap the computers from biggest to smallest', `
+<div class="scr">
+  ${top(80, '#A87B3E')}
+  <div style="padding:0 18px"><div class="cap">Which one is biggest?</div><div style="font-size:22px;font-weight:700;line-height:1.15">Tap them: big to small</div></div>
+  <div style="display:flex;flex-direction:column;gap:10px;margin:12px 16px 0">
+    ${[['A room-sized computer', 'eniac', 1], ['A desk computer', 'computer_woman', 2], ['A phone', 'phones', 3]].map(([t, img, n]) => `<div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:7px;box-shadow:0 2px 0 var(--line);outline:3px solid #2FBF71">
+      <img src="${P(img)}" alt="" style="width:86px;height:62px;border-radius:12px;object-fit:cover;flex:none"><div style="flex:1;font-weight:600">${t}</div><span style="width:32px;height:32px;border-radius:50%;background:#2FBF71;color:#fff;display:grid;place-items:center;font-weight:700;margin-right:6px">${n}</span></div>`).join('')}
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#E3F6EA;padding:14px 18px 20px;border-radius:26px 26px 0 0">
+    <div style="display:flex;align-items:center;gap:12px;color:#167A45;font-weight:700;font-size:21px">${M(46, 'laugh', { plain: true })} You got it!</div>
+    <div style="font-size:14.5px;margin:6px 0 12px;color:#24523A">People made computers smaller, step by step.</div>
+    <div class="btn bg">Continue</div>
+  </div>
+</div>`]);
+
+S.push(['Lesson complete', 'Stars, star eyes, and a new object for the museum', `
+<div class="scr" style="background:linear-gradient(#FFD84D,#FFF1C2 75%)">
+  <div style="display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-top:26px">${star('#FFFFFF', 50)}${star('#FFFFFF', 68)}${star('#FFFFFF', 50)}</div>
+  <div style="text-align:center;font-size:30px;font-weight:700;margin-top:4px">Lesson complete!</div>
+  <div style="margin:64px auto 0">${M(110, 'excited')}</div>
+  <div style="margin:70px 30px 0;background:#fff;border-radius:20px;padding:10px;display:flex;gap:12px;align-items:center;transform:rotate(-2deg);box-shadow:0 4px 0 rgba(120,80,0,.15)">
+    <div class="duo clean" style="--c:#A87B3E;width:70px;height:82px;border-radius:12px;flex:none"><img src="${P('eniac')}" alt=""></div>
+    <div><div class="cap" style="color:#8A6022">New in your museum</div><div style="font-weight:700;font-size:18px;line-height:1.15">The room-sized computer</div></div>
+  </div>
+  <div style="margin:auto 18px 22px;display:flex;gap:10px"><div class="btn bw" style="width:96px">Again</div><div class="btn" style="flex:1;background:var(--ink);color:#FFE27A;box-shadow:0 4px 0 #000">Next lesson</div></div>
+</div>`]);
+
+S.push(['My museum', 'Old objects fill the stands as books are finished', `
+<div class="scr">
+  <div style="display:flex;align-items:center;gap:12px;padding:20px 18px 4px">${M(56, 'love', { plain: true })}<div><div style="font-size:24px;font-weight:700;line-height:1">My museum</div><div style="color:var(--soft);font-size:14px;margin-top:4px">2 of 6 objects</div></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 16px 0">
+    ${BOOKS.map(([t, c, img, , obj], i) => { const on = i < 2;
+      return `<div style="text-align:center"><div class="duo clean" style="--c:${on ? c : '#E4DBCB'};height:108px;border-radius:16px 16px 4px 4px"><img src="${P(img)}" alt="" style="${on ? '' : 'opacity:.25'}">${on ? '' : `<span style="position:absolute;inset:0;display:grid;place-items:center">${L(D.lock, '#9A8A76', 22)}</span>`}</div>
+        <div style="height:10px;margin:0 6px;border-radius:0 0 8px 8px;background:${on ? '#D8C3A0' : '#ECE3D3'}"></div>
+        <div style="font-size:12.5px;font-weight:600;margin-top:5px;line-height:1.2;color:${on ? 'var(--ink)' : '#B1A491'}">${on ? obj : 'Book ' + (i + 1)}</div></div>`; }).join('')}
+  </div>
+</div>`]);
+
+document.getElementById('phones').innerHTML = S.map(([t, d, h]) => `<figure><div class="dev">${h}</div><figcaption>${t}<small>${d}</small></figcaption></figure>`).join('');
+document.querySelectorAll('.sun').forEach(el => {
+  Mascot.live(el);
+  if (el.hasAttribute('data-talk')) { const t = () => { Mascot.talk(el, 2200); setTimeout(t, 4200 + Math.random() * 2000); }; setTimeout(t, 800); }
+});
+}
+</script>
+</body>
+</html>

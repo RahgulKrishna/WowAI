@@ -1,0 +1,2781 @@
+{
+ "books": [
+  "Talking and Learning",
+  "On the Move",
+  "Home and Town",
+  "Making and Creating",
+  "Science and Health"
+ ],
+ "stories": [
+  {
+   "number": 1,
+   "book": 1,
+   "title": "Sending a message",
+   "question": "How did people send a message to someone far away?",
+   "then": "Weeks",
+   "now": "1 second",
+   "museumObject": "An old letter with a stamp",
+   "stages": [
+    {
+     "title": "Runners and riders",
+     "year": "Long ago",
+     "picture": "A dak runner with a spear and bells (old print)",
+     "mood": "wow",
+     "line": "Long, long ago, runners and riders carried messages, passing them on from village to village. In India, dak runners rang bells as they ran!",
+     "howHard": "Weeks · many runners",
+     "sound": "Footsteps and bells"
+    },
+    {
+     "title": "Letters and the post",
+     "year": "1840",
+     "picture": "have:postman_bike",
+     "mood": "happy",
+     "line": "Then came post offices and stamps. A postman collected your letter, and trains carried it far away.",
+     "howHard": "Days · postman, sorter, train crew",
+     "sound": "Stamp thump, train whistle"
+    },
+    {
+     "title": "The telegraph",
+     "year": "1844",
+     "picture": "A telegraph key",
+     "mood": "excited",
+     "line": "Then the telegraph sent dots and dashes along wires. Click, click! But only short words, tapped by an operator.",
+     "howHard": "Minutes · 2 operators",
+     "sound": "Telegraph clicks"
+    },
+    {
+     "title": "Email",
+     "year": "1971",
+     "picture": "have:computer_woman",
+     "mood": "excited",
+     "line": "Then computers sent email. Type, press send, and it arrives anywhere in one second!",
+     "howHard": "1 second · just you",
+     "sound": "Whoosh"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "have:phones",
+     "mood": "love",
+     "line": "Now AI helps too! It moves junk mail away by itself, suggests quick replies, types what you say, and translates your message into Grandma's language.",
+     "howHard": "1 second · you, with an AI helper",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Automatic",
+     "text": "Nearly half of all emails are junk. AI spots them and moves them away for you."
+    },
+    {
+     "name": "Easier",
+     "text": "Can't type yet? Speak, and AI writes your words."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI suggests a quick reply, like “See you soon!”"
+    },
+    {
+     "name": "Faster",
+     "text": "AI translates your message in a second."
+    }
+   ],
+   "lastLine": "AI helps you write. You choose the words that sound like you.",
+   "facts": [
+    {
+     "text": "About 2,500 years ago, Persian riders passed messages from station to station, with a fresh horse at each one.",
+     "source": "Encyclopaedia Britannica"
+    },
+    {
+     "text": "India's first telegraph line opened in 1851, near Kolkata.",
+     "source": "Department of Posts / BSNL history"
+    },
+    {
+     "text": "In 1971 Ray Tomlinson sent the first email between computers and chose the @ sign.",
+     "source": "Computer History Museum"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Put them in order, oldest first",
+     "answer": "runner → letter → telegraph → email"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What does AI do with junk email?",
+     "answer": "Moves it away by itself",
+     "wrong": [
+      "Prints it on paper",
+      "Sends it to Grandma"
+     ]
+    },
+    {
+     "kind": "match",
+     "prompt": "Match each way to its time",
+     "answer": "runner ↔ weeks · letter ↔ days · email ↔ 1 second"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "book": 1,
+   "title": "Talking far away",
+   "question": "How did people talk to someone in another town, or another country?",
+   "then": "Shouting and drums",
+   "now": "Talk in any language, face to face",
+   "museumObject": "An old telephone",
+   "stages": [
+    {
+     "title": "Drums and smoke",
+     "year": "Long ago",
+     "picture": "Talking drums or a hilltop signal fire (old print)",
+     "mood": "wow",
+     "line": "Long ago, people sent signals with drums, horns and smoke from hilltops. Only simple messages could travel.",
+     "howHard": "Simple signals only",
+     "sound": "Drum beats"
+    },
+    {
+     "title": "The telephone",
+     "year": "1876",
+     "picture": "An old wall telephone with a handle",
+     "mood": "excited",
+     "line": "Then the telephone carried real voices along wires! An operator connected every call by hand.",
+     "howHard": "Minutes to connect · an operator",
+     "sound": "Old phone bell ringing"
+    },
+    {
+     "title": "Mobile phones",
+     "year": "1973",
+     "picture": "An early brick-shaped mobile phone",
+     "mood": "happy",
+     "line": "Then phones lost their wires. You could call from the street, a bus, anywhere!",
+     "howHard": "Seconds · just you",
+     "sound": "Ring-ring tone"
+    },
+    {
+     "title": "Video calls",
+     "year": "2000s",
+     "picture": "have:phones",
+     "mood": "love",
+     "line": "Then video calls showed faces. Grandma could see you wave!",
+     "howHard": "Seconds · see and hear",
+     "sound": "Video call pop"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A phone showing two languages side by side",
+     "mood": "excited",
+     "line": "Now AI can translate while you talk, so friends who speak different languages understand each other. It can write captions for people who can't hear, and voice helpers call family when you ask.",
+     "howHard": "Instant · any language",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Smarter",
+     "text": "AI translates your words into another language as you speak."
+    },
+    {
+     "name": "Easier",
+     "text": "Say “Call Grandma”, and the phone does it."
+    },
+    {
+     "name": "Automatic",
+     "text": "Live captions appear by themselves for people who cannot hear."
+    },
+    {
+     "name": "Faster",
+     "text": "No operator, no waiting: talk in a second."
+    }
+   ],
+   "lastLine": "AI can mishear words, so friends ask again kindly.",
+   "facts": [
+    {
+     "text": "In 1876 Alexander Graham Bell made the first telephone call: “Mr. Watson, come here, I want to see you.”",
+     "source": "Library of Congress"
+    },
+    {
+     "text": "In 1973 Martin Cooper made the first call from a handheld mobile phone.",
+     "source": "Computer History Museum"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "drums → telephone → mobile phone → AI translation"
+    },
+    {
+     "kind": "choose",
+     "prompt": "Who connected early telephone calls?",
+     "answer": "An operator, by hand",
+     "wrong": [
+      "A robot",
+      "The postman"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "How can AI help two friends who speak different languages?",
+     "answer": "It translates as they talk",
+     "wrong": [
+      "It talks louder",
+      "It hangs up the call"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "book": 1,
+   "title": "Finding an answer",
+   "question": "Why does the Moon change shape? How did people find answers?",
+   "then": "A trip to the library",
+   "now": "An answer in seconds, then check it",
+   "museumObject": "An old encyclopedia volume",
+   "stages": [
+    {
+     "title": "Asking elders",
+     "year": "Long ago",
+     "picture": "Elders telling stories under a tree (painting)",
+     "mood": "happy",
+     "line": "Long ago, children asked grandparents and wise people. Answers lived in people's memories.",
+     "howHard": "Only what people remembered",
+     "sound": "Birds and wind"
+    },
+    {
+     "title": "Libraries",
+     "year": "Over 2,000 years ago",
+     "picture": "have:library",
+     "mood": "wow",
+     "line": "Then people built libraries full of books. You walked there and searched shelf by shelf.",
+     "howHard": "Hours · walk, search, read",
+     "sound": "Pages turning"
+    },
+    {
+     "title": "Encyclopedias",
+     "year": "1768",
+     "picture": "A row of old encyclopedia books",
+     "mood": "think",
+     "line": "Then encyclopedias put facts from A to Z in big books at home. Heavy, but handy!",
+     "howHard": "Minutes · look up the letter",
+     "sound": "Heavy book thud"
+    },
+    {
+     "title": "Web search",
+     "year": "1990s",
+     "picture": "have:typing",
+     "mood": "excited",
+     "line": "Then search on the internet found millions of pages in a second. But you still had to read many to find your answer.",
+     "howHard": "Seconds to search · minutes to read",
+     "sound": "Keyboard clicks"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A phone explaining the Moon with a picture",
+     "mood": "love",
+     "line": "Now AI can explain the answer in simple words, with a picture: the Sun lights half the Moon, and we see more or less of it as it goes around Earth. And we check it in a good book!",
+     "howHard": "Seconds · ask, then check",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Faster",
+     "text": "One clear answer in seconds instead of hours of searching."
+    },
+    {
+     "name": "Easier",
+     "text": "Ask in your own words, even by speaking."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI explains step by step, at your level."
+    },
+    {
+     "name": "Automatic",
+     "text": "It can sum up a long page into three short lines."
+    }
+   ],
+   "lastLine": "AI can be wrong, so good finders check in a book or ask a grown-up.",
+   "facts": [
+    {
+     "text": "The Encyclopaedia Britannica was first published in Edinburgh in 1768.",
+     "source": "Encyclopaedia Britannica"
+    },
+    {
+     "text": "The Sun always lights half of the Moon; as the Moon goes around Earth we see different amounts of the sunny half.",
+     "source": "NASA"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "elders → library → encyclopedia → web search → AI"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What lights up the Moon?",
+     "answer": "The Sun",
+     "wrong": [
+      "Street lights",
+      "The stars"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "After AI answers, what do good finders do?",
+     "answer": "Check it",
+     "wrong": [
+      "Believe every word",
+      "Forget it"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "book": 1,
+   "title": "Going to school",
+   "question": "How did children learn long ago, and how does AI help now?",
+   "then": "One teacher for everyone",
+   "now": "Practice made just for you",
+   "museumObject": "A school slate",
+   "stages": [
+    {
+     "title": "Verandah schools",
+     "year": "Long ago",
+     "picture": "A village verandah (thinnai) school (old print)",
+     "mood": "happy",
+     "line": "Long ago in Tamil Nadu, children learned on the verandah of a house, called a thinnai school. They wrote letters in sand!",
+     "howHard": "One teacher · many children",
+     "sound": "Children reciting"
+    },
+    {
+     "title": "Slates and chalk",
+     "year": "1800s",
+     "picture": "have:classroom",
+     "mood": "wow",
+     "line": "Then classrooms had slates and chalk. The teacher checked every slate by hand.",
+     "howHard": "Hours of checking",
+     "sound": "Chalk squeak"
+    },
+    {
+     "title": "Machines check tests",
+     "year": "1937",
+     "picture": "A bubble answer sheet and pencil",
+     "mood": "excited",
+     "line": "Then machines learned to read pencil marks on answer sheets. Piles of tests were checked fast!",
+     "howHard": "Minutes to check a pile",
+     "sound": "Machine whirr"
+    },
+    {
+     "title": "Computers in class",
+     "year": "1990s",
+     "picture": "have:computer_woman",
+     "mood": "think",
+     "line": "Then computers came to schools. Children could type, draw and find facts.",
+     "howHard": "One lesson for the whole class",
+     "sound": "Computer startup chime"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A tablet giving a picture hint",
+     "mood": "love",
+     "line": "Now AI can give each child practice at their own level. Too easy? A harder one. Stuck? A hint. The teacher sees who needs help!",
+     "howHard": "Practice just for you",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Smarter",
+     "text": "Practice changes to fit each child: not too easy, not too hard."
+    },
+    {
+     "name": "Faster",
+     "text": "Answers are checked instantly, so you learn from mistakes right away."
+    },
+    {
+     "name": "Easier",
+     "text": "AI can read a lesson aloud or explain it another way."
+    },
+    {
+     "name": "Automatic",
+     "text": "Teachers see who needs help, without checking every page."
+    }
+   ],
+   "lastLine": "AI helps you practise. Learning happens in your own head, and teachers still help.",
+   "facts": [
+    {
+     "text": "Thinnai schools were small village schools held on the raised verandah of a house in South India.",
+     "source": "Tamil Nadu school history (State Council of Educational Research and Training)"
+    },
+    {
+     "text": "In 1937 IBM began selling the 805 Test Scoring Machine, based on an idea by a teacher, Reynold Johnson.",
+     "source": "IBM History"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "verandah school → slate → test machine → AI practice"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What can AI do when a question is too hard?",
+     "answer": "Give a hint or an easier question",
+     "wrong": [
+      "Do it for you",
+      "Stop the lesson"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Where does learning happen?",
+     "answer": "In your head",
+     "wrong": [
+      "In the tablet",
+      "In the chalk"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "book": 1,
+   "title": "Reading and writing for everyone",
+   "question": "How can people who cannot see or hear well read and talk?",
+   "then": "Waiting for someone to read to you",
+   "now": "Your phone reads and describes the world",
+   "museumObject": "A Braille book",
+   "stages": [
+    {
+     "title": "Someone reads to you",
+     "year": "Long ago",
+     "picture": "A person reading aloud (painting)",
+     "mood": "think",
+     "line": "Long ago, a person who could not see had to wait for someone to read to them.",
+     "howHard": "Always need a helper",
+     "sound": "Quiet room"
+    },
+    {
+     "title": "Braille",
+     "year": "1824",
+     "picture": "Braille dots on paper (close-up)",
+     "mood": "wow",
+     "line": "Then Louis Braille, who was blind, invented raised dots you read with your fingers. He was only 15!",
+     "howHard": "Read alone · special books",
+     "sound": "Paper rustle"
+    },
+    {
+     "title": "Talking books",
+     "year": "1930s",
+     "picture": "An old record player playing a talking book",
+     "mood": "happy",
+     "line": "Then talking books recorded people reading whole stories aloud.",
+     "howHard": "Only recorded books",
+     "sound": "Record crackle"
+    },
+    {
+     "title": "Screen readers",
+     "year": "1990s",
+     "picture": "A computer reading text aloud with headphones",
+     "mood": "excited",
+     "line": "Then computers read the words on a screen out loud.",
+     "howHard": "Only typed words",
+     "sound": "Robot-like voice beep"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A phone camera pointed at a street sign",
+     "mood": "love",
+     "line": "Now AI can look through a phone camera and say what it sees: a bus number, a menu, a friend's smile. It writes live captions for people who can't hear, and turns speech into text.",
+     "howHard": "Instant · anywhere",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Easier",
+     "text": "Point the phone at a sign, and AI reads it aloud."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI can describe a photo: “Two children playing football.”"
+    },
+    {
+     "name": "Automatic",
+     "text": "Captions appear on videos by themselves."
+    },
+    {
+     "name": "Faster",
+     "text": "No waiting for a helper: read anything, anytime."
+    }
+   ],
+   "lastLine": "AI opens doors for everyone. People check that it describes things correctly.",
+   "facts": [
+    {
+     "text": "Louis Braille published his raised-dot system in 1829, after starting work on it as a teenager in 1824.",
+     "source": "Royal National Institute of Blind People"
+    },
+    {
+     "text": "Talking books for blind readers began in the 1930s on long-playing records.",
+     "source": "American Foundation for the Blind"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "choose",
+     "prompt": "How old was Louis Braille when he invented his dots?",
+     "answer": "15",
+     "wrong": [
+      "5",
+      "40"
+     ]
+    },
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "Braille → talking book → screen reader → AI camera"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What can AI do through a phone camera?",
+     "answer": "Say what it sees",
+     "wrong": [
+      "Make it rain",
+      "Paint a picture"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "book": 2,
+   "title": "Finding the way",
+   "question": "How did travellers know which way to go?",
+   "then": "Stars and guesses",
+   "now": "A map that knows where you are",
+   "museumObject": "An old compass",
+   "stages": [
+    {
+     "title": "The stars",
+     "year": "Long ago",
+     "picture": "A starry night sky (NASA)",
+     "mood": "wow",
+     "line": "Long ago, sailors and travellers followed the stars at night. The North Star always showed the way.",
+     "howHard": "Only on clear nights",
+     "sound": "Waves and wind"
+    },
+    {
+     "title": "The compass",
+     "year": "Over 900 years ago",
+     "picture": "An old magnetic compass",
+     "mood": "happy",
+     "line": "Then the compass pointed north, day or night, even in clouds!",
+     "howHard": "Any weather · still need a map",
+     "sound": "Needle spin"
+    },
+    {
+     "title": "Paper maps",
+     "year": "1500s",
+     "picture": "An old paper map",
+     "mood": "think",
+     "line": "Then paper maps showed roads, rivers and towns. You had to find yourself on it!",
+     "howHard": "Easy to get lost",
+     "sound": "Paper unfolding"
+    },
+    {
+     "title": "GPS",
+     "year": "1995",
+     "picture": "A satellite above Earth (NASA)",
+     "mood": "excited",
+     "line": "Then satellites in space helped devices know exactly where you are, anywhere on Earth.",
+     "howHard": "A dot on the map",
+     "sound": "Satellite beep"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A map app showing a faster road around traffic",
+     "mood": "love",
+     "line": "Now AI looks at traffic from millions of trips and finds a faster road around jams. It tells you when you'll arrive!",
+     "howHard": "Best road · on time",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Smarter",
+     "text": "AI finds a faster road around traffic jams."
+    },
+    {
+     "name": "Faster",
+     "text": "It tells you exactly when you'll arrive."
+    },
+    {
+     "name": "Easier",
+     "text": "Spoken directions: “Turn left in 100 metres.”"
+    },
+    {
+     "name": "Safer",
+     "text": "It warns about closed roads and accidents ahead."
+    }
+   ],
+   "lastLine": "AI picks a road. People still read signs and watch where they go.",
+   "facts": [
+    {
+     "text": "GPS uses about 30 satellites; your phone listens to at least 4 of them to find where you are.",
+     "source": "GPS.gov"
+    },
+    {
+     "text": "Sailors in China used magnetic compasses at sea more than 900 years ago.",
+     "source": "Smithsonian"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "stars → compass → paper map → GPS → AI routes"
+    },
+    {
+     "kind": "choose",
+     "prompt": "How many satellites does a phone need to find you?",
+     "answer": "At least 4",
+     "wrong": [
+      "1",
+      "100"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "How does AI find a faster road?",
+     "answer": "It looks at traffic from many trips",
+     "wrong": [
+      "It guesses",
+      "It asks the stars"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "book": 2,
+   "title": "Driving",
+   "question": "How did people travel to the next town?",
+   "then": "A whole day on a cart",
+   "now": "Under an hour, in a car that helps keep you safe",
+   "museumObject": "A toy bullock cart",
+   "stages": [
+    {
+     "title": "Walking and carts",
+     "year": "Long ago",
+     "picture": "A bullock cart on a village road",
+     "mood": "happy",
+     "line": "Long ago, people walked or rode in carts pulled by bullocks and horses. Slow and bumpy!",
+     "howHard": "A whole day to the next town",
+     "sound": "Cart wheels, bullock bells"
+    },
+    {
+     "title": "The first cars",
+     "year": "1886",
+     "picture": "Carl Benz's first motor car",
+     "mood": "wow",
+     "line": "Then Carl Benz built a car with an engine! No animals needed. But roads were few, and you started it by hand.",
+     "howHard": "As fast as a bicycle · very few cars",
+     "sound": "Put-put engine"
+    },
+    {
+     "title": "Cars for everyone",
+     "year": "1908",
+     "picture": "A Ford Model T and a factory line",
+     "mood": "excited",
+     "line": "Then factories made cars quickly, so many families could buy one. Traffic lights kept roads safe.",
+     "howHard": "Much faster · millions of cars",
+     "sound": "Factory clank, car horn"
+    },
+    {
+     "title": "Computers in cars",
+     "year": "1990s",
+     "picture": "A car dashboard with a map screen",
+     "mood": "think",
+     "line": "Then small computers went inside cars. They helped brakes stop safely and showed maps.",
+     "howHard": "Driver does everything, with helpers",
+     "sound": "Beep beep"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A car with cameras and sensors",
+     "mood": "love",
+     "line": "Now AI watches the road with cameras. It can brake by itself if something is suddenly in front, keep the car in its lane, and park. In some cities, taxis even drive themselves!",
+     "howHard": "Driver helped by AI",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Safer",
+     "text": "If someone steps onto the road, the car can brake by itself, faster than a person can react."
+    },
+    {
+     "name": "Automatic",
+     "text": "The car can park itself and keep a safe gap."
+    },
+    {
+     "name": "Easier",
+     "text": "Long drives are less tiring with AI helping steer."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI finds a road around traffic jams."
+    }
+   ],
+   "lastLine": "AI helps drive. Grown-ups stay in charge of the car and keep watching.",
+   "facts": [
+    {
+     "text": "Carl Benz built the first car with a petrol engine in 1886, in Germany.",
+     "source": "Mercedes-Benz Museum"
+    },
+    {
+     "text": "Henry Ford's moving assembly line (1913) cut the time to build a Model T from about 12 hours to about 90 minutes.",
+     "source": "The Henry Ford"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "bullock cart → first car → cars for everyone → car with AI"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What can a car with AI do by itself?",
+     "answer": "Brake if something is suddenly in front",
+     "wrong": [
+      "Fly over traffic",
+      "Choose where you go"
+     ]
+    },
+    {
+     "kind": "sort",
+     "prompt": "AI can help / People decide",
+     "answer": "braking, parking / where to go, being careful"
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "book": 2,
+   "title": "Travelling by train",
+   "question": "How did people catch a train and know when it would come?",
+   "then": "Long queues and paper tickets",
+   "now": "Book on a phone, know exactly when the train comes",
+   "museumObject": "An old cardboard train ticket",
+   "stages": [
+    {
+     "title": "The first trains",
+     "year": "1853",
+     "picture": "An early steam train (old print)",
+     "mood": "wow",
+     "line": "In 1853, India's first passenger train ran from Bombay to Thane. Choo choo! Steam engines pulled the carriages.",
+     "howHard": "A new adventure",
+     "sound": "Steam whistle"
+    },
+    {
+     "title": "Flags and signals",
+     "year": "1800s",
+     "picture": "A station master with a flag and lamp",
+     "mood": "happy",
+     "line": "Station masters waved flags and lamps, and telegraph messages told the next station a train was coming.",
+     "howHard": "People watched every train",
+     "sound": "Bell and flag flap"
+    },
+    {
+     "title": "Paper tickets and queues",
+     "year": "1900s",
+     "picture": "A busy ticket counter (old photo)",
+     "mood": "think",
+     "line": "You stood in a long line, and a clerk wrote your seat in a big book by hand.",
+     "howHard": "Hours in the queue",
+     "sound": "Crowd murmur"
+    },
+    {
+     "title": "Computer tickets",
+     "year": "1986",
+     "picture": "A printed computer train ticket",
+     "mood": "excited",
+     "line": "In 1986, Indian Railways began booking seats by computer. Later you could book on the internet from home!",
+     "howHard": "Minutes · from home",
+     "sound": "Printer buzz"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A phone app showing a live train position",
+     "mood": "love",
+     "line": "Now AI helps predict when your train will arrive, spots parts that need fixing before they break, and some metro trains drive themselves!",
+     "howHard": "Live times · safer trains",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Safer",
+     "text": "AI listens to wheels and tracks and warns engineers before a part breaks."
+    },
+    {
+     "name": "Smarter",
+     "text": "It predicts delays, so you know when your train will really come."
+    },
+    {
+     "name": "Automatic",
+     "text": "Some metro lines run without a driver, guided by computers."
+    },
+    {
+     "name": "Easier",
+     "text": "Book a ticket on a phone in a minute."
+    }
+   ],
+   "lastLine": "AI helps trains run safely. Engineers and staff check and decide.",
+   "facts": [
+    {
+     "text": "India's first passenger train ran from Bombay (Mumbai) to Thane on 16 April 1853.",
+     "source": "Indian Railways"
+    },
+    {
+     "text": "Computerised seat booking began at New Delhi in 1986.",
+     "source": "Press Information Bureau, Government of India"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "steam train → paper ticket → computer ticket → AI train times"
+    },
+    {
+     "kind": "choose",
+     "prompt": "How does AI keep trains safe?",
+     "answer": "It spots parts that need fixing early",
+     "wrong": [
+      "It drives faster",
+      "It paints the trains"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Where did India's first passenger train run?",
+     "answer": "Bombay to Thane",
+     "wrong": [
+      "Delhi to Agra",
+      "Chennai to Madurai"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "book": 2,
+   "title": "Flying",
+   "question": "How did people learn to fly, and how does AI help planes today?",
+   "then": "Dreaming like birds",
+   "now": "Safe flights planned around storms",
+   "museumObject": "A model aeroplane",
+   "stages": [
+    {
+     "title": "Dreams and kites",
+     "year": "Long ago",
+     "picture": "Kites in the sky; a bird in flight",
+     "mood": "think",
+     "line": "Long ago, people watched birds and flew kites, dreaming of flying too.",
+     "howHard": "Only dreams",
+     "sound": "Wind whoosh"
+    },
+    {
+     "title": "The first plane",
+     "year": "1903",
+     "picture": "The Wright brothers' first flight (old photo)",
+     "mood": "wow",
+     "line": "In 1903, the Wright brothers flew the first powered plane. It flew for 12 seconds!",
+     "howHard": "12 seconds · 1 pilot",
+     "sound": "Propeller buzz"
+    },
+    {
+     "title": "Autopilot",
+     "year": "1914",
+     "picture": "An old aeroplane cockpit",
+     "mood": "excited",
+     "line": "Then inventors made an autopilot that kept the plane steady, so pilots could rest their hands.",
+     "howHard": "Pilots watch everything",
+     "sound": "Engine hum"
+    },
+    {
+     "title": "Jet airliners",
+     "year": "1950s",
+     "picture": "A jet airliner taking off",
+     "mood": "happy",
+     "line": "Then jet airliners carried hundreds of people across the world in hours.",
+     "howHard": "Hours, not weeks",
+     "sound": "Jet roar"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A plane on a weather map avoiding a storm",
+     "mood": "love",
+     "line": "Now AI helps plan routes around storms, saves fuel, and spots engine parts that need checking. Pilots are always in charge!",
+     "howHard": "Safer, greener flights",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Safer",
+     "text": "AI watches engine data and tells engineers what to check before a flight."
+    },
+    {
+     "name": "Smarter",
+     "text": "It plans routes around storms and strong winds."
+    },
+    {
+     "name": "Greener",
+     "text": "Better routes use less fuel and make less pollution."
+    },
+    {
+     "name": "Automatic",
+     "text": "Autopilot keeps the plane steady on long flights."
+    }
+   ],
+   "lastLine": "AI helps fly. Pilots and air traffic controllers decide.",
+   "facts": [
+    {
+     "text": "On 17 December 1903 the Wright brothers made the first powered, controlled flight. It lasted 12 seconds.",
+     "source": "Smithsonian National Air and Space Museum"
+    },
+    {
+     "text": "In 1914 Lawrence Sperry showed an autopilot in Paris by flying with his hands in the air.",
+     "source": "Smithsonian National Air and Space Museum"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "choose",
+     "prompt": "How long was the first powered flight?",
+     "answer": "12 seconds",
+     "wrong": [
+      "12 hours",
+      "12 days"
+     ]
+    },
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "kites → Wright plane → jet airliner → AI flight plans"
+    },
+    {
+     "kind": "choose",
+     "prompt": "Who is in charge of the plane?",
+     "answer": "The pilots",
+     "wrong": [
+      "The AI",
+      "The passengers"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "book": 2,
+   "title": "Delivering parcels",
+   "question": "How did a parcel get from one city to another?",
+   "then": "Weeks on horseback",
+   "now": "Tomorrow, tracked to your door",
+   "museumObject": "An old parcel tag",
+   "stages": [
+    {
+     "title": "Horses and riders",
+     "year": "1860",
+     "picture": "Pony Express rider (old print)",
+     "mood": "wow",
+     "line": "Long ago, riders on fast horses carried mail across wild land, swapping horses at every station.",
+     "howHard": "About 10 days across a country",
+     "sound": "Galloping hooves"
+    },
+    {
+     "title": "Trains and trucks",
+     "year": "1900s",
+     "picture": "have:mail_train",
+     "mood": "happy",
+     "line": "Then trains and trucks carried mountains of parcels. People sorted every one by hand.",
+     "howHard": "Days · lots of sorting",
+     "sound": "Truck engine"
+    },
+    {
+     "title": "Barcodes and tracking",
+     "year": "1990s",
+     "picture": "A parcel with a barcode label",
+     "mood": "excited",
+     "line": "Then every parcel got a barcode. Beep! Computers knew where it was at every step.",
+     "howHard": "You could track it",
+     "sound": "Scanner beep"
+    },
+    {
+     "title": "Online orders",
+     "year": "2000s",
+     "picture": "A delivery van at a door",
+     "mood": "think",
+     "line": "Then people ordered online, and parcels came to the door. Warehouses got very busy!",
+     "howHard": "A few days",
+     "sound": "Doorbell"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "Warehouse robots carrying shelves",
+     "mood": "love",
+     "line": "Now robots carry shelves to packers, AI plans the fastest delivery route, and in some places drones fly small parcels!",
+     "howHard": "Next day · tracked live",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Faster",
+     "text": "AI plans the shortest route for every van, so parcels arrive sooner."
+    },
+    {
+     "name": "Automatic",
+     "text": "Warehouse robots bring shelves to people, so no one walks miles."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI guesses what people will order and keeps it ready nearby."
+    },
+    {
+     "name": "Greener",
+     "text": "Shorter routes use less fuel."
+    }
+   ],
+   "lastLine": "AI plans the trip. Delivery people bring it with a smile.",
+   "facts": [
+    {
+     "text": "The Pony Express (1860–1861) carried mail about 3,000 km across the USA in about 10 days.",
+     "source": "Smithsonian National Postal Museum"
+    },
+    {
+     "text": "Barcodes on parcels let computers track every step of a delivery.",
+     "source": "Smithsonian National Postal Museum"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "horse rider → truck → barcode → warehouse robot"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What does AI plan for delivery vans?",
+     "answer": "The fastest route",
+     "wrong": [
+      "The colour of the box",
+      "The parcel's name"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "What tells computers where a parcel is?",
+     "answer": "Its barcode",
+     "wrong": [
+      "Its weight",
+      "Its colour"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "book": 3,
+   "title": "Shopping and paying",
+   "question": "How did people get the things they needed?",
+   "then": "Searching for someone to swap with",
+   "now": "Pay with a phone in 2 seconds",
+   "museumObject": "An old coin",
+   "stages": [
+    {
+     "title": "Swapping",
+     "year": "Long ago",
+     "picture": "A village market with grain and pots (painting)",
+     "mood": "think",
+     "line": "Long ago there was no money. If you had rice and wanted a pot, you had to find someone with a pot who wanted rice!",
+     "howHard": "Could take days · find the right person",
+     "sound": "Market chatter"
+    },
+    {
+     "title": "Coins",
+     "year": "About 2,600 years ago",
+     "picture": "Old punch-marked coins from India",
+     "mood": "wow",
+     "line": "Then people made coins. Now anyone could buy anything! In India, early coins were stamped with little pictures.",
+     "howHard": "Count coins by hand",
+     "sound": "Coins jingling"
+    },
+    {
+     "title": "Cash registers",
+     "year": "1879",
+     "picture": "An old brass cash register",
+     "mood": "happy",
+     "line": "Then shops got cash registers. They added up prices and kept money safe. Ka-ching!",
+     "howHard": "Shopkeeper types every price",
+     "sound": "Ka-ching!"
+    },
+    {
+     "title": "Barcodes and cards",
+     "year": "1974",
+     "picture": "A barcode scanner at a shop counter",
+     "mood": "excited",
+     "line": "Then barcodes came. Beep! The scanner reads the price by itself. And people could pay with a card.",
+     "howHard": "A few minutes in line",
+     "sound": "Scanner beep"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "Paying by phone with a QR code",
+     "mood": "love",
+     "line": "Now you pay with a phone in two seconds. AI watches for strange payments and blocks them by itself, and reminds you what you usually buy!",
+     "howHard": "2 seconds · safer money",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Safer",
+     "text": "If a strange payment happens, AI spots it and stops it, to keep the family's money safe."
+    },
+    {
+     "name": "Faster",
+     "text": "Pay in two seconds: no counting change."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI can remind you what you usually buy, like milk and bread."
+    },
+    {
+     "name": "Automatic",
+     "text": "Shops know what is running low and order more by themselves."
+    }
+   ],
+   "lastLine": "AI can suggest things to buy. Your family decides what you really need.",
+   "facts": [
+    {
+     "text": "Some of the first coins were made about 2,600 years ago in Lydia (now in Turkey); punch-marked coins appeared in India around the same time.",
+     "source": "British Museum"
+    },
+    {
+     "text": "The first product scanned with a barcode in a shop was a pack of chewing gum, on 26 June 1974, in Ohio, USA.",
+     "source": "Smithsonian"
+    },
+    {
+     "text": "India's UPI started in 2016 and now handles billions of phone payments every month.",
+     "source": "National Payments Corporation of India"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "swapping → coins → cash register → paying by phone"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What does AI do if a strange payment happens?",
+     "answer": "Spots it and stops it",
+     "wrong": [
+      "Pays it twice",
+      "Ignores it"
+     ]
+    },
+    {
+     "kind": "match",
+     "prompt": "Match the sound",
+     "answer": "barcode ↔ beep · cash register ↔ ka-ching · coins ↔ jingle"
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "book": 3,
+   "title": "Cleaning the house",
+   "question": "How did people wash clothes and clean floors?",
+   "then": "A whole day at the river",
+   "now": "Press one button, the robot does the floor",
+   "museumObject": "A washboard",
+   "stages": [
+    {
+     "title": "Washing by hand",
+     "year": "Long ago",
+     "picture": "Washing clothes at a river ghat (old photo)",
+     "mood": "think",
+     "line": "Long ago, people carried clothes to the river, beat them on stones and dried them in the sun. Floors were swept with a broom.",
+     "howHard": "A whole day · tired arms",
+     "sound": "River splash"
+    },
+    {
+     "title": "Washboards and hand machines",
+     "year": "1800s",
+     "picture": "A washboard and a hand-cranked washer",
+     "mood": "happy",
+     "line": "Then washboards and hand-turned machines helped scrub. Still hard work!",
+     "howHard": "Hours of turning a handle",
+     "sound": "Squeaky handle"
+    },
+    {
+     "title": "The vacuum cleaner",
+     "year": "1901",
+     "picture": "An early horse-drawn vacuum cleaner (old photo)",
+     "mood": "wow",
+     "line": "In 1901, Hubert Booth built a giant vacuum cleaner. It was so big that horses pulled it to houses!",
+     "howHard": "One big machine for a whole street",
+     "sound": "Loud roar"
+    },
+    {
+     "title": "Electric washing machines",
+     "year": "1900s",
+     "picture": "A washing machine in a home",
+     "mood": "excited",
+     "line": "Then electric washing machines came home. Put clothes in, and the machine spins them clean.",
+     "howHard": "An hour · press start",
+     "sound": "Washing machine whirr"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A robot vacuum cleaner on a floor",
+     "mood": "love",
+     "line": "Now robot cleaners make a map of your home and clean by themselves. They steer around socks and toys! Smart washers choose the right water and time.",
+     "howHard": "Automatic · while you play",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Automatic",
+     "text": "The robot cleans by itself, even when nobody is home."
+    },
+    {
+     "name": "Smarter",
+     "text": "It maps rooms and steers around socks and toys."
+    },
+    {
+     "name": "Greener",
+     "text": "Smart washers use just enough water and power."
+    },
+    {
+     "name": "Easier",
+     "text": "Families get more time to play together."
+    }
+   ],
+   "lastLine": "Robots help clean. Picking up your toys is still your superpower!",
+   "facts": [
+    {
+     "text": "In 1901 Hubert Cecil Booth patented a powered vacuum cleaner; it was pulled by horses and parked outside houses.",
+     "source": "Science Museum, London"
+    },
+    {
+     "text": "Home robot vacuum cleaners went on sale in the early 2000s.",
+     "source": "Smithsonian National Museum of American History"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "river washing → washboard → washing machine → robot cleaner"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What pulled the first big vacuum cleaner?",
+     "answer": "Horses",
+     "wrong": [
+      "Elephants",
+      "A steam train"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "How does a robot cleaner know where to go?",
+     "answer": "It makes a map of the home",
+     "wrong": [
+      "It guesses",
+      "Someone pushes it"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 13,
+   "book": 3,
+   "title": "Cooking and keeping food fresh",
+   "question": "How did people cook food and keep it from going bad?",
+   "then": "Food spoiled in a day",
+   "now": "Fresh for days, and nothing wasted",
+   "museumObject": "A clay water pot",
+   "stages": [
+    {
+     "title": "Fire and clay pots",
+     "year": "Long ago",
+     "picture": "Cooking on a wood fire in clay pots",
+     "mood": "happy",
+     "line": "Long ago, people cooked on wood fires. Clay pots kept water cool, and food was dried in the sun or pickled with salt.",
+     "howHard": "Cook every day · food spoils fast",
+     "sound": "Crackling fire"
+    },
+    {
+     "title": "Ice boxes",
+     "year": "1800s",
+     "picture": "An old wooden ice box",
+     "mood": "wow",
+     "line": "Then people kept food in ice boxes. A man delivered big blocks of ice to the house!",
+     "howHard": "Ice melts in a day or two",
+     "sound": "Ice block thud"
+    },
+    {
+     "title": "Refrigerators",
+     "year": "Early 1900s",
+     "picture": "An old refrigerator",
+     "mood": "excited",
+     "line": "Then electric refrigerators kept food cold all the time. Milk stayed fresh for days!",
+     "howHard": "Fresh for days",
+     "sound": "Fridge hum"
+    },
+    {
+     "title": "Microwave ovens",
+     "year": "1947",
+     "picture": "An early microwave oven",
+     "mood": "think",
+     "line": "Then microwave ovens heated food in minutes. Ding!",
+     "howHard": "Minutes to heat",
+     "sound": "Microwave ding"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A phone suggesting a recipe from foods in the fridge",
+     "mood": "love",
+     "line": "Now AI can suggest a recipe from what's in your kitchen, smart ovens can recognise the food and cook it just right, and shops use AI to waste less food.",
+     "howHard": "Smart cooking · less waste",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Smarter",
+     "text": "AI suggests what to cook with the food you already have."
+    },
+    {
+     "name": "Greener",
+     "text": "Shops use AI to guess how much food to order, so less is thrown away."
+    },
+    {
+     "name": "Easier",
+     "text": "Smart ovens can tell when the food is done."
+    },
+    {
+     "name": "Safer",
+     "text": "Food factories use cameras to spot bad food before it is packed."
+    }
+   ],
+   "lastLine": "AI can suggest a recipe. A grown-up stays near the stove.",
+   "facts": [
+    {
+     "text": "Percy Spencer noticed a chocolate bar melting near a radar machine; the first microwave oven, the Radarange, was sold in 1947.",
+     "source": "Smithsonian"
+    },
+    {
+     "text": "About one third of all food produced in the world is lost or wasted.",
+     "source": "Food and Agriculture Organization of the UN"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "fire and clay pot → ice box → fridge → AI recipe"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What melted and gave the idea for the microwave?",
+     "answer": "A chocolate bar",
+     "wrong": [
+      "An ice cream",
+      "A candle"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "How can AI stop food being wasted?",
+     "answer": "It suggests recipes from what you have",
+     "wrong": [
+      "It eats the food",
+      "It orders more food"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 14,
+   "book": 3,
+   "title": "Light and power at home",
+   "question": "How did people light their homes at night?",
+   "then": "A flickering oil lamp",
+   "now": "Lights that switch off by themselves to save power",
+   "museumObject": "An oil lamp (vilakku)",
+   "stages": [
+    {
+     "title": "Fire and oil lamps",
+     "year": "Long ago",
+     "picture": "A brass oil lamp (vilakku) glowing",
+     "mood": "happy",
+     "line": "Long ago, homes were lit by fire and oil lamps. After dark, it was hard to read or work.",
+     "howHard": "Dim light · smoke",
+     "sound": "Crackle"
+    },
+    {
+     "title": "The light bulb",
+     "year": "1879",
+     "picture": "Edison's early light bulb",
+     "mood": "wow",
+     "line": "Then Thomas Edison made a light bulb that glowed for many hours. Bright light at the press of a switch!",
+     "howHard": "Bright · needs wires",
+     "sound": "Click"
+    },
+    {
+     "title": "Power stations",
+     "year": "1882",
+     "picture": "An early power station (old photo)",
+     "mood": "excited",
+     "line": "Then power stations sent electricity along wires to whole streets. Fans and radios came home too!",
+     "howHard": "Power for whole towns",
+     "sound": "Electric hum"
+    },
+    {
+     "title": "Solar panels",
+     "year": "1954",
+     "picture": "Solar panels on a roof",
+     "mood": "think",
+     "line": "Then scientists made solar panels that turn sunlight into electricity. Clean power from the Sun!",
+     "howHard": "Only when the Sun shines",
+     "sound": "Birds and sunshine"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A smart home app and a city at night",
+     "mood": "love",
+     "line": "Now AI helps power companies guess how much electricity people will need, and mix sun and wind power just right. Smart homes switch off lights and fans when nobody is in the room.",
+     "howHard": "Less waste · cleaner power",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Greener",
+     "text": "AI mixes sun and wind power so less coal is burned."
+    },
+    {
+     "name": "Automatic",
+     "text": "Smart homes switch off lights in empty rooms."
+    },
+    {
+     "name": "Smarter",
+     "text": "Power companies predict busy times and get ready."
+    },
+    {
+     "name": "Safer",
+     "text": "AI spots broken power lines faster."
+    }
+   ],
+   "lastLine": "AI helps save power. Switching off lights is everyone's job!",
+   "facts": [
+    {
+     "text": "In 1882 Edison's Pearl Street Station in New York sent electricity to homes and offices.",
+     "source": "IEEE"
+    },
+    {
+     "text": "Bell Labs showed the first practical silicon solar cell in 1954.",
+     "source": "American Physical Society"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "oil lamp → light bulb → power station → solar panel"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What does a smart home do in an empty room?",
+     "answer": "Switches off the lights",
+     "wrong": [
+      "Turns on all the lights",
+      "Plays music"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "What do solar panels use?",
+     "answer": "Sunlight",
+     "wrong": [
+      "Rain",
+      "Moonlight"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 15,
+   "book": 3,
+   "title": "Keeping safe in emergencies",
+   "question": "How did people get help when there was a fire or a flood?",
+   "then": "Shouting for help",
+   "now": "A warning on your phone before the flood",
+   "museumObject": "A fire bell",
+   "stages": [
+    {
+     "title": "Bucket chains",
+     "year": "Long ago",
+     "picture": "People passing buckets of water (old print)",
+     "mood": "think",
+     "line": "Long ago, when a house caught fire, neighbours made a line and passed buckets of water hand to hand.",
+     "howHard": "Slow · everyone helps",
+     "sound": "Shouts and splashes"
+    },
+    {
+     "title": "Fire engines",
+     "year": "1800s",
+     "picture": "A horse-drawn steam fire engine",
+     "mood": "wow",
+     "line": "Then horse-drawn fire engines pumped water with steam. Clang clang, out of the way!",
+     "howHard": "Horses must be ready",
+     "sound": "Fire bell clang"
+    },
+    {
+     "title": "Emergency phone numbers",
+     "year": "1937",
+     "picture": "An old telephone with a dial",
+     "mood": "excited",
+     "line": "In 1937 London started 999, the first emergency phone number. Call, and help comes fast! In India today, it's 112.",
+     "howHard": "Minutes for help",
+     "sound": "Phone dial"
+    },
+    {
+     "title": "Weather warnings",
+     "year": "1960s",
+     "picture": "A weather radar screen",
+     "mood": "happy",
+     "line": "Then radar and satellites spotted big storms coming, so people could get ready.",
+     "howHard": "Warnings, hours ahead",
+     "sound": "Radar sweep"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A phone showing a flood alert map",
+     "mood": "love",
+     "line": "Now AI can predict where a river will flood and send warnings to phones days ahead. Cameras with AI spot forest fire smoke early!",
+     "howHard": "Warning before danger",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Safer",
+     "text": "Families get flood warnings early and move to safety."
+    },
+    {
+     "name": "Faster",
+     "text": "Cameras with AI spot smoke in seconds."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI helps rescue teams see where help is needed most."
+    },
+    {
+     "name": "Automatic",
+     "text": "Alerts go to every phone in the area by themselves."
+    }
+   ],
+   "lastLine": "AI sends warnings. Listen to grown-ups and rescue workers.",
+   "facts": [
+    {
+     "text": "The world's first emergency phone number, 999, started in London on 30 June 1937.",
+     "source": "BT Archives"
+    },
+    {
+     "text": "112 is India's single emergency number for police, fire and ambulance.",
+     "source": "Government of India, Ministry of Home Affairs"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "bucket chain → fire engine → emergency number → AI flood alert"
+    },
+    {
+     "kind": "choose",
+     "prompt": "India's emergency number is…",
+     "answer": "112",
+     "wrong": [
+      "999",
+      "100"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "What can AI do before a flood?",
+     "answer": "Send warnings to phones",
+     "wrong": [
+      "Stop the rain",
+      "Build a dam"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 16,
+   "book": 4,
+   "title": "Making things",
+   "question": "How were clothes, toys and cars made?",
+   "then": "One thing at a time, by hand",
+   "now": "Thousands, checked perfectly by cameras",
+   "museumObject": "A punched loom card",
+   "stages": [
+    {
+     "title": "Handmade",
+     "year": "Long ago",
+     "picture": "A weaver at a handloom (old photo)",
+     "mood": "happy",
+     "line": "Long ago, everything was made by hand: cloth on handlooms, pots on wheels, tools by blacksmiths.",
+     "howHard": "Days for one thing",
+     "sound": "Loom clack"
+    },
+    {
+     "title": "Machines and factories",
+     "year": "1800s",
+     "picture": "A factory with steam machines (old print)",
+     "mood": "wow",
+     "line": "Then steam machines in factories made cloth fast. A loom could even follow patterns on punched cards!",
+     "howHard": "Many things a day",
+     "sound": "Steam hiss"
+    },
+    {
+     "title": "Assembly lines",
+     "year": "1913",
+     "picture": "A car assembly line (old photo)",
+     "mood": "excited",
+     "line": "Then moving lines carried things from worker to worker. Each person did one job, again and again.",
+     "howHard": "Much faster · tiring jobs",
+     "sound": "Conveyor rumble"
+    },
+    {
+     "title": "Robot arms",
+     "year": "1961",
+     "picture": "A robot arm in a factory",
+     "mood": "think",
+     "line": "Then robot arms did the heavy, hot and dangerous jobs, like lifting metal and welding.",
+     "howHard": "Strong · same move every time",
+     "sound": "Robot whirr"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A camera checking parts on a factory line",
+     "mood": "love",
+     "line": "Now AI cameras check every part and spot tiny faults people might miss. Robots with AI can see and grab different things, and machines warn before they break!",
+     "howHard": "Fast · near-perfect",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Smarter",
+     "text": "AI cameras spot tiny cracks and mistakes."
+    },
+    {
+     "name": "Safer",
+     "text": "Robots do hot, heavy and dangerous jobs, so people stay safe."
+    },
+    {
+     "name": "Automatic",
+     "text": "Machines tell workers before they need fixing."
+    },
+    {
+     "name": "Faster",
+     "text": "Factories make things quickly and waste less."
+    }
+   ],
+   "lastLine": "Robots and AI build. People design, check and fix.",
+   "facts": [
+    {
+     "text": "Joseph-Marie Jacquard's loom (1804) followed punched cards, an idea later used in early computers.",
+     "source": "Science Museum, London"
+    },
+    {
+     "text": "Unimate, the first industrial robot, started work at General Motors in 1961.",
+     "source": "IEEE Spectrum"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "handloom → steam factory → assembly line → robot arm"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What do AI cameras do in a factory?",
+     "answer": "Spot tiny faults",
+     "wrong": [
+      "Take selfies",
+      "Paint the parts"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Which jobs do robots take?",
+     "answer": "Hot, heavy, dangerous ones",
+     "wrong": [
+      "Designing new things",
+      "Deciding what to build"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 17,
+   "book": 4,
+   "title": "Growing food",
+   "question": "How did farmers grow enough food for everyone?",
+   "then": "Bullocks and rain-guessing",
+   "now": "Drones and AI find exactly which plant needs help",
+   "museumObject": "A wooden plough",
+   "stages": [
+    {
+     "title": "Hands and bullocks",
+     "year": "Long ago",
+     "picture": "A farmer ploughing with bullocks",
+     "mood": "happy",
+     "line": "Long ago, farmers ploughed with bullocks and watched the sky to guess the rain.",
+     "howHard": "Weeks of ploughing",
+     "sound": "Bullock bells"
+    },
+    {
+     "title": "Tractors",
+     "year": "1892",
+     "picture": "have:tractor",
+     "mood": "wow",
+     "line": "Then tractors with engines ploughed big fields fast.",
+     "howHard": "Days, not weeks",
+     "sound": "Tractor engine"
+    },
+    {
+     "title": "Better seeds and water",
+     "year": "1960s",
+     "picture": "Green rice fields with water channels",
+     "mood": "excited",
+     "line": "Then scientists made better seeds, and pumps brought water. India grew much more food! This was called the Green Revolution.",
+     "howHard": "Much more food",
+     "sound": "Water pump gurgle"
+    },
+    {
+     "title": "Weather on phones",
+     "year": "2000s",
+     "picture": "A farmer reading a phone message",
+     "mood": "think",
+     "line": "Then farmers got weather and price messages on mobile phones.",
+     "howHard": "Better plans",
+     "sound": "Message ping"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A drone flying over a field",
+     "mood": "love",
+     "line": "Now drones and AI spot thirsty or sick plants. A farmer can photograph a leaf, and AI suggests what's wrong. Water goes only where it's needed!",
+     "howHard": "Less water · more food",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Smarter",
+     "text": "Photograph a sick leaf, and AI suggests what disease it may be."
+    },
+    {
+     "name": "Greener",
+     "text": "Water and medicine go only to the plants that need them."
+    },
+    {
+     "name": "Faster",
+     "text": "Drones check a whole field in minutes."
+    },
+    {
+     "name": "Easier",
+     "text": "AI forecasts help farmers plan when to sow."
+    }
+   ],
+   "lastLine": "AI gives tips. Farmers know their land best and decide.",
+   "facts": [
+    {
+     "text": "John Froelich built a working petrol tractor in 1892, in Iowa, USA.",
+     "source": "Smithsonian"
+    },
+    {
+     "text": "Scientist M. S. Swaminathan led India's Green Revolution in the 1960s, helping India grow enough wheat and rice.",
+     "source": "M. S. Swaminathan Research Foundation"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "bullock plough → tractor → better seeds → AI drone"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What can AI tell from a photo of a leaf?",
+     "answer": "If the plant may be sick",
+     "wrong": [
+      "How old the farmer is",
+      "Tomorrow's price"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Who decides on the farm?",
+     "answer": "The farmer",
+     "wrong": [
+      "The drone",
+      "The AI"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 18,
+   "book": 4,
+   "title": "Taking pictures",
+   "question": "How did people make pictures of the world?",
+   "then": "Hours to paint one picture",
+   "now": "A perfect photo in a blink",
+   "museumObject": "An old film camera",
+   "stages": [
+    {
+     "title": "Painting by hand",
+     "year": "Long ago",
+     "picture": "A royal painting (Tanjore style)",
+     "mood": "happy",
+     "line": "Long ago, to remember a face or a place, an artist painted it. It took days!",
+     "howHard": "Days · one painter",
+     "sound": "Brush strokes"
+    },
+    {
+     "title": "The first photo",
+     "year": "About 1826",
+     "picture": "Niépce's view from a window (oldest photo)",
+     "mood": "wow",
+     "line": "Then Nicéphore Niépce made the first photo that lasted. The camera had to stay still for hours!",
+     "howHard": "Hours · one blurry picture",
+     "sound": "Slow tick tock"
+    },
+    {
+     "title": "Film cameras",
+     "year": "1888",
+     "picture": "An early Kodak box camera",
+     "mood": "excited",
+     "line": "Then small film cameras let anyone take photos. Click! But you waited days for the film to be printed.",
+     "howHard": "Days to see it",
+     "sound": "Shutter click"
+    },
+    {
+     "title": "Digital cameras",
+     "year": "1975",
+     "picture": "An early digital camera",
+     "mood": "think",
+     "line": "Then digital cameras saved pictures as numbers. The first one took 23 seconds to save one photo!",
+     "howHard": "See it right away",
+     "sound": "Beep"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A phone taking a clear photo at night",
+     "mood": "love",
+     "line": "Now AI in phones makes night photos bright, keeps faces sharp, and can find all your beach photos in a second. AI can even make pictures from words, and they should be labelled as AI-made.",
+     "howHard": "A blink · great photos",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Smarter",
+     "text": "AI makes dark photos clear and faces sharp."
+    },
+    {
+     "name": "Faster",
+     "text": "Find every photo of your dog in a second."
+    },
+    {
+     "name": "Easier",
+     "text": "Anyone can take a great photo."
+    },
+    {
+     "name": "Creative",
+     "text": "Turn words into pictures, labelled as AI-made."
+    }
+   ],
+   "lastLine": "AI pictures can look real. Ask: is it real or AI-made?",
+   "facts": [
+    {
+     "text": "The oldest surviving camera photograph was made by Nicéphore Niépce in about 1826; it needed hours of light.",
+     "source": "Harry Ransom Center, University of Texas"
+    },
+    {
+     "text": "George Eastman's Kodak camera (1888) came with film for 100 pictures.",
+     "source": "George Eastman Museum"
+    },
+    {
+     "text": "Steven Sasson built the first handheld digital camera at Kodak in 1975; saving one picture took 23 seconds.",
+     "source": "IEEE Spectrum"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "painting → first photo → film camera → digital → AI camera"
+    },
+    {
+     "kind": "choose",
+     "prompt": "How long did the first digital camera take to save a photo?",
+     "answer": "23 seconds",
+     "wrong": [
+      "1 second",
+      "23 minutes"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "What should AI-made pictures have?",
+     "answer": "A label",
+     "wrong": [
+      "A secret code",
+      "Nothing at all"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 19,
+   "book": 4,
+   "title": "Making music",
+   "question": "How did people listen to music, and how does AI help make it?",
+   "then": "Only when musicians played",
+   "now": "Any song, anytime, and you can make your own",
+   "museumObject": "A phonograph",
+   "stages": [
+    {
+     "title": "Live music only",
+     "year": "Long ago",
+     "picture": "Musicians with veena and mridangam (painting)",
+     "mood": "happy",
+     "line": "Long ago, you heard music only when musicians played it in front of you.",
+     "howHard": "Only live · no replay",
+     "sound": "Veena notes"
+    },
+    {
+     "title": "Recorded sound",
+     "year": "1877",
+     "picture": "have:phonograph",
+     "mood": "wow",
+     "line": "Then Thomas Edison recorded his voice on a phonograph: “Mary had a little lamb.” Sound could be saved!",
+     "howHard": "Replay any time",
+     "sound": "Scratchy record"
+    },
+    {
+     "title": "Radio",
+     "year": "1920s",
+     "picture": "An old radio set",
+     "mood": "excited",
+     "line": "Then radio sent music through the air to homes all over the country.",
+     "howHard": "Listen at home",
+     "sound": "Radio tuning"
+    },
+    {
+     "title": "Music on phones",
+     "year": "2000s",
+     "picture": "Earphones and a phone with songs",
+     "mood": "think",
+     "line": "Then songs went into phones. Thousands of songs in your pocket!",
+     "howHard": "Any song · anywhere",
+     "sound": "Song playing"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A child making a beat on a tablet",
+     "mood": "love",
+     "line": "Now AI can suggest songs you might like, separate the singing from the drums, and help anyone make a beat or a tune. Musicians use AI as a helper.",
+     "howHard": "Anyone can create",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Creative",
+     "text": "AI helps you make your own beat or tune."
+    },
+    {
+     "name": "Smarter",
+     "text": "It suggests new songs you might like."
+    },
+    {
+     "name": "Easier",
+     "text": "AI can separate the voice from the music to practise singing."
+    },
+    {
+     "name": "Automatic",
+     "text": "It can write captions and lyrics for videos."
+    }
+   ],
+   "lastLine": "AI can help make music. The feelings in a song come from people.",
+   "facts": [
+    {
+     "text": "In 1877 Thomas Edison recorded “Mary had a little lamb” on his phonograph.",
+     "source": "Library of Congress"
+    },
+    {
+     "text": "Radio broadcasting in India began in 1923 with the Radio Club of Bombay.",
+     "source": "All India Radio (Prasar Bharati)"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "live music → phonograph → radio → phone → AI music"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What did Edison record first?",
+     "answer": "Mary had a little lamb",
+     "wrong": [
+      "A birthday song",
+      "The national anthem"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Where do the feelings in a song come from?",
+     "answer": "People",
+     "wrong": [
+      "The AI",
+      "The speakers"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 20,
+   "book": 4,
+   "title": "Counting money at work",
+   "question": "How did shops and offices add up big numbers?",
+   "then": "Hours of adding by hand",
+   "now": "Seconds, with mistakes caught for you",
+   "museumObject": "An abacus",
+   "stages": [
+    {
+     "title": "Fingers and the abacus",
+     "year": "Long ago",
+     "picture": "have:abacus",
+     "mood": "happy",
+     "line": "Long ago, people counted on fingers, pebbles and the abacus. Slide the beads!",
+     "howHard": "Slow · easy to slip",
+     "sound": "Beads clicking"
+    },
+    {
+     "title": "Account books",
+     "year": "1800s",
+     "picture": "An old account book with handwriting",
+     "mood": "think",
+     "line": "Then clerks wrote every number in big account books and added them by hand.",
+     "howHard": "Hours of adding",
+     "sound": "Pen scratch"
+    },
+    {
+     "title": "Calculators",
+     "year": "1642 and 1970s",
+     "picture": "An old mechanical calculator; a pocket calculator",
+     "mood": "wow",
+     "line": "Long ago, 19-year-old Blaise Pascal built an adding machine. Later, pocket calculators did sums in a second!",
+     "howHard": "Seconds per sum",
+     "sound": "Calculator beeps"
+    },
+    {
+     "title": "Spreadsheets",
+     "year": "1979",
+     "picture": "A computer spreadsheet",
+     "mood": "excited",
+     "line": "Then computer spreadsheets added whole tables at once. Change one number and everything updates!",
+     "howHard": "Whole tables at once",
+     "sound": "Keyboard clicks"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A phone showing a spending chart",
+     "mood": "love",
+     "line": "Now AI reads bills by itself, finds mistakes, warns about cheating, and answers questions like “How much did we spend on food?”",
+     "howHard": "Seconds · mistakes caught",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Automatic",
+     "text": "AI reads bills and fills in the numbers by itself."
+    },
+    {
+     "name": "Smarter",
+     "text": "It spots strange numbers that may be mistakes or cheating."
+    },
+    {
+     "name": "Easier",
+     "text": "Ask a question in words and get a chart."
+    },
+    {
+     "name": "Faster",
+     "text": "A month of work in minutes."
+    }
+   ],
+   "lastLine": "AI adds fast. People check the numbers that matter.",
+   "facts": [
+    {
+     "text": "Blaise Pascal built his adding machine, the Pascaline, in 1642, when he was 19.",
+     "source": "Musée des Arts et Métiers, Paris"
+    },
+    {
+     "text": "VisiCalc, the first spreadsheet for personal computers, came out in 1979.",
+     "source": "Computer History Museum"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "abacus → account book → calculator → spreadsheet → AI"
+    },
+    {
+     "kind": "choose",
+     "prompt": "How old was Pascal when he built his adding machine?",
+     "answer": "19",
+     "wrong": [
+      "9",
+      "50"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "What can AI spot in numbers?",
+     "answer": "Mistakes and cheating",
+     "wrong": [
+      "The weather",
+      "Spelling mistakes in stories"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 21,
+   "book": 5,
+   "title": "Visiting the doctor",
+   "question": "How did doctors find out what was wrong inside you?",
+   "then": "Guessing from the outside",
+   "now": "Seeing inside, with AI spotting tiny signs",
+   "museumObject": "An old wooden stethoscope",
+   "stages": [
+    {
+     "title": "Looking and listening",
+     "year": "Long ago",
+     "picture": "A healer checking a pulse (old painting)",
+     "mood": "think",
+     "line": "Long ago, healers felt your pulse, looked at your tongue and listened carefully. They couldn't see inside!",
+     "howHard": "Only from the outside",
+     "sound": "Quiet room"
+    },
+    {
+     "title": "The stethoscope",
+     "year": "1816",
+     "picture": "An early wooden stethoscope",
+     "mood": "wow",
+     "line": "In 1816, Dr René Laennec rolled up paper to listen to a heartbeat. That became the stethoscope!",
+     "howHard": "Hear the heart · lub-dub",
+     "sound": "Heartbeat lub-dub"
+    },
+    {
+     "title": "X-rays",
+     "year": "1895",
+     "picture": "The first X-ray of a hand (old photo)",
+     "mood": "excited",
+     "line": "Then Wilhelm Röntgen found X-rays. Doctors could see bones inside the body!",
+     "howHard": "See bones",
+     "sound": "Machine buzz"
+    },
+    {
+     "title": "Scanners",
+     "year": "1970s",
+     "picture": "have:doctor",
+     "mood": "happy",
+     "line": "Then computer scanners made detailed pictures of the whole body, slice by slice.",
+     "howHard": "Detailed pictures · experts read them",
+     "sound": "Scanner hum"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "An eye scan on a screen with a doctor",
+     "mood": "love",
+     "line": "Now AI can look at scans and point out tiny signs a busy doctor might miss. In India, AI helps check eye scans for diabetes damage early. The doctor always decides!",
+     "howHard": "Early help · doctor decides",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Smarter",
+     "text": "AI spots tiny signs in scans, early."
+    },
+    {
+     "name": "Faster",
+     "text": "Scans are checked in seconds, so patients wait less."
+    },
+    {
+     "name": "Easier",
+     "text": "Villages far from big hospitals can get scans checked."
+    },
+    {
+     "name": "Safer",
+     "text": "A second pair of eyes helps doctors not miss things."
+    }
+   ],
+   "lastLine": "AI helps doctors look. Doctors decide and care for you.",
+   "facts": [
+    {
+     "text": "René Laennec invented the stethoscope in 1816 with a rolled sheet of paper.",
+     "source": "Science Museum, London"
+    },
+    {
+     "text": "Wilhelm Röntgen discovered X-rays in 1895; his first X-ray picture showed his wife's hand.",
+     "source": "Nobel Prize (Physics 1901)"
+    },
+    {
+     "text": "Hospitals in India, such as Aravind Eye Hospitals, have tested AI that checks eye scans for diabetes damage.",
+     "source": "Aravind Eye Care System"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "pulse → stethoscope → X-ray → scanner → AI"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What did Laennec roll up to make the first stethoscope?",
+     "answer": "Paper",
+     "wrong": [
+      "A leaf",
+      "A spoon"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Who decides about your health?",
+     "answer": "The doctor",
+     "wrong": [
+      "The AI",
+      "The scanner"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 22,
+   "book": 5,
+   "title": "Discovering medicines",
+   "question": "How do scientists find new medicines?",
+   "then": "Years of trying plant after plant",
+   "now": "AI predicts the shapes of almost all proteins",
+   "museumObject": "A glass medicine bottle",
+   "stages": [
+    {
+     "title": "Medicine from plants",
+     "year": "Long ago",
+     "picture": "Neem and tulsi leaves (botanical drawing)",
+     "mood": "happy",
+     "line": "Long ago, people learned which plants helped, like neem and tulsi. Willow bark eased pain!",
+     "howHard": "Try and learn · many years",
+     "sound": "Leaves rustle"
+    },
+    {
+     "title": "A lucky mould",
+     "year": "1928",
+     "picture": "A dish of penicillin mould (old photo)",
+     "mood": "wow",
+     "line": "In 1928, Alexander Fleming saw mould killing germs on a dish. That became penicillin, a medicine that saved millions!",
+     "howHard": "A lucky find",
+     "sound": "Glass clink"
+    },
+    {
+     "title": "Big labs",
+     "year": "1950s",
+     "picture": "A science lab with test tubes",
+     "mood": "think",
+     "line": "Then big labs tested thousands of chemicals, one by one, to find new medicines.",
+     "howHard": "10 years or more",
+     "sound": "Lab bubbles"
+    },
+    {
+     "title": "Computers help",
+     "year": "1990s",
+     "picture": "A 3D molecule on a computer screen",
+     "mood": "excited",
+     "line": "Then computers showed molecules in 3D, so scientists could see how a medicine fits.",
+     "howHard": "Faster tests",
+     "sound": "Computer hum"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A colourful 3D protein shape",
+     "mood": "love",
+     "line": "Now AI predicts the 3D shapes of proteins, the tiny machines inside us. AlphaFold predicted shapes for over 200 million proteins! Its makers won a Nobel Prize in 2024.",
+     "howHard": "Seconds, not years",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Faster",
+     "text": "A protein shape that took years can be predicted in minutes."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI suggests which medicines may work best to test."
+    },
+    {
+     "name": "Free for all",
+     "text": "The protein shapes are shared free with scientists everywhere."
+    },
+    {
+     "name": "Helpful",
+     "text": "Scientists can study diseases and new medicines more quickly."
+    }
+   ],
+   "lastLine": "AI suggests ideas. Scientists test carefully to make medicines safe.",
+   "facts": [
+    {
+     "text": "Alexander Fleming discovered penicillin in 1928.",
+     "source": "Nobel Prize (Medicine 1945)"
+    },
+    {
+     "text": "The 2024 Nobel Prize in Chemistry went to David Baker, Demis Hassabis and John Jumper for protein design and AI protein structure prediction.",
+     "source": "NobelPrize.org"
+    },
+    {
+     "text": "The AlphaFold database holds over 200 million predicted protein structures, free for everyone.",
+     "source": "EMBL-EBI"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "plant medicine → penicillin → big labs → AI protein shapes"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What did Fleming see killing germs?",
+     "answer": "Mould",
+     "wrong": [
+      "Sunlight",
+      "Salt"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Who makes sure a medicine is safe?",
+     "answer": "Scientists, by testing",
+     "wrong": [
+      "The AI, by itself",
+      "Nobody needs to"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 23,
+   "book": 5,
+   "title": "Knowing the weather",
+   "question": "How do we know if it will rain tomorrow?",
+   "then": "Looking at the clouds",
+   "now": "Forecasts for days ahead, made in minutes",
+   "museumObject": "An old barometer",
+   "stages": [
+    {
+     "title": "Watching the sky",
+     "year": "Long ago",
+     "picture": "Dark monsoon clouds over fields",
+     "mood": "think",
+     "line": "Long ago, farmers and sailors watched clouds, wind and birds to guess the weather.",
+     "howHard": "A good guess for today",
+     "sound": "Thunder rumble"
+    },
+    {
+     "title": "Weather instruments",
+     "year": "1600s",
+     "picture": "An old barometer and thermometer",
+     "mood": "wow",
+     "line": "Then scientists made thermometers and barometers to measure heat and air pressure. Numbers, not guesses!",
+     "howHard": "Measure today",
+     "sound": "Glass tap"
+    },
+    {
+     "title": "Weather offices",
+     "year": "1875",
+     "picture": "An old weather station",
+     "mood": "happy",
+     "line": "In 1875, India started the India Meteorological Department to collect weather readings from many places.",
+     "howHard": "Forecasts for a day",
+     "sound": "Telegraph clicks"
+    },
+    {
+     "title": "Weather satellites",
+     "year": "1960",
+     "picture": "A satellite photo of a cyclone (NASA)",
+     "mood": "excited",
+     "line": "Then satellites photographed clouds from space! Supercomputers did huge sums to forecast the weather.",
+     "howHard": "Days ahead · hours of computing",
+     "sound": "Satellite beep"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A phone weather app with a rain map",
+     "mood": "love",
+     "line": "Now AI learns from many years of weather and can make a forecast for days ahead in minutes. It helps warn about cyclones and heavy rain early!",
+     "howHard": "Minutes · days ahead",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Faster",
+     "text": "An AI forecast can be made in minutes on one computer."
+    },
+    {
+     "name": "Safer",
+     "text": "Early cyclone warnings help families move to safety."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI finds patterns in years of weather data."
+    },
+    {
+     "name": "Helpful",
+     "text": "Farmers know when to sow and harvest."
+    }
+   ],
+   "lastLine": "AI forecasts can still be wrong, so weather experts check and warn.",
+   "facts": [
+    {
+     "text": "The India Meteorological Department was set up in 1875.",
+     "source": "India Meteorological Department"
+    },
+    {
+     "text": "TIROS-1, the first successful weather satellite, launched on 1 April 1960.",
+     "source": "NASA"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "watching clouds → barometer → weather office → satellite → AI"
+    },
+    {
+     "kind": "choose",
+     "prompt": "When was the first weather satellite?",
+     "answer": "1960",
+     "wrong": [
+      "1900",
+      "2010"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Who checks AI forecasts?",
+     "answer": "Weather experts",
+     "wrong": [
+      "Nobody",
+      "The satellite"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 24,
+   "book": 5,
+   "title": "Protecting animals",
+   "question": "How do people count and protect tigers in the forest?",
+   "then": "Following footprints for months",
+   "now": "AI knows each tiger by its stripes",
+   "museumObject": "A plaster tiger pawprint",
+   "stages": [
+    {
+     "title": "Tracking footprints",
+     "year": "Long ago",
+     "picture": "A tiger pawprint (pugmark) in mud",
+     "mood": "think",
+     "line": "Long ago, forest guards followed footprints called pugmarks to guess how many tigers there were. Hard to tell tigers apart!",
+     "howHard": "Months · many guesses",
+     "sound": "Jungle birds"
+    },
+    {
+     "title": "Camera traps",
+     "year": "1990s",
+     "picture": "A camera trap tied to a tree",
+     "mood": "wow",
+     "line": "Then cameras were tied to trees. When a tiger walks past, click! It takes a photo by itself.",
+     "howHard": "Thousands of photos",
+     "sound": "Camera click"
+    },
+    {
+     "title": "Radio collars",
+     "year": "1990s",
+     "picture": "A scientist with a radio antenna",
+     "mood": "happy",
+     "line": "Then some animals wore collars that sent signals, so scientists could see where they walked.",
+     "howHard": "Follow a few animals",
+     "sound": "Radio beeps"
+    },
+    {
+     "title": "Millions of photos",
+     "year": "2000s",
+     "picture": "Many camera-trap photos of animals",
+     "mood": "oops",
+     "line": "Soon there were millions of photos! Leaves, deer, people... Sorting them by hand took years.",
+     "howHard": "Too many to check",
+     "sound": "Paper pile"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A tiger photo with its stripe pattern matched",
+     "mood": "love",
+     "line": "Now AI sorts the photos and helps match stripes. Every tiger's stripes are different, like a fingerprint! India's 2022 count found at least 3,167 tigers.",
+     "howHard": "Faster count · better protection",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Faster",
+     "text": "AI sorts millions of camera photos quickly."
+    },
+    {
+     "name": "Smarter",
+     "text": "It helps tell each tiger apart by its stripes."
+    },
+    {
+     "name": "Safer",
+     "text": "Rangers learn where animals walk and protect those paths."
+    },
+    {
+     "name": "Automatic",
+     "text": "Cameras and AI work day and night."
+    }
+   ],
+   "lastLine": "AI helps count. Rangers and scientists protect the forest.",
+   "facts": [
+    {
+     "text": "Every tiger has its own stripe pattern, so camera photos can identify single tigers.",
+     "source": "National Tiger Conservation Authority"
+    },
+    {
+     "text": "India's 2022 tiger survey estimated at least 3,167 tigers, using camera traps and AI to sort and match photos.",
+     "source": "NTCA & Wildlife Institute of India, Status of Tigers 2022"
+    },
+    {
+     "text": "India's 2018 tiger survey was named the world's largest camera-trap wildlife survey.",
+     "source": "Guinness World Records"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "pugmarks → camera trap → millions of photos → AI stripe match"
+    },
+    {
+     "kind": "choose",
+     "prompt": "What makes each tiger different?",
+     "answer": "Its stripes",
+     "wrong": [
+      "Its size",
+      "Its tail"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "How many tigers did India count in 2022?",
+     "answer": "At least 3,167",
+     "wrong": [
+      "About 300",
+      "About 30,000"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 25,
+   "book": 5,
+   "title": "Exploring space",
+   "question": "How did people learn about the Moon, planets and stars?",
+   "then": "Looking up with our eyes",
+   "now": "Rovers that drive themselves on Mars",
+   "museumObject": "A model of Chandrayaan-3",
+   "stages": [
+    {
+     "title": "Watching the sky",
+     "year": "Long ago",
+     "picture": "A starry sky over an old observatory (Jantar Mantar)",
+     "mood": "wow",
+     "line": "Long ago, people watched the stars. In India, Aryabhata said the Moon shines with the Sun's light!",
+     "howHard": "Eyes only",
+     "sound": "Crickets at night"
+    },
+    {
+     "title": "Telescopes",
+     "year": "1609",
+     "picture": "An old telescope",
+     "mood": "excited",
+     "line": "Then Galileo pointed a telescope at the sky and saw moons around Jupiter!",
+     "howHard": "See far · from Earth",
+     "sound": "Lens click"
+    },
+    {
+     "title": "People on the Moon",
+     "year": "1969",
+     "picture": "Astronaut on the Moon (NASA)",
+     "mood": "love",
+     "line": "In 1969, astronauts walked on the Moon! Computers helped guide the rocket.",
+     "howHard": "Brave astronauts · years of work",
+     "sound": "Rocket rumble"
+    },
+    {
+     "title": "India on the Moon",
+     "year": "2023",
+     "picture": "Chandrayaan-3 lander (ISRO)",
+     "mood": "excited",
+     "line": "In 2023, India's Chandrayaan-3 landed near the Moon's south pole, the first ever to land there!",
+     "howHard": "Careful landing",
+     "sound": "Countdown 3, 2, 1"
+    },
+    {
+     "title": "Now, with AI",
+     "year": "Today",
+     "picture": "A rover on Mars (NASA)",
+     "mood": "love",
+     "line": "Mars is so far that a message takes minutes to arrive. So rovers use AI to pick a safe path and drive by themselves, and AI helps scientists search space pictures for new planets!",
+     "howHard": "Drives itself · far away",
+     "sound": "Sparkle chime"
+    }
+   ],
+   "benefits": [
+    {
+     "name": "Automatic",
+     "text": "Rovers on Mars choose safe paths by themselves."
+    },
+    {
+     "name": "Smarter",
+     "text": "AI searches telescope data for new planets."
+    },
+    {
+     "name": "Safer",
+     "text": "Landers use cameras and computers to find flat, safe ground."
+    },
+    {
+     "name": "Faster",
+     "text": "AI sorts millions of space pictures."
+    }
+   ],
+   "lastLine": "AI helps explore. Scientists ask the big questions. Maybe you!",
+   "facts": [
+    {
+     "text": "Aryabhata (born 476 CE) explained that the Moon shines by reflecting sunlight.",
+     "source": "Encyclopaedia Britannica"
+    },
+    {
+     "text": "Apollo 11 landed on the Moon on 20 July 1969.",
+     "source": "NASA"
+    },
+    {
+     "text": "Chandrayaan-3 landed near the Moon's south pole on 23 August 2023.",
+     "source": "ISRO"
+    },
+    {
+     "text": "NASA's Perseverance rover uses self-driving software to plan its own path on Mars.",
+     "source": "NASA/JPL"
+    }
+   ],
+   "quiz": [
+    {
+     "kind": "order",
+     "prompt": "Oldest first",
+     "answer": "watching stars → telescope → Moon landing → Chandrayaan-3 → AI rover"
+    },
+    {
+     "kind": "choose",
+     "prompt": "Why do Mars rovers drive by themselves?",
+     "answer": "Messages from Earth take minutes",
+     "wrong": [
+      "Nobody lives on Mars",
+      "They are bored"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Where did Chandrayaan-3 land?",
+     "answer": "Near the Moon's south pole",
+     "wrong": [
+      "On the Moon's equator",
+      "On Mars"
+     ]
+    }
+   ]
+  }
+ ]
+}

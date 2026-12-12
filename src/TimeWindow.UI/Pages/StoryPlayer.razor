@@ -1,0 +1,551 @@
+@page "/story/{Number:int}"
+@layout BareLayout
+@using System.Text.RegularExpressions
+@inject AppState State
+@inject ISpeech Speech
+@inject NavigationManager Nav
+@implements IAsyncDisposable
+
+@if (_story is null)
+{
+    return;
+}
+@{
+    var step = _plan[_i];
+    var age = State.Progress.Age;
+    var little = age == AgeMode.Little;
+}
+
+@switch (step.Kind)
+{
+    case StepKind.Start:
+        <div class="screen player dark" style="position:relative">
+            <div class="start-photo">@if (_story.Cover is { } cover) { <img src="@Theme.Asset(cover)" alt="" class="old" /> }</div>
+            <div style="position:relative;margin-top:250px;padding:0 20px">
+                <span class="chip" style="background:@Theme.BookColour(_story.Book);color:#fff;box-shadow:none;height:26px;font-size:12px">Story @_story.Number · @State.Catalog.BookTitle(_story.Book)</span>
+                <h1 style="font-size:34px;font-weight:800;line-height:1.05;margin-top:10px">@_story.Title</h1>
+            </div>
+            <div class="talk-row" style="position:relative;margin-top:16px">
+                <Sunny @ref="_sunny" Size="58" Mood="think" />
+                <div class="say" style="color:var(--ink)">@_story.Question</div>
+            </div>
+            @if (!little)
+            {
+                <div class="timeline">
+                    @for (var s = 0; s < _story.Stages.Count; s++)
+                    {
+                        var st = _story.Stages[s];
+                        <div class="@(StoryPlan.IsAiStage(_story, s) ? "ai" : null)"><span></span>@Short(st.Year)</div>
+                    }
+                </div>
+            }
+            <div class="foot" style="position:relative">
+                <button class="btn bw" style="width:56px" @onclick="Close" aria-label="Close"><Icon Name="x" Color="var(--soft)" Size="22" /></button>
+                <button class="btn by grow" @onclick="Next"><Icon Name="play" Size="16" /> @(_i == 0 && _resumeAt > 0 ? "Carry on" : "Start the story")</button>
+            </div>
+        </div>
+        break;
+
+    case StepKind.Stage:
+        var stage = _story.Stages[step.Index];
+        var ai = StoryPlan.IsAiStage(_story, step.Index);
+        if (little)
+        {
+            <div class="screen player dark" style="position:relative">
+                <Photo Stage="stage" Style="position:absolute;inset:0" Old="!ai" />
+                <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.3),transparent 30%,transparent 55%,rgba(20,12,4,.85))"></div>
+                <div style="position:relative">@Bar()</div>
+                <div style="position:relative;margin-top:auto;padding:0 18px">
+                    <span class="chip" style="background:@(ai ? "var(--v)" : "var(--ink)");color:#fff;box-shadow:none">@(ai ? "Today, with AI" : stage.Year)</span>
+                    <div class="row" style="margin-top:14px;align-items:flex-end"><Sunny @ref="_sunny" Size="88" Mood="@stage.Mood" Rays="true" /></div>
+                </div>
+                <div class="foot" style="position:relative">
+                    <button class="btn bw" style="width:84px;min-height:84px;border-radius:26px" @onclick="SayAgain" aria-label="Hear it again"><Icon Name="spk" Color="#8A6022" Size="36" /></button>
+                    <button class="btn by grow" style="min-height:84px;border-radius:26px" @onclick="Next" aria-label="Next"><Icon Name="arrow" Size="40" Weight="2.6" /></button>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="screen player @(ai ? "ai" : null)">
+                @Bar()
+                <Photo Stage="stage" Class="@(ai ? "stage-photo ai" : "stage-photo")" Old="!ai">
+                    @if (ai) { <span class="yr" style="background:var(--v);color:#fff;display:flex;gap:4px;align-items:center"><Icon Name="spark" Color="#fff" Size="14" /> Today, with AI</span> }
+                    else { <span class="yr">@stage.Year</span> }
+                    <span class="chip sound"><Icon Name="note" Color="#8A6022" Size="15" /> @stage.Sound</span>
+                </Photo>
+                <h2 class="stage-title">@stage.Title</h2>
+                <div class="talk-row"><Sunny @ref="_sunny" Size="50" Mood="@stage.Mood" /><div class="say">@stage.Line</div></div>
+                @if (ai)
+                {
+                    <div class="cap" style="margin:14px 18px 8px;color:var(--vD)">Why it's better now</div>
+                    <div class="benefits">
+                        @foreach (var b in _story.Benefits)
+                        {
+                            <div class="benefit"><i><Icon Name="@Icon.ForBenefit(b.Name)" Color="var(--v)" Size="19" /></i><div><b>@b.Name</b><span>@b.Text</span></div></div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="hard">
+                        <div><span class="cap"><Icon Name="clock" Color="#B5571E" Size="14" /> How long?</span><b>@stage.Time</b></div>
+                        <div><span class="cap"><Icon Name="people" Color="#B5571E" Size="14" /> Who helped?</span>@if (stage.Helpers is { } h) { <small>@h</small> } else { <small>—</small> }</div>
+                    </div>
+                }
+                <div class="foot">
+                    <button class="btn bw" style="width:56px" @onclick="SayAgain" aria-label="Hear it again"><Icon Name="spk" Color="#8A6022" Size="24" /></button>
+                    <button class="btn @(ai ? "bv" : "bg") grow" @onclick="Next">Next</button>
+                </div>
+            </div>
+        }
+        break;
+
+    case StepKind.ThenNow:
+        var first = _story.Stages.FirstOrDefault(x => x.Photo is not null) ?? _story.Stages[0];
+        var last = _story.Stages[^1];
+        <div class="screen player">
+            @Bar()
+            <Photo Stage="first" Class="then-now" Style="display:flex" Note="false">
+                <div style="position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(60,35,15,.85))"></div>
+                <div style="position:relative;margin-top:auto"><div class="cap" style="color:#F2D9B8">Then</div><b>@_story.Then</b></div>
+            </Photo>
+            <div class="swap"><span><Icon Name="down" Color="var(--ink)" Size="26" Weight="2.6" /></span></div>
+            <div class="then-now now" style="position:relative;overflow:hidden">
+                @if (last.Photo is { } now) { <img src="@Theme.Asset(now)" alt="" style="position:absolute;right:-20px;top:0;width:60%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:screen" /> }
+                <div style="position:relative"><div class="cap" style="color:#E2DAFF">Now</div><b>@_story.Now</b></div>
+            </div>
+            <div class="lastline"><Sunny @ref="_sunny" Size="44" Mood="wink" /><span>@_story.LastLine</span></div>
+            <div class="foot"><button class="btn bg grow" @onclick="Next">@(_plan[_i + 1].Kind == StepKind.Question ? "Quick questions" : "Next")</button></div>
+        </div>
+        break;
+
+    case StepKind.Facts:
+        <div class="screen player facts">
+            <div class="progress"><button class="x" style="background:rgba(255,255,255,.1);box-shadow:none;color:#fff" @onclick="Close"><Icon Name="x" Size="18" /></button><span class="chip" style="background:var(--v);color:#fff;box-shadow:none">Innovator</span></div>
+            <div class="row" style="margin:12px 18px 6px;gap:12px"><Sunny @ref="_sunny" Size="58" Mood="wow" /><div><div class="cap" style="color:#8FB3D9">Dig deeper</div><h2 style="font-size:24px;font-weight:800">Did you know?</h2></div></div>
+            @for (var f = 0; f < _story.Facts.Count; f++)
+            {
+                var fact = _story.Facts[f];
+                <div class="fact"><span class="n">@(f + 1)</span><div>@fact.Text<small>Source: @fact.Source</small></div></div>
+            }
+            <div class="foot"><button class="btn by grow" @onclick="Next">Got it</button></div>
+        </div>
+        break;
+
+    case StepKind.Question:
+        <div class="screen player" style="position:relative">
+            @Bar()
+            <div class="q-head">
+                <div class="grow"><div class="cap">Question @(step.Index + 1) of @_plan.Count(p => p.Kind == StepKind.Question)</div><h2>@_question!.Prompt</h2></div>
+                <Sunny @ref="_sunny" Size="50" Mood="think" />
+            </div>
+            @switch (_question)
+            {
+                case OrderQuestion order:
+                    <div class="slots" style="--n:@order.Items.Count">
+                        @for (var k = 0; k < order.Items.Count; k++)
+                        {
+                            var filled = k < _picked.Count;
+                            <span class="@(filled ? "filled" : null)">@(filled ? Cap(_picked[k]) : (k + 1).ToString())</span>
+                        }
+                    </div>
+                    <div class="row" style="justify-content:space-between;margin:4px 18px 0;font-size:11px;color:var(--soft);font-weight:600"><span>Oldest</span><span>Newest</span></div>
+                    <div class="choices">
+                        @foreach (var item in _shuffled)
+                        {
+                            <button class="choice @(_picked.Contains(item) ? "used" : null)" @onclick="() => PickOrder(order, item)">@Cap(item)</button>
+                        }
+                    </div>
+                    @if (_picked.Count > 0 && _sheet is null)
+                    {
+                        <button class="btn bw" style="margin:12px 16px 0;min-height:46px;font-size:15px" @onclick="() => _picked.RemoveAt(_picked.Count - 1)"><Icon Name="undo" Size="18" /> Undo</button>
+                    }
+                    break;
+
+                case ChooseQuestion choose:
+                    <div class="choices">
+                        @foreach (var c in choose.Choices)
+                        {
+                            var cls = c == _rightPick ? "right" : _wrongPicks.Contains(c) ? "wrong used" : null;
+                            <button class="choice @cls" @onclick="() => Choose(choose, c)">@c</button>
+                        }
+                    </div>
+                    break;
+
+                case MatchQuestion match:
+                    <div class="match">
+                        <div>
+                            @foreach (var pair in match.Pairs)
+                            {
+                                var done = _matched.Contains(pair.Left);
+                                <button class="choice @(done ? "right" : _left == pair.Left ? "picked" : null)" disabled="@done" @onclick="() => _left = pair.Left">@Cap(pair.Left)</button>
+                            }
+                        </div>
+                        <div>
+                            @foreach (var right in _shuffled)
+                            {
+                                var done = match.Pairs.Any(p => p.Right == right && _matched.Contains(p.Left));
+                                <button class="choice @(done ? "right" : _shake == right ? "wrong" : null)" disabled="@done" @onclick="() => MatchRight(match, right)">@Cap(right)</button>
+                            }
+                        </div>
+                    </div>
+                    break;
+
+                case SortQuestion sort:
+                    <div class="choices" style="flex-direction:row;flex-wrap:wrap">
+                        @foreach (var item in _shuffled.Where(x => !_placed.ContainsKey(x)))
+                        {
+                            <button class="chip @(_left == item ? "on" : null)" style="height:44px;font-size:15px;@(_left == item ? "outline:3px solid var(--y)" : null)" @onclick="() => _left = item">@Cap(item)</button>
+                        }
+                    </div>
+                    <div class="groups">
+                        @for (var g = 0; g < 2; g++)
+                        {
+                            var group = g;
+                            <button class="group @(group == 0 ? "ai" : null) @(_shake == sort.Groups[group] ? "wrong" : null)" @onclick="() => SortInto(sort, group)">
+                                <b>@sort.Groups[group]</b>
+                                @foreach (var placed in _placed.Where(x => x.Value == group)) { <span class="chip">@Cap(placed.Key)</span> }
+                            </button>
+                        }
+                    </div>
+                    break;
+            }
+            @if (_sheet == Sheet.Good)
+            {
+                <div class="sheet good">
+                    <h3><Sunny Size="50" Mood="laugh" /> @_praise</h3>
+                    <div class="btn bg" style="margin-top:14px" @onclick="Next">Continue</div>
+                </div>
+            }
+            else if (_sheet == Sheet.Bad)
+            {
+                <div class="sheet bad">
+                    <h3><Sunny Size="50" Mood="sad" /> Almost!</h3>
+                    <p>That's not quite it. Try once more!</p>
+                    <div class="btn bo" @onclick="TryAgain">Try again</div>
+                </div>
+            }
+        </div>
+        break;
+
+    case StepKind.Complete:
+        <div class="screen complete">
+            <div class="big-stars">
+                @for (var k = 0; k < 3; k++) { <Star Size="@(k == 1 ? 70 : 50)" Color="@(k < _stars ? "#fff" : "rgba(255,255,255,.35)")" /> }
+            </div>
+            <h1>Story complete!</h1>
+            <p style="text-align:center;color:#6E4A10;font-weight:500">@_story.Title · @_stars @(_stars == 1 ? "star" : "stars")</p>
+            <div style="margin:36px auto 0"><Sunny @ref="_sunny" Size="116" Mood="excited" /></div>
+            <div class="prize">
+                <div class="duo clean" style="--c:@Theme.BookColour(_story.Book)">@if (_story.Cover is { } cv) { <img src="@Theme.Asset(cv)" alt="" /> }</div>
+                <div><div class="cap" style="color:#8A6022">New in your museum</div><div style="font-weight:800;font-size:18px;line-height:1.15">@_story.MuseumObject</div></div>
+            </div>
+            <div class="foot">
+                <button class="btn bw" style="width:96px" @onclick="Again">Again</button>
+                @if (State.Catalog.Stories.Any(s => s.Number == _story.Number + 1))
+                {
+                    <button class="btn bk grow" @onclick="@(() => Nav.NavigateTo($"story/{_story.Number + 1}", replace: true))">Next story</button>
+                }
+                else
+                {
+                    <button class="btn bk grow" @onclick="@(() => Nav.NavigateTo("museum"))">My museum</button>
+                }
+            </div>
+        </div>
+        break;
+}
+
+@if (_travel is { } t)
+{
+    <div class="travel">
+        @for (var k = 0; k < 12; k++)
+        {
+            <i class="streak" style="left:@((k * 37) % 100)%;top:@((k * 53) % 100)%;width:@(60 + k % 4 * 30)px;animation-delay:@(k * 70)ms"></i>
+        }
+        <div class="cap" style="color:#B9A8FF">Travelling forward</div>
+        @if (Regex.Match(t.To, @"\d{4}") is { Success: true } y)
+        {
+            <div class="digits @(_spinning ? "spin" : null)">@foreach (var d in y.Value) { <span>@d</span> }</div>
+        }
+        else
+        {
+            <div class="digits"><span style="width:auto;padding:0 22px;font-size:34px">@t.To</span></div>
+        }
+        <div style="color:#D8CEFF;font-weight:600;margin-top:14px">@Short(t.From) → @Short(t.To)</div>
+        <div style="margin-top:44px"><Sunny Size="110" Mood="excited" Rays="true" /></div>
+        <h2>Whoosh!</h2>
+    </div>
+}
+
+@code {
+    [Parameter] public int Number { get; set; }
+
+    private enum Sheet { Good, Bad }
+    private sealed record Travel(string From, string To);
+
+    private static readonly string[] Praise = ["You got it!", "Brilliant!", "Super!", "Well done!", "Yes, that's right!"];
+
+    private Story? _story;
+    private IReadOnlyList<Step> _plan = [];
+    private int _i, _resumeAt, _mistakes, _stars;
+    private Sunny? _sunny;
+    private bool _speak, _spinning, _finished;
+    private Travel? _travel;
+    private readonly Random _random = new();
+
+    // the current question
+    private Question? _question;
+    private List<string> _shuffled = [];
+    private readonly List<string> _picked = [];
+    private readonly HashSet<string> _wrongPicks = [];
+    private readonly HashSet<string> _matched = [];
+    private readonly Dictionary<string, int> _placed = [];
+    private string? _rightPick, _left, _shake;
+    private Sheet? _sheet;
+    private string _praise = Praise[0];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await State.EnsureLoadedAsync();
+        var p = State.Progress;
+        if (!p.Started) { Nav.NavigateTo("welcome", replace: true); return; }
+        if (!p.IsUnlocked(Number) || State.Catalog.Stories.All(s => s.Number != Number)) { Nav.NavigateTo("", replace: true); return; }
+        _story = State.Catalog.Story(Number);
+        _plan = StoryPlan.For(_story, p.Age);
+        _mistakes = 0;
+        _finished = false;
+        _resumeAt = p.ResumeStory == Number ? Math.Clamp(p.ResumeStep, 0, _plan.Count - 2) : 0;
+        _i = 0;
+        Enter();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_speak || _story is null)
+            return;
+        _speak = false;
+        if (!State.Progress.ReadAloud)
+            return;
+        var line = Line();
+        if (string.IsNullOrEmpty(line))
+            return;
+        try
+        {
+            var ms = await Speech.SayAsync(line);
+            if (_sunny is not null) await _sunny.Talk(ms);
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    private string? Line() => _plan[_i] switch
+    {
+        { Kind: StepKind.Start } => _story!.Question,
+        { Kind: StepKind.Stage, Index: var s } => _story!.Stages[s].Line,
+        { Kind: StepKind.ThenNow } => $"Then: {_story!.Then}. Now: {_story.Now}. {_story.LastLine}",
+        { Kind: StepKind.Question } => _question?.Prompt,
+        { Kind: StepKind.Complete } => $"Story complete! A new object for your museum: {_story!.MuseumObject}.",
+        _ => null,
+    };
+
+    /// <summary>Sets up the step at _i.</summary>
+    private void Enter()
+    {
+        var step = _plan[_i];
+        _sheet = null;
+        _left = _shake = _rightPick = null;
+        _picked.Clear(); _wrongPicks.Clear(); _matched.Clear(); _placed.Clear();
+        _question = null;
+        if (step.Kind == StepKind.Question)
+        {
+            _question = Question.From(_story!.Quiz[step.Index], _random);
+            _shuffled = _question switch
+            {
+                OrderQuestion o => Shuffle(o.Items),
+                MatchQuestion m => Shuffle(m.Pairs.Select(p => p.Right)),
+                SortQuestion s => Shuffle(s.GroupOf.Keys),
+                _ => [],
+            };
+        }
+        _speak = true;
+    }
+
+    private List<string> Shuffle(IEnumerable<string> items)
+    {
+        var list = items.ToList();
+        var original = list.ToList();
+        for (var tries = 0; tries < 5 && list.SequenceEqual(original) && list.Count > 1; tries++)
+            _random.Shuffle(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(list));
+        return list;
+    }
+
+    private async Task Next()
+    {
+        await Speech.StopAsync();
+        var from = _plan[_i];
+        if (_i == 0 && _resumeAt > 0) { _i = _resumeAt; _resumeAt = 0; }
+        else _i = Math.Min(_i + 1, _plan.Count - 1);
+        var to = _plan[_i];
+
+        // the years spin forward between two stages
+        if (from.Kind == StepKind.Stage && to.Kind == StepKind.Stage)
+        {
+            _travel = new Travel(_story!.Stages[from.Index].Year, _story.Stages[to.Index].Year);
+            _spinning = true;
+            StateHasChanged();
+            await Task.Delay(700);
+            _spinning = false;
+            StateHasChanged();
+            await Task.Delay(600);
+            _travel = null;
+        }
+
+        Enter();
+        if (to.Kind == StepKind.Complete)
+            await Finish();
+        else
+        {
+            State.Progress.ResumeStory = Number;
+            State.Progress.ResumeStep = _i;
+            await State.SaveAsync();
+        }
+    }
+
+    private async Task Finish()
+    {
+        if (_finished) return;
+        _finished = true;
+        _stars = TimeWindow.Core.Progress.StarsFromMistakes(_mistakes);
+        State.Progress.Complete(Number, _stars, AppState.Today);
+        await State.SaveAsync();
+    }
+
+    private async Task SayAgain()
+    {
+        _speak = true;
+        await OnAfterRenderAsync(false);
+    }
+
+    private async Task Close()
+    {
+        await Speech.StopAsync();
+        Nav.NavigateTo($"book/{_story!.Book}");
+    }
+
+    private void Again()
+    {
+        _i = 0; _resumeAt = 0; _mistakes = 0; _finished = false;
+        Enter();
+    }
+
+    // ---- answers ----
+
+    private void Good()
+    {
+        _praise = Praise[_random.Next(Praise.Length)];
+        _sheet = Sheet.Good;
+        _ = Speech.SayAsync(_praise);
+    }
+
+    private void Bad()
+    {
+        _mistakes++;
+        _sheet = Sheet.Bad;
+    }
+
+    private void TryAgain()
+    {
+        _sheet = null;
+        _picked.Clear();
+    }
+
+    private void PickOrder(OrderQuestion q, string item)
+    {
+        if (_sheet is not null || _picked.Contains(item)) return;
+        _picked.Add(item);
+        if (_picked.Count == q.Items.Count)
+        {
+            if (q.IsRight(_picked)) Good(); else Bad();
+        }
+    }
+
+    private void Choose(ChooseQuestion q, string choice)
+    {
+        if (_rightPick is not null) return;
+        if (choice == q.Right) { _rightPick = choice; Good(); }
+        else { _wrongPicks.Add(choice); Bad(); }
+    }
+
+    private async Task MatchRight(MatchQuestion q, string right)
+    {
+        if (_left is null) return;
+        if (q.IsPair(_left, right))
+        {
+            _matched.Add(_left);
+            _left = null;
+            if (_matched.Count == q.Pairs.Count) Good();
+        }
+        else
+        {
+            _mistakes++;
+            await Shake(right);
+        }
+    }
+
+    private async Task SortInto(SortQuestion q, int group)
+    {
+        if (_left is null) return;
+        if (q.GroupOf[_left] == group)
+        {
+            _placed[_left] = group;
+            _left = null;
+            if (_placed.Count == q.GroupOf.Count) Good();
+        }
+        else
+        {
+            _mistakes++;
+            await Shake(q.Groups[group]);
+        }
+    }
+
+    private async Task Shake(string what)
+    {
+        _shake = what;
+        StateHasChanged();
+        await Task.Delay(450);
+        _shake = null;
+    }
+
+    // ---- bits ----
+
+    private RenderFragment Bar() => __builder =>
+    {
+        var steps = _plan.Count - 2; // not the start or the finish
+        <div class="progress">
+            <button class="x" @onclick="Close" aria-label="Close"><Icon Name="x" Size="18" /></button>
+            <div class="segs">
+                @for (var k = 1; k <= steps; k++)
+                {
+                    var kind = _plan[k];
+                    var colour = kind.Kind == StepKind.Stage && StoryPlan.IsAiStage(_story!, kind.Index) ? "var(--v)"
+                        : kind.Kind == StepKind.Question ? "var(--g)" : Theme.BookColour(_story!.Book);
+                    <span style="@(k <= _i ? $"background:{colour}" : null)"></span>
+                }
+            </div>
+            <span class="chip" style="height:28px"><Star Size="15" /> @State.Progress.TotalStars</span>
+        </div>
+    };
+
+    /// <summary>"About 2,600 years ago" → "2,600 yrs ago"; keeps the timeline short.</summary>
+    private static string Short(string year) =>
+        year.Replace("About ", "").Replace("years ago", "yrs ago").Replace("Over ", "");
+
+    private static string Cap(string text) => text.Length > 0 ? char.ToUpperInvariant(text[0]) + text[1..] : text;
+
+    public async ValueTask DisposeAsync()
+    {
+        try { await Speech.StopAsync(); }
+        catch (JSDisconnectedException) { }
+        catch (InvalidOperationException) { }
+    }
+}

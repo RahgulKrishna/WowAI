@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Window · App UI design</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mascot.css">
+<style>
+:root{color-scheme:light;--ink:#22170C;--soft:#7A6A58;--line:#EDE3D0;--app:#FFFBF3;--y:#FFC53D;--yD:#D99A00;--g:#2FBF71;--gD:#1E9455;--o:#F28C28;--v:#7B5CFF;--vD:#5B3FE0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#FFF4DC;color:var(--ink);font:16px/1.5 Lexend,"Segoe UI",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em}
+.band{padding:56px max(5vw,20px)}
+.wrap{max-width:1360px;margin:0 auto}
+
+/* board */
+.hero{background:linear-gradient(135deg,#FFD84D,#FFE9A3 55%,#FFF4DC)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px}
+.hero h1{font-size:72px;line-height:1}
+.hero p{font-size:19px;color:#5E4A2E;max-width:34em;margin:16px 0 0}
+.hero .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .tags span{background:rgba(255,255,255,.7);border-radius:14px;padding:6px 14px;font-weight:600;font-size:14px}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+.sh b{font-size:15px;color:var(--yD);font-weight:800;letter-spacing:.08em}
+.sh h2{font-size:40px}
+.lead{color:var(--soft);font-size:17px;margin:0 0 30px;max-width:56em}
+.phones{display:grid;grid-template-columns:repeat(4,300px);justify-content:space-between;gap:44px 20px}
+figure{margin:0;width:300px;break-inside:avoid}
+figcaption{margin-top:14px;font-weight:700}
+figcaption i{font-style:normal;display:inline-block;background:var(--ink);color:#FFE27A;border-radius:8px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+figcaption small{display:block;color:var(--soft);font-weight:400;font-size:14px;line-height:1.4;margin-top:2px}
+.dev{height:640px;border-radius:46px;background:#1F1711;padding:9px;box-shadow:0 30px 50px -10px rgba(80,50,10,.35),inset 0 0 0 2px #3a2c20}
+
+/* design system */
+.ds{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dsc{background:#fff;border-radius:24px;padding:20px;box-shadow:0 3px 0 var(--line)}
+.dsc h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw div{height:58px;border-radius:14px;display:flex;align-items:flex-end;padding:6px 8px;font-size:11px;font-weight:600;color:#fff}
+.moods{display:flex;flex-wrap:wrap;gap:12px 6px}
+.moods div{width:62px;text-align:center;font-size:11px;font-weight:600;color:var(--soft)}
+.moods .sun{margin:0 auto 4px}
+
+/* screen parts */
+.scr{height:100%;border-radius:38px;overflow:hidden;position:relative;background:var(--app);display:flex;flex-direction:column;padding-top:38px}
+.scr.fb{padding-top:0}
+.sb{position:absolute;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:13px;font-weight:700;z-index:9}
+.sb.w{color:#fff}
+.sb::after{content:"";position:absolute;left:50%;top:9px;width:86px;height:24px;border-radius:14px;background:#000;transform:translateX(-50%)}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:18px;flex:none}
+.by{background:var(--y);box-shadow:0 4px 0 var(--yD)}
+.bg{background:var(--g);box-shadow:0 4px 0 var(--gD);color:#fff}
+.bw{background:#fff;box-shadow:0 4px 0 var(--line)}
+.bk{background:var(--ink);color:#FFE27A;box-shadow:0 4px 0 #000}
+.bv{background:var(--v);color:#fff;box-shadow:0 4px 0 var(--vD)}
+.chip{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:15px;font-weight:700;font-size:13.5px;background:#fff;box-shadow:0 2px 0 var(--line);flex:none}
+.say{background:#fff;border-radius:18px;padding:11px 14px;font-size:14.5px;line-height:1.4;box-shadow:0 2px 0 var(--line);font-weight:500;position:relative}
+.cap{font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+.ic{flex:none;display:block}
+.duo{position:relative;background:var(--c);overflow:hidden}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(1.08);mix-blend-mode:multiply}
+.duo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,12,4,.6))}
+.duo.clean::after{display:none}
+.duo>:not(img){z-index:1}
+.old{filter:grayscale(1) sepia(.35) contrast(1.05)}
+.tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 10px 20px;flex:none}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#A8998A}
+.tabs div span{width:54px;height:32px;border-radius:16px;display:grid;place-items:center}
+.tabs .on{color:var(--ink)}.tabs .on span{background:#FFE7A3}
+.prog{display:flex;align-items:center;gap:10px;padding:8px 16px 10px}
+.x{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 0 var(--line);display:grid;place-items:center;color:var(--soft);flex:none}
+.seg{flex:1;display:flex;gap:4px}.seg span{flex:1;height:10px;border-radius:5px;background:#EEE5D3}
+.yr{position:absolute;left:12px;top:12px;background:var(--ink);color:#FFE27A;font-weight:800;font-size:14px;padding:4px 11px;border-radius:11px;z-index:2}
+.meter{display:flex;gap:3px}.meter i{width:16px;height:8px;border-radius:4px;background:#EEE5D3}
+.toggle{width:46px;height:28px;border-radius:14px;background:var(--g);position:relative;flex:none}.toggle::after{content:"";position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.toggle.off{background:#DCD2C0}.toggle.off::after{right:auto;left:3px}
+
+@page{size:1500px 1060px;margin:0}
+@media print{
+  html,body{width:1500px}
+  .pg{height:1060px;overflow:hidden;break-after:page;padding:56px 70px!important}
+  .hero{display:flex;align-items:center}
+  .hero .wrap{width:100%}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="band hero pg"><div class="wrap">
+  <div>
+    <div class="cap" style="color:#8A6022">App UI design · v1 · static</div>
+    <h1 style="margin-top:10px">Time Window</h1>
+    <p>Every screen of the app, from the first hello to the grown-ups' corner. A child picks a book, travels through one story stage by stage (long ago, each change, and how AI helps today), answers three quick questions, and fills a museum.</p>
+    <div class="tags"><span>18 screens</span><span>4 tabs</span><span>Story player</span><span>Ages 3–13</span><span>No ads · no purchases</span></div>
+  </div>
+  <div style="justify-self:center;padding:70px" id="heroM"></div>
+</div></header>
+
+<section class="band pg" style="padding-top:20px"><div class="wrap">
+  <div class="sh"><b>00</b><h2>Look and feel</h2></div>
+  <p class="lead">Warm cream pages, sunshine yellow buttons with a chunky press edge, real photos from history in book colours, and Sunny on every screen. Violet always means "AI".</p>
+  <div class="ds">
+    <div class="dsc"><h4>Colours</h4><div class="sw">
+      <div style="background:#FFC53D;color:var(--ink)">Sunshine</div><div style="background:#22170C">Ink</div><div style="background:#FFFBF3;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)">Cream</div>
+      <div style="background:#2FBF71">Correct</div><div style="background:#F28C28">Try again</div><div style="background:#7B5CFF">AI</div></div></div>
+    <div class="dsc"><h4>Book colours</h4><div class="sw" id="bookSw"></div></div>
+    <div class="dsc"><h4>Type and buttons</h4>
+      <div style="font-size:30px;font-weight:800;line-height:1">Lexend Bold</div>
+      <div style="color:var(--soft);font-size:14px;margin:4px 0 14px">Easy-reading font made for young readers</div>
+      <div class="btn bg" style="height:46px;font-size:16px;margin-bottom:10px">Next</div>
+      <div style="display:flex;gap:8px"><div class="btn by" style="height:42px;font-size:15px;flex:1">Start</div><div class="btn bv" style="height:42px;font-size:15px;flex:1">AI</div></div></div>
+    <div class="dsc"><h4>Sunny's faces</h4><div class="moods" id="moods"></div></div>
+  </div>
+</div></section>
+
+<div id="secs"></div>
+
+<footer class="band" style="color:var(--soft);font-size:14px;text-align:center">Time Window · static design for review · photos are public domain (PHOTO_CREDITS.md) · "Sunny" is a working name</footer>
+
+<script src="mascot.js"></script>
+<script>
+{
+const P = n => '../prototype/img/' + n + '.jpg';
+const M = (s, mood, o = {}) => Mascot.html(s, Object.assign({ mood, plain: s < 100, follow: false }, o));
+const L = (d, c = 'currentColor', s = 20, w = 2) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const STAR = 'M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z';
+const star = (c = '#FFC53D', s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="${STAR}" fill="${c}"/></svg>`;
+const D = {
+  book: '<path d="M4 4.5C4 3.7 4.7 3 5.5 3H20v14H5.5C4.7 17 4 17.7 4 18.5z"/><path d="M4 18.5C4 19.3 4.7 20 5.5 20H20"/>',
+  museum: '<path d="M3 9.5L12 4l9 5.5"/><path d="M5.5 10.5v7M9.8 10.5v7M14.2 10.5v7M18.5 10.5v7"/><path d="M3 20.5h18"/>',
+  medal: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4L7.2 21l4.8-2.4 4.8 2.4-1.4-7.6"/>',
+  me: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  spk: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A4.6 4.6 0 0 1 21 18.5"/>',
+  bolt: '<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>',
+  auto: '<path d="M20 11a8 8 0 0 0-14.5-4.5M4 13a8 8 0 0 0 14.5 4.5"/><path d="M5 3v4h4M19 21v-4h-4"/>',
+  shield: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/>',
+  note: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  grip: '<circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="17" r="1"/><circle cx="15" cy="17" r="1"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',
+  mag: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+};
+const BOOKS = [
+  ['Talking and Learning', '#C8652F', 'writing_letter', 'An old letter'],
+  ['On the Move', '#2E6F95', 'mail_train', 'A toy bullock cart'],
+  ['Home and Town', '#15958C', 'abacus', 'An old coin'],
+  ['Making and Creating', '#9B4F96', 'phonograph', 'A phonograph'],
+  ['Science and Health', '#3E7D4E', 'doctor', 'A wooden stethoscope'],
+];
+const sb = (w = '') => `<div class="sb ${w}"><span>9:41</span><span style="display:flex;gap:5px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11"><g fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></g></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx=".7" fill="currentColor" opacity=".5"/></svg></span></div>`;
+const tabs = on => `<div class="tabs">${[['Learn', D.book], ['Museum', D.museum], ['Rewards', D.medal], ['Me', D.me]].map(([t, d], i) => `<div class="${i === on ? 'on' : ''}"><span>${L(d, 'currentColor', 22, i === on ? 2.4 : 2)}</span>${t}</div>`).join('')}</div>`;
+const prog = (n, c = '#C8652F') => `<div class="prog"><span class="x">${L(D.x, 'currentColor', 18)}</span><div class="seg">${[0, 1, 2, 3, 4, 5].map(i => `<span style="${i < n ? `background:${i === 4 ? 'var(--v)' : c}` : ''}"></span>`).join('')}</div><span class="chip" style="height:28px">${star('#FFC53D', 15)} 12</span></div>`;
+const meter = (n, c) => `<span class="meter">${[0, 1, 2, 3].map(i => `<i style="${i < n ? `background:${c}` : ''}"></i>`).join('')}</span>`;
+
+const SECS = [];
+const sec = (num, title, lead, screens) => SECS.push({ num, title, lead, screens });
+
+/* ===== 01 Getting started ===== */
+sec('01', 'Getting started', 'The first minute: Sunny says hello, and a grown-up picks the age once. Everything after this changes to fit that age.', [
+['Splash', 'Sunny\'s rays turn while the app opens', `
+<div class="scr fb" style="background:radial-gradient(circle at 50% 42%,#FFE78A,#FFC53D 70%)">${sb()}
+  <div style="margin:170px auto 0">${M(170, 'happy')}</div>
+  <h2 style="text-align:center;font-size:40px;font-weight:800;margin-top:96px">Time Window</h2>
+  <div style="text-align:center;color:#6E5226;font-weight:500;margin-top:6px">Long ago · today · with AI</div>
+  <div style="margin:auto auto 54px;display:flex;gap:8px">${[1, .5, .25].map(o => `<i style="width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:${o}"></i>`).join('')}</div>
+</div>`],
+['Who is learning?', 'Big age cards, no reading needed: the picture shows the level', `
+<div class="scr" style="background:linear-gradient(#FFE58A,#FFF6DD 55%,var(--app))">${sb()}
+  <div style="display:flex;gap:12px;align-items:center;margin:14px 18px 0">${M(76, 'wink', { talk: true })}<div class="say" style="flex:1">Hi, I'm Sunny! How old is our explorer?</div></div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin:26px 18px 0">
+  ${[['Little Explorer', '3–5 years', 'Pictures and Sunny\'s voice', 1, '#FFB547'], ['Explorer', '6–9 years', 'Short words and games', 0, '#2FBF71'], ['Innovator', '10–13 years', 'Facts, names and quizzes', 0, '#7B5CFF']].map(([t, a, d, on, c]) => `
+    <div style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:14px;box-shadow:0 3px 0 ${on ? 'var(--yD)' : 'var(--line)'};${on ? 'outline:3px solid var(--y)' : ''}">
+      <div style="width:58px;height:58px;border-radius:18px;background:${c};display:grid;place-items:center;flex:none;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;letter-spacing:-.03em">${a.split(' ')[0]}</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px">${t}</div><div style="color:var(--soft);font-size:13.5px">${d}</div></div>
+      <span style="width:26px;height:26px;border-radius:50%;flex:none;${on ? 'background:var(--g);display:grid;place-items:center' : 'border:2px solid var(--line)'}">${on ? L(D.check, '#fff', 16, 3) : ''}</span></div>`).join('')}
+  </div>
+  <div style="text-align:center;color:var(--soft);font-size:13px;margin-top:16px">Grown-ups can change this later</div>
+  <div class="btn bk" style="margin:auto 18px 30px">Let's go!</div>
+</div>`],
+]);
+
+/* ===== 02 Tabs ===== */
+const SL = [['Sending a message', 'writing_letter', 3], ['Talking far away', 'phones', 2], ['Finding an answer', 'library', 0], ['Going to school', 'classroom', -1], ['Reading for everyone', 'typing', -1]];
+sec('02', 'The four tabs', 'Learn, Museum, Rewards and Me sit at the bottom of every main screen. Grown-ups have their own corner behind a hold-to-open button.', [
+['Learn tab: home', 'One big "continue" card, then the five books', `
+<div class="scr">${sb()}
+  <div style="display:flex;align-items:center;gap:10px;padding:10px 18px 4px">${M(44, 'happy')}
+    <div style="flex:1;line-height:1.15"><div style="color:var(--soft);font-size:13px">Good morning</div><div style="font-weight:700;font-size:19px">Aarav</div></div>
+    <span class="chip">${star()} 24</span><span class="chip" style="color:#D9822B">${L(D.sun, '#D9822B', 17)} 4</span></div>
+  <div class="duo" style="--c:#2E6F95;margin:14px 16px 0;height:226px;border-radius:26px;flex:none"><img src="${P('mail_train')}" alt="">
+    <span class="chip" style="position:absolute;left:14px;top:14px;height:26px;font-size:12px">Book 2 · Story 7</span>
+    <div style="position:absolute;left:16px;right:16px;bottom:16px;color:#fff">
+      <div style="font-size:26px;font-weight:800;line-height:1.05">Driving</div>
+      <div style="font-size:13.5px;opacity:.9;margin:3px 0 12px">From bullock carts to cars that brake by themselves</div>
+      <div style="display:flex;gap:10px;align-items:center"><div class="btn by" style="height:44px;font-size:16px;color:var(--ink);flex:1">${L(D.play, 'currentColor', 15)} Continue</div><div style="width:84px;font-size:12px;font-weight:600;white-space:nowrap">Stage 3 of 5<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.35);margin-top:4px"><div style="width:60%;height:6px;border-radius:3px;background:#FFC53D"></div></div></div></div>
+    </div></div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin:18px 18px 8px"><b style="font-size:17px">My books</b><span style="color:var(--soft);font-size:13px">7 of 25 stories</span></div>
+  <div style="display:flex;gap:10px;padding:0 16px;overflow:hidden">
+    ${BOOKS.map(([t, c, img], i) => `<div style="width:104px;flex:none"><div class="duo ${i > 2 ? 'clean' : ''}" style="--c:${i > 2 ? '#E4DBCB' : c};height:128px;border-radius:18px"><img src="${P(img)}" alt="" style="${i > 2 ? 'opacity:.3' : ''}">
+      <span style="position:absolute;left:9px;top:8px;color:${i > 2 ? '#8E7F6C' : '#fff'};font-weight:800;font-size:22px">${i + 1}</span>
+      ${i > 2 ? `<span style="position:absolute;right:9px;top:10px">${L(D.lock, '#8E7F6C', 16)}</span>` : `<div style="position:absolute;left:8px;right:8px;bottom:8px;height:5px;border-radius:3px;background:rgba(255,255,255,.35)"><div style="width:${[100, 40, 0][i]}%;height:5px;border-radius:3px;background:#FFC53D"></div></div>`}</div>
+      <div style="font-size:12.5px;font-weight:600;line-height:1.2;margin-top:6px;color:${i > 2 ? '#A8998A' : 'var(--ink)'}">${t}</div></div>`).join('')}
+  </div>
+  ${tabs(0)}
+</div>`],
+['Book page', 'Five stories on a path; Sunny waits at the next one', `
+<div class="scr fb">${sb('w')}
+  <div class="duo" style="--c:#C8652F;height:200px;flex:none"><img src="${P('writing_letter')}" alt="">
+    <span class="x" style="position:absolute;left:16px;top:46px;background:rgba(255,255,255,.9)">${L(D.back, 'var(--ink)', 18)}</span>
+    <div style="position:absolute;left:18px;right:18px;bottom:16px;color:#fff"><div style="font-size:13px;font-weight:600;opacity:.9">Book 1 · 2 of 5 done</div><div style="font-size:28px;font-weight:800;line-height:1.05">Talking and Learning</div>
+    <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.35);margin-top:10px"><div style="width:40%;height:6px;border-radius:3px;background:#FFC53D"></div></div></div></div>
+  <div style="position:relative;padding:16px 16px 0;flex:1">
+    <div style="position:absolute;left:51px;top:40px;bottom:60px;width:3px;background:repeating-linear-gradient(#DCCDB4 0 6px,transparent 6px 12px)"></div>
+    ${SL.map(([t, img, s], i) => { const cur = s === 0, lock = s < 0; return `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:9px;position:relative">
+      <div style="width:72px;height:66px;flex:none;display:grid;place-items:center">${cur ? M(60, 'think') : `<div class="duo clean" style="--c:${lock ? '#E4DBCB' : '#C8652F'};width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 4px var(--app)"><img src="${P(img)}" alt="" style="${lock ? 'opacity:.3' : ''}"></div>`}</div>
+      <div style="flex:1;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 2px 0 ${cur ? 'var(--yD)' : 'var(--line)'};${cur ? 'outline:2px solid var(--y);' : ''}${lock ? 'opacity:.55' : ''}">
+        <div class="cap">Story ${i + 1}</div><div style="font-weight:600;font-size:15px;line-height:1.25">${t}</div>
+        ${s > 0 ? `<div style="display:flex;margin-top:3px">${[0, 1, 2].map(k => star(k < s ? '#FFC53D' : '#E6DDCC', 14)).join('')}</div>` : cur ? `<div style="color:#8A6022;font-weight:700;font-size:13px;margin-top:2px">Start now</div>` : `<div style="margin-top:3px">${L(D.lock, '#7A6A58', 14)}</div>`}</div></div>`; }).join('')}
+  </div>
+</div>`],
+['Museum tab', 'Every finished story adds a real old object', `
+<div class="scr">${sb()}
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 18px 0">${M(58, 'love')}<div><div style="font-size:24px;font-weight:800;line-height:1">My museum</div><div style="color:var(--soft);font-size:13.5px;margin-top:4px">7 of 25 objects</div></div></div>
+  <div style="display:flex;gap:6px;padding:14px 16px 4px">${['All', 'Book 1', 'Book 2', 'Book 3'].map((t, i) => `<span class="chip" style="${i ? '' : 'background:var(--ink);color:#FFE27A;box-shadow:none'}">${t}</span>`).join('')}</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 8px;padding:10px 16px 0">
+    ${[['Old letter', 'envelope', '#C8652F'], ['Telephone', 'phones', '#C8652F'], ['Encyclopedia', 'library', '#C8652F'], ['School slate', 'classroom', '#C8652F'], ['Braille book', 'typing', '#C8652F'], ['Compass', 'mail_train', '#2E6F95'], ['Bullock cart', 'tractor', '#2E6F95'], ['', 'eniac', ''], ['', 'computer_woman', '']].map(([t, img, c], i) => { const on = i < 7; return `
+    <div style="text-align:center"><div class="duo clean" style="--c:${on ? c : '#E4DBCB'};height:84px;border-radius:14px 14px 4px 4px"><img src="${P(img)}" alt="" style="${on ? '' : 'opacity:.2'}">${on ? '' : `<span style="position:absolute;inset:0;display:grid;place-items:center">${L(D.lock, '#9A8A76', 20)}</span>`}${i === 6 ? '<span style="position:absolute;right:5px;top:5px;background:#FFC53D;color:var(--ink);font-size:9.5px;font-weight:800;border-radius:6px;padding:1px 5px">NEW</span>' : ''}</div>
+      <div style="height:8px;margin:0 5px;border-radius:0 0 6px 6px;background:${on ? '#D8C3A0' : '#ECE3D3'}"></div>
+      <div style="font-size:11.5px;font-weight:600;margin-top:4px;line-height:1.2;color:${on ? 'var(--ink)' : '#B1A491'}">${on ? t : '?'}</div></div>`; }).join('')}
+  </div>
+  <div class="say" style="margin:14px 16px 0;display:flex;gap:10px;align-items:center;font-size:13.5px">${L(D.mag, '#8A6022', 20)} Tap an object to see its real story</div>
+  ${tabs(1)}
+</div>`],
+['Rewards tab', 'Stars, a week of suns and badges; no lives, no pressure', `
+<div class="scr">${sb()}
+  <div style="margin:10px 16px 0;border-radius:24px;background:linear-gradient(135deg,#FFD84D,#FFB547);padding:16px;display:flex;align-items:center;gap:12px;flex:none">
+    ${M(64, 'excited')}<div style="flex:1"><div style="font-size:36px;font-weight:800;line-height:1;display:flex;align-items:center;gap:6px">${star('#fff', 30)}24</div><div style="font-weight:600;color:#6E4A10;font-size:13.5px">stars collected</div></div></div>
+  <div style="background:#fff;border-radius:20px;margin:12px 16px 0;padding:12px 14px;box-shadow:0 2px 0 var(--line)">
+    <div style="display:flex;justify-content:space-between"><b style="font-size:15px">This week</b><span style="color:#D9822B;font-weight:700;font-size:13px">4 sunny days</span></div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => `<div style="text-align:center;font-size:11px;font-weight:600;color:var(--soft)"><span style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:3px;${i < 4 ? 'background:#FFE7A3' : 'background:#F3ECDF'}">${L(D.sun, i < 4 ? '#D9822B' : '#CDBFA9', 18)}</span>${d}</div>`).join('')}</div></div>
+  <b style="font-size:17px;margin:16px 18px 8px">Badges</b>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px">
+    ${[['First story', D.book, '#C8652F', 1], ['Time traveller', D.clock, '#2E6F95', 1], ['Super checker', D.mag, '#2FBF71', 1], ['AI helper', D.spark, '#7B5CFF', 0], ['Book master', D.medal, '#D9822B', 0], ['Museum keeper', D.museum, '#9B4F96', 0]].map(([t, d, c, on]) => `
+    <div style="background:#fff;border-radius:18px;padding:10px 4px;text-align:center;box-shadow:0 2px 0 var(--line)">
+      <div style="width:50px;height:50px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:${on ? c : '#EFE8DB'};box-shadow:0 0 0 4px ${on ? c + '33' : '#F6F1E8'}">${L(d, on ? '#fff' : '#BCAE99', 24)}</div>
+      <div style="font-size:11.5px;font-weight:600;line-height:1.2;color:${on ? 'var(--ink)' : '#B1A491'}">${t}</div></div>`).join('')}
+  </div>
+  ${tabs(2)}
+</div>`],
+['Me tab', 'The child\'s own page: progress and sound', `
+<div class="scr">${sb()}
+  <div style="text-align:center;padding-top:8px">
+    <div style="width:92px;height:92px;border-radius:50%;margin:0 auto;background:#2E6F95;color:#fff;display:grid;place-items:center;font-size:40px;font-weight:800;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--line)">A</div>
+    <div style="font-size:24px;font-weight:800;margin-top:12px">Aarav</div>
+    <span class="chip" style="margin-top:6px;background:#E3F6EA;color:#167A45;box-shadow:none">Explorer · 6–9</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 16px 0">${[['7', 'stories'], ['24', 'stars'], ['7', 'objects']].map(([n, t]) => `<div style="background:#fff;border-radius:18px;padding:12px 4px;text-align:center;box-shadow:0 2px 0 var(--line)"><div style="font-size:24px;font-weight:800;line-height:1">${n}</div><div style="font-size:12px;color:var(--soft);font-weight:600">${t}</div></div>`).join('')}</div>
+  <div style="background:#fff;border-radius:20px;margin:12px 16px 0;box-shadow:0 2px 0 var(--line)">
+    ${[[D.spk, 'Sunny reads aloud', 1], [D.note, 'Music and sounds', 1], [D.globe, 'Words on screen', 1]].map(([d, t, on], i) => `<div style="display:flex;align-items:center;gap:12px;padding:13px 14px;${i ? 'border-top:1px solid var(--line)' : ''}">${L(d, '#8A6022', 21)}<span style="flex:1;font-weight:600;font-size:15px">${t}</span><span class="toggle ${on ? '' : 'off'}"></span></div>`).join('')}
+  </div>
+  <div class="btn bw" style="margin:14px 16px 0;height:50px;font-size:15px;color:var(--soft)">${L(D.lock, 'currentColor', 18)} Grown-ups</div>
+  ${tabs(3)}
+</div>`],
+['Grown-ups corner', 'Opened by holding a button for 3 seconds; time limit and progress', `
+<div class="scr" style="background:#F6F2EA">${sb()}
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 18px 4px"><span class="x">${L(D.back, 'var(--ink)', 18)}</span><b style="font-size:20px">Grown-ups</b></div>
+  <div style="background:#fff;border-radius:20px;margin:10px 16px 0;padding:14px">
+    <div class="cap">Age level</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#F3ECDF;border-radius:14px;padding:4px;margin-top:8px">${['3–5', '6–9', '10–13'].map((a, k) => `<div style="height:36px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:14px;${k == 1 ? 'background:var(--ink);color:#FFE27A' : 'color:var(--soft)'}">${a}</div>`).join('')}</div>
+    <div class="cap" style="margin-top:16px">Daily time</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:10px"><div style="flex:1;height:8px;border-radius:4px;background:#F3ECDF;position:relative"><div style="width:40%;height:8px;border-radius:4px;background:var(--g)"></div><span style="position:absolute;left:40%;top:50%;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transform:translate(-50%,-50%)"></span></div><b style="font-size:15px">20 min</b></div>
+  </div>
+  <div style="background:#fff;border-radius:20px;margin:12px 16px 0;padding:14px">
+    <div style="display:flex;justify-content:space-between"><div class="cap">Progress</div><span style="font-size:12px;color:var(--soft)">This week · 52 min</span></div>
+    ${BOOKS.map(([t, c], i) => `<div style="display:flex;align-items:center;gap:10px;margin-top:10px"><span style="width:10px;height:10px;border-radius:3px;background:${c};flex:none"></span><span style="flex:1;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</span><div style="width:64px;height:7px;border-radius:4px;background:#F3ECDF"><div style="width:${[100, 40, 0, 0, 0][i]}%;height:7px;border-radius:4px;background:${c}"></div></div><span style="width:28px;text-align:right;font-size:12px;color:var(--soft)">${[5, 2, 0, 0, 0][i]}/5</span></div>`).join('')}
+  </div>
+  <div style="background:#fff;border-radius:20px;margin:12px 16px 0;padding:12px 14px;display:flex;gap:10px;align-items:center">${L(D.shield, '#1E9455', 22)}<div style="font-size:13px;line-height:1.35"><b>Works offline.</b> No ads, no purchases, no data leaves this phone.</div></div>
+</div>`],
+]);
+
+/* ===== 03 Story player ===== */
+const STG = [['Long ago', 'Runners'], ['1840', 'Letters'], ['1844', 'Telegraph'], ['1971', 'Email'], ['Today', 'With AI']];
+sec('03', 'The story player', 'One story, told stage by stage. Each stage has a real photo, a year, Sunny\'s line and a "how hard was it?" meter. Between stages the years spin forward with a whoosh. The last stage is always AI, in violet.', [
+['Story start', 'The question that the whole story answers', `
+<div class="scr fb" style="background:#1F1711">${sb('w')}
+  <div style="position:absolute;inset:0 0 auto;height:400px"><img src="${P('writing_letter')}" alt="" class="old" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;background:linear-gradient(rgba(31,23,17,.2),#1F1711 96%)"></div></div>
+  <div style="position:relative;margin-top:246px;padding:0 20px;color:#fff">
+    <span class="chip" style="background:#C8652F;color:#fff;box-shadow:none;height:26px;font-size:12px">Story 1 · Talking and Learning</span>
+    <h3 style="font-size:34px;font-weight:800;line-height:1.05;margin-top:10px">Sending a message</h3></div>
+  <div style="position:relative;display:flex;gap:10px;align-items:flex-start;margin:16px 18px 0">${M(56, 'think', { talk: true })}<div class="say" style="flex:1">How did people send a message to someone far away?</div></div>
+  <div style="position:relative;display:flex;justify-content:space-between;margin:22px 22px 0">${STG.map(([y, t], i) => `<div style="text-align:center;color:${i === 4 ? '#B9A8FF' : '#D8C9B2'};font-size:10.5px;font-weight:600;width:48px"><span style="display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 5px;background:${i === 4 ? 'var(--v)' : '#C8652F'}"></span>${y}<br><span style="opacity:.7">${t}</span></div>`).join('')}</div>
+  <div class="btn by" style="margin:auto 18px 30px;position:relative">${L(D.play, 'currentColor', 16)} Start the story</div>
+</div>`],
+['Stage: long ago', 'Stage 2 of 5, with the "how hard?" meter', `
+<div class="scr">${sb()}
+  ${prog(2)}
+  <div style="margin:0 16px;height:230px;border-radius:24px;overflow:hidden;position:relative;flex:none"><img src="${P('postman_bike')}" alt="" class="old" style="width:100%;height:100%;object-fit:cover"><span class="yr">1840</span>
+    <span class="chip" style="position:absolute;right:10px;bottom:10px;height:28px;font-size:12.5px">${L(D.note, '#8A6022', 15)} Train whistle</span></div>
+  <h3 style="font-size:24px;font-weight:800;line-height:1.1;margin:14px 18px 0">Letters and the post</h3>
+  <div style="display:flex;gap:10px;align-items:flex-start;margin:12px 16px 0">${M(50, 'happy', { talk: true })}<div class="say" style="flex:1">A postman collected your letter, and trains carried it far away.</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 16px 0">
+    <div style="background:#FFF1E6;border-radius:16px;padding:9px 12px"><div class="cap" style="color:#B5571E;display:flex;gap:5px;align-items:center">${L(D.clock, '#B5571E', 14)} Time</div><div style="font-weight:800;font-size:17px;margin:1px 0 4px">Days</div>${meter(3, '#E07A3A')}</div>
+    <div style="background:#FFF1E6;border-radius:16px;padding:9px 12px"><div class="cap" style="color:#B5571E;display:flex;gap:5px;align-items:center">${L(D.people, '#B5571E', 14)} People</div><div style="font-weight:800;font-size:17px;margin:1px 0 4px">3 helpers</div>${meter(3, '#E07A3A')}</div></div>
+  <div style="margin:auto 16px 26px;display:flex;gap:10px"><div class="btn bw" style="width:56px">${L(D.spk, '#8A6022', 24)}</div><div class="btn bg" style="flex:1">Next</div></div>
+</div>`],
+['Time travel', 'Between stages: the year spins forward with a whoosh', `
+<div class="scr fb" style="background:radial-gradient(circle at 50% 45%,#3A2A6E,#140E26 75%);color:#fff">${sb('w')}
+  ${Array.from({ length: 14 }, (_, i) => `<i style="position:absolute;left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;width:${60 + (i % 4) * 30}px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(185,168,255,.6));transform:rotate(-18deg)"></i>`).join('')}
+  <div class="cap" style="text-align:center;margin-top:150px;color:#B9A8FF">Travelling forward</div>
+  <div style="display:flex;justify-content:center;gap:6px;margin-top:14px">${['1', '9', '7', '1'].map((d, i) => `<div style="width:58px;height:84px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);position:relative;overflow:hidden;display:grid;place-items:center;font-size:52px;font-weight:800">${i > 1 ? `<span style="position:absolute;top:-46px;opacity:.25;filter:blur(1.5px)">${+d - 1 < 0 ? 9 : +d - 1}</span>` : ''}${d}${i > 1 ? `<span style="position:absolute;bottom:-46px;opacity:.25;filter:blur(1.5px)">${(+d + 1) % 10}</span>` : ''}</div>`).join('')}</div>
+  <div style="text-align:center;margin-top:16px;color:#D8CEFF;font-weight:600">1844 → 1971</div>
+  <div style="margin:60px auto 0">${M(110, 'excited')}</div>
+  <div style="text-align:center;margin-top:46px;font-size:26px;font-weight:800">Whoosh!</div>
+  <div style="text-align:center;color:#B9A8FF;margin-top:4px;font-size:14px">Computers are coming…</div>
+</div>`],
+['Stage: now, with AI', 'The last stage is violet: what AI does, and why it helps', `
+<div class="scr" style="background:linear-gradient(#F1EDFF,var(--app) 60%)">${sb()}
+  ${prog(5)}
+  <div style="margin:0 16px;height:150px;border-radius:24px;overflow:hidden;position:relative;flex:none;box-shadow:0 0 0 3px var(--v)"><img src="${P('phones')}" alt="" style="width:100%;height:100%;object-fit:cover"><span class="yr" style="background:var(--v);color:#fff;display:flex;gap:4px;align-items:center">${L(D.spark, '#fff', 14)} Today, with AI</span></div>
+  <div style="display:flex;gap:10px;align-items:flex-start;margin:12px 16px 0">${M(50, 'love', { talk: true })}<div class="say" style="flex:1">AI moves junk mail away, suggests replies and translates for Grandma!</div></div>
+  <div class="cap" style="margin:14px 18px 8px;color:var(--vD)">Why it's better now</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px">
+    ${[['Automatic', D.auto, 'Junk mail moves away'], ['Easier', D.spk, 'Speak, AI types'], ['Smarter', D.bulb, 'Reply ideas'], ['Faster', D.globe, 'Translates in 1 sec']].map(([t, d, s]) => `<div style="background:#fff;border-radius:16px;padding:9px 10px;display:flex;gap:9px;align-items:center;box-shadow:0 2px 0 #E2DAFF"><span style="width:34px;height:34px;border-radius:11px;background:#EDE8FF;display:grid;place-items:center;flex:none">${L(d, 'var(--v)', 19)}</span><div style="line-height:1.2"><div style="font-weight:700;font-size:13.5px">${t}</div><div style="font-size:11.5px;color:var(--soft)">${s}</div></div></div>`).join('')}
+  </div>
+  <div style="margin:auto 16px 26px;display:flex;gap:10px"><div class="btn bw" style="width:56px">${L(D.spk, '#8A6022', 24)}</div><div class="btn bv" style="flex:1">Next</div></div>
+</div>`],
+['Then and now', 'One big comparison, and the "people decide" line', `
+<div class="scr">${sb()}
+  ${prog(6)}
+  <div style="margin:4px 16px 0;border-radius:24px;overflow:hidden;position:relative;height:158px;flex:none"><img src="${P('postman_bike')}" class="old" alt="" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(60,35,15,.85))"></div>
+    <div style="position:absolute;left:16px;bottom:12px;color:#fff"><div class="cap" style="color:#F2D9B8">Then</div><div style="font-size:34px;font-weight:800;line-height:1">Weeks</div></div></div>
+  <div style="display:grid;place-items:center;margin:-22px 0;position:relative;z-index:2"><span style="width:52px;height:52px;border-radius:50%;background:var(--y);box-shadow:0 4px 0 var(--yD),0 0 0 6px var(--app);display:grid;place-items:center;transform:rotate(90deg)">${L(D.arrow, 'var(--ink)', 26, 2.6)}</span></div>
+  <div style="margin:0 16px;border-radius:24px;height:158px;flex:none;background:linear-gradient(135deg,#7B5CFF,#A48BFF);position:relative;overflow:hidden;color:#fff">
+    <img src="${P('phones')}" alt="" style="position:absolute;right:-20px;top:0;width:60%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:screen">
+    <div style="position:absolute;left:16px;bottom:12px"><div class="cap" style="color:#E2DAFF">Now</div><div style="font-size:34px;font-weight:800;line-height:1">1 second</div></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin:16px 16px 0;background:var(--ink);color:#fff;border-radius:18px;padding:10px 12px">${M(44, 'wink')}<span style="font-size:14px;font-weight:500;line-height:1.35">AI helps you write. You choose the words that sound like you.</span></div>
+  <div class="btn bg" style="margin:auto 16px 26px">Quick questions</div>
+</div>`],
+['Dig deeper', 'Innovator mode (10–13): real names, years and sources', `
+<div class="scr" style="background:#14202E;color:#fff">${sb('w')}
+  <div style="display:flex;align-items:center;gap:10px;padding:10px 18px 0"><span class="x" style="background:rgba(255,255,255,.1);box-shadow:none;color:#fff">${L(D.x, 'currentColor', 18)}</span><span class="chip" style="background:#7B5CFF;color:#fff;box-shadow:none">Innovator</span></div>
+  <div style="display:flex;gap:12px;align-items:center;margin:16px 18px 0">${M(58, 'wow')}<div><div class="cap" style="color:#8FB3D9">Dig deeper</div><div style="font-size:24px;font-weight:800;line-height:1.1">Did you know?</div></div></div>
+  ${[['1971', 'Ray Tomlinson sent the first email between computers, and chose the @ sign.', 'Computer History Museum'], ['1851', 'India\'s first telegraph line opened near Kolkata.', 'Department of Posts'], ['Today', 'Nearly half of all emails are junk, caught by AI filters.', 'Statista']].map(([y, t, s], i) => `
+  <div style="display:flex;gap:12px;margin:${i ? 10 : 16}px 16px 0;background:rgba(255,255,255,.06);border-radius:18px;padding:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)">
+    <span style="flex:none;height:28px;padding:0 9px;border-radius:9px;background:${i === 2 ? 'var(--v)' : '#FFC53D'};color:${i === 2 ? '#fff' : 'var(--ink)'};font-weight:800;font-size:13px;display:grid;place-items:center">${y}</span>
+    <div><div style="font-size:14px;line-height:1.4">${t}</div><div style="font-size:11.5px;color:#8FB3D9;margin-top:4px">Source: ${s}</div></div></div>`).join('')}
+  <div class="btn by" style="margin:auto 16px 26px">Got it</div>
+</div>`],
+]);
+
+/* ===== 04 Questions and finish ===== */
+sec('04', 'Questions and the finish', 'Three Duolingo-style questions close every story. Right answers turn green with a laugh; a wrong answer is a soft orange "try again", never red. Little explorers get the same story with pictures and voice only.', [
+['Question: put in order', 'Drag the pictures, oldest first', `
+<div class="scr">${sb()}
+  <div class="prog"><span class="x">${L(D.x, 'currentColor', 18)}</span><div class="seg">${[0, 1, 2].map(i => `<span style="${i < 1 ? 'background:var(--g)' : ''}"></span>`).join('')}</div></div>
+  <div style="padding:2px 18px 0;display:flex;gap:10px;align-items:center"><div style="flex:1"><div class="cap">Question 1 of 3</div><div style="font-size:22px;font-weight:800;line-height:1.15">Put them in order, oldest first</div></div>${M(48, 'think')}</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 16px 0">${[1, 2, 3, 4].map(n => `<div style="height:78px;border-radius:14px;border:2px dashed #DCCDB4;display:grid;place-items:center;color:#C9B89C;font-weight:800;font-size:20px;position:relative">${n === 1 ? `<img src="${P('writing_letter')}" class="old" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px">` : n}</div>`).join('')}</div>
+  <div style="display:flex;justify-content:space-between;margin:4px 16px 0;font-size:10.5px;color:var(--soft);font-weight:600"><span>Oldest</span><span>Newest</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 0">
+    ${[['Email', 'computer_woman', 0], ['Letter by train', 'mail_train', 1], ['AI helper', 'phones', 0]].map(([t, img, drag]) => `<div style="background:#fff;border-radius:18px;padding:6px;box-shadow:${drag ? '0 16px 26px rgba(80,50,10,.25)' : '0 3px 0 var(--line)'};${drag ? 'transform:rotate(-5deg) translate(6px,-10px);outline:3px solid var(--y)' : ''}"><img src="${P(img)}" alt="" style="width:100%;height:66px;object-fit:cover;border-radius:13px"><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px 2px;font-weight:600;font-size:14px">${t}${L(D.grip, '#C9B89C', 18)}</div></div>`).join('')}
+  </div>
+  <div class="btn" style="margin:auto 16px 26px;background:#EDE5D6;color:#B4A68F">Check</div>
+</div>`],
+['Wrong answer', 'Soft orange, Sunny is kind, and the child tries again', `
+<div class="scr">${sb()}
+  <div class="prog"><span class="x">${L(D.x, 'currentColor', 18)}</span><div class="seg">${[0, 1, 2].map(i => `<span style="${i < 2 ? 'background:var(--g)' : ''}"></span>`).join('')}</div></div>
+  <div style="padding:2px 18px 0"><div class="cap">Question 2 of 3</div><div style="font-size:22px;font-weight:800;line-height:1.15">What does AI do with junk email?</div></div>
+  <div style="display:flex;flex-direction:column;gap:10px;margin:18px 16px 0">
+    ${[['Prints it on paper', 0], ['Moves it away by itself', 0], ['Sends it to Grandma', 1]].map(([t, w]) => `<div style="height:58px;border-radius:18px;background:${w ? '#FFF1E2' : '#fff'};box-shadow:0 3px 0 ${w ? '#F2B57A' : 'var(--line)'};${w ? 'outline:2.5px solid var(--o)' : ''};display:flex;align-items:center;padding:0 16px;font-weight:600;font-size:16px;color:${w ? '#B5571E' : 'var(--ink)'}">${t}</div>`).join('')}
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#FFF1E2;padding:16px 18px 26px;border-radius:28px 28px 0 0">
+    <div style="display:flex;align-items:center;gap:12px;color:#B5571E;font-weight:800;font-size:21px">${M(50, 'sad')} Almost!</div>
+    <div style="font-size:14.5px;margin:6px 0 14px;color:#7A4A26">Grandma would not want junk mail. Try once more!</div>
+    <div class="btn" style="background:var(--o);color:#fff;box-shadow:0 4px 0 #C86A12">Try again</div>
+  </div>
+</div>`],
+['Story complete', 'Stars, star eyes, and a new object for the museum', `
+<div class="scr fb" style="background:radial-gradient(circle at 50% 38%,#FFE78A,#FFC53D 75%)">${sb()}
+  <div style="display:flex;justify-content:center;align-items:flex-end;gap:4px;margin-top:56px">${star('#fff', 50)}${star('#fff', 70)}${star('#fff', 50)}</div>
+  <div style="text-align:center;font-size:30px;font-weight:800;margin-top:6px">Story complete!</div>
+  <div style="text-align:center;color:#6E4A10;font-weight:500">Sending a message · 3 stars</div>
+  <div style="margin:40px auto 0">${M(110, 'excited')}</div>
+  <div style="margin:44px 28px 0;background:#fff;border-radius:22px;padding:10px;display:flex;gap:12px;align-items:center;transform:rotate(-2deg);box-shadow:0 6px 0 rgba(120,80,0,.18)">
+    <div class="duo clean" style="--c:#C8652F;width:70px;height:84px;border-radius:14px;flex:none"><img src="${P('envelope')}" alt=""></div>
+    <div><div class="cap" style="color:#8A6022">New in your museum</div><div style="font-weight:800;font-size:18px;line-height:1.15">An old letter with a stamp</div></div></div>
+  <div style="margin:auto 18px 30px;display:flex;gap:10px"><div class="btn bw" style="width:96px">Again</div><div class="btn bk" style="flex:1">Next story</div></div>
+</div>`],
+['Little explorer stage', 'Ages 3–5: big picture, Sunny\'s voice, no words to read', `
+<div class="scr fb" style="background:#1F1711">${sb('w')}
+  <img src="${P('mail_train')}" alt="" class="old" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),transparent 30%,transparent 55%,rgba(20,12,4,.8))"></div>
+  <div style="position:relative;display:flex;justify-content:center;gap:8px;margin-top:52px">${[1, 1, 0, 0, 0].map(o => `<i style="width:${o ? 26 : 12}px;height:12px;border-radius:6px;background:${o ? '#FFC53D' : 'rgba(255,255,255,.5)'}"></i>`).join('')}</div>
+  <div style="position:relative;margin:auto 0 0;padding:0 18px">
+    <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:18px">${M(84, 'wow', { talk: true })}
+      <div style="display:flex;gap:4px;align-items:flex-end;height:30px;margin-bottom:24px">${[10, 22, 16, 28, 12, 20, 8].map(h => `<i style="width:5px;height:${h}px;border-radius:3px;background:#FFC53D"></i>`).join('')}</div></div>
+    <div style="display:flex;gap:12px;margin-bottom:34px"><div class="btn bw" style="width:84px;height:84px;border-radius:26px">${L(D.spk, '#8A6022', 36)}</div><div class="btn by" style="flex:1;height:84px;border-radius:26px">${L(D.arrow, 'var(--ink)', 40, 2.6)}</div></div>
+  </div>
+</div>`],
+]);
+
+document.getElementById('heroM').innerHTML = M(220, 'happy', { follow: true });
+document.getElementById('bookSw').innerHTML = BOOKS.map(([t, c], i) => `<div style="background:${c}">Book ${i + 1}</div>`).join('') + '<div style="background:#E4DBCB;color:var(--soft)">Locked</div>';
+document.getElementById('moods').innerHTML = ['happy', 'laugh', 'wow', 'think', 'wink', 'love', 'sleepy', 'oops', 'sad', 'excited'].map(m => `<div>${M(48, m)}${m}</div>`).join('');
+let k = 0;
+const PAGES = [];
+SECS.forEach(s => { for (let i = 0; i < s.screens.length; i += 4) PAGES.push({ ...s, part: s.screens.length > 4 ? ` <span style="color:var(--soft);font-weight:500">(${i / 4 + 1} of ${Math.ceil(s.screens.length / 4)})</span>` : '', first: i === 0, screens: s.screens.slice(i, i + 4) }); });
+document.getElementById('secs').innerHTML = PAGES.map(s => `<section class="band pg"><div class="wrap">
+  <div class="sh"><b>${s.num}</b><h2>${s.title}${s.part}</h2></div><p class="lead">${s.lead}</p>
+  <div class="phones">${s.screens.map(([t, d, h]) => `<figure><div class="dev">${h}</div><figcaption><i>${String(++k).padStart(2, '0')}</i>${t}<small>${d}</small></figcaption></figure>`).join('')}</div></div></section>`).join('');
+document.querySelectorAll('#heroM .sun').forEach(el => Mascot.live(el));
+document.querySelectorAll('#secs .sun').forEach(el => { el.dataset.auto = 'off'; Mascot.live(el); });
+}
+</script>
+</body>
+</html>

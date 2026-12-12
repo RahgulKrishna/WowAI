@@ -1,0 +1,89 @@
+@page "/grownups"
+@layout BareLayout
+@inject AppState State
+@inject NavigationManager Nav
+
+<div class="screen" style="background:#F6F2EA">
+    <div class="title-row"><a class="x" href="me"><Icon Name="back" Color="var(--ink)" Size="18" /></a><h1 style="font-size:20px">Grown-ups</h1></div>
+    @if (!_open)
+    {
+        <div style="margin:auto 24px;text-align:center">
+            <Icon Name="lock" Size="40" Color="#8A6022" />
+            <p style="margin:12px 0 20px;color:var(--soft)">Hold the button for 3 seconds to open.</p>
+            <button class="btn bw hold @(_holding ? "down" : null)" style="width:100%"
+                    @onpointerdown="StartHold" @onpointerup="StopHold" @onpointerleave="StopHold" @onpointercancel="StopHold"><i></i><span style="position:relative">Hold to open</span></button>
+        </div>
+    }
+    else
+    {
+        var p = State.Progress;
+        var c = State.Catalog;
+        <div class="card" style="margin:12px 16px 0;padding:14px">
+            <div class="cap">Age level</div>
+            <div class="seg" style="margin-top:8px">
+                @foreach (var (age, label) in new[] { (AgeMode.Little, "3–5"), (AgeMode.Explorer, "6–9"), (AgeMode.Innovator, "10–13") })
+                {
+                    <button class="@(p.Age == age ? "on" : null)" @onclick="() => SetAge(age)">@label</button>
+                }
+            </div>
+            <div class="cap" style="margin-top:16px">Daily time</div>
+            <div class="row" style="margin-top:8px">
+                <input type="range" min="10" max="60" step="5" value="@p.DailyMinutes" @onchange="SetMinutes" class="grow" style="accent-color:var(--g)" />
+                <b style="width:64px;text-align:right">@p.DailyMinutes min</b>
+            </div>
+        </div>
+        <div class="card" style="margin:12px 16px 0;padding:14px">
+            <div class="cap">Progress</div>
+            @for (var b = 1; b <= c.Books.Count; b++)
+            {
+                var done = p.BookDone(c, b);
+                <div class="row" style="margin-top:10px">
+                    <span style="width:10px;height:10px;border-radius:3px;background:@Theme.BookColour(b);flex:none"></span>
+                    <span class="grow" style="font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@c.BookTitle(b)</span>
+                    <span style="width:70px;height:7px;border-radius:4px;background:#F3ECDF;overflow:hidden"><span style="display:block;height:100%;width:@(done * 20)%;background:@Theme.BookColour(b)"></span></span>
+                    <span style="width:28px;text-align:right;font-size:12px;color:var(--soft)">@done/5</span>
+                </div>
+            }
+        </div>
+        <div class="card row" style="margin:12px 16px 0;padding:12px 14px"><Icon Name="shield" Color="#1E9455" Size="22" /><span style="font-size:13px;line-height:1.35"><b>Works offline.</b> No ads, no purchases, no data leaves this phone.</span></div>
+        <button class="btn bw" style="margin:14px 16px 24px;min-height:48px;font-size:15px;color:#B5571E" @onclick="Reset">@(_confirm ? "Tap again to erase all progress" : "Start again from the beginning")</button>
+    }
+</div>
+
+@code {
+    private bool _open, _holding;
+    private CancellationTokenSource? _hold;
+
+    protected override async Task OnInitializedAsync() => await State.EnsureLoadedAsync();
+
+    private async Task StartHold()
+    {
+        _holding = true;
+        _hold = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(3000, _hold.Token);
+            _open = true;
+        }
+        catch (TaskCanceledException) { }
+        _holding = false;
+    }
+
+    private void StopHold() { _hold?.Cancel(); _holding = false; }
+
+    private async Task SetAge(AgeMode age) { State.Progress.Age = age; await State.SaveAsync(); }
+
+    private async Task SetMinutes(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var m)) { State.Progress.DailyMinutes = m; await State.SaveAsync(); }
+    }
+
+    private bool _confirm;
+
+    private async Task Reset()
+    {
+        if (!_confirm) { _confirm = true; return; } // a second tap confirms
+        await State.ResetAsync();
+        Nav.NavigateTo("welcome", replace: true);
+    }
+}

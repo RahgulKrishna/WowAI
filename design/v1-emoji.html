@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit's Big Story design</title>
+<meta name="claude:search" content="Design mock-up of a children's learning app about how AI grew up, told as seven storybooks with a little robot guide called Bit. Shows phone screens for welcome, bookshelf, level map, story page, game, level complete and achievements, on a bright sky background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1E2340;--soft:#5D6383;--sky:#8ED8FF;--sun:#FFC933;--sunD:#E8A200;--go:#3DCB7A;--goD:#22A35C;--try:#FF9A3C;--card:#FFFFFF;--app:#FFFBF2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(#6FCBFF 0,#B9EAFF 520px,#FFF4D6 1400px,#FFE3A3 100%);color:var(--ink);font:16px/1.5 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,.f{font-family:Fredoka,"Segoe UI",system-ui,sans-serif;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:440px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:24px}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:1;color:#fff;text-shadow:0 5px 0 #2E8BD0}
+.hero p{font-size:20px;max-width:30em;font-weight:800;color:#164A7A}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:160%;left:15%;bottom:20%}.cloud::after{width:40%;height:130%;right:12%;bottom:25%}
+.bitbig{position:relative;justify-self:center;width:min(380px,90%)}
+.bitbig .glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(#FFF6C8,#FFE07A 45%,transparent 70%)}
+.bitbig img{position:relative;animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tag{background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;box-shadow:0 4px 0 #2E8BD0;color:#164A7A}
+
+/* storyline books */
+.sec h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin-bottom:8px}
+.sec .lead{font-size:18px;color:var(--soft);max-width:48em;margin:0 0 26px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.bk{border-radius:26px;padding:18px 18px 16px;color:#fff;position:relative;box-shadow:0 7px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px}
+.bk .n{font-family:Fredoka;font-weight:600;font-size:15px;opacity:.9}
+.bk h3{font-size:25px;line-height:1.1;padding-right:70px}
+.bk img{position:absolute;right:12px;top:10px;width:70px}
+.bk ol{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.bk li{background:rgba(255,255,255,.2);border-radius:12px;padding:5px 10px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.bk li span{opacity:.85;white-space:nowrap}
+.bk .rw{margin-top:auto;background:#fff;color:var(--ink);border-radius:14px;padding:7px 10px;font-weight:800;font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
+.mode{background:#fff;border-radius:24px;padding:18px;box-shadow:0 5px 0 rgba(30,35,64,.1);display:flex;gap:14px;align-items:flex-start}
+.mode img{width:56px;flex:none}
+.mode b{font-family:Fredoka;font-size:21px;display:block}
+
+/* phones */
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 24px;justify-items:center}
+.ph{width:300px}
+.ph figcaption{font-family:Fredoka;font-weight:600;font-size:18px;text-align:center;margin-top:12px}
+.ph figcaption small{display:block;font-family:Nunito;font-weight:600;font-size:14px;color:var(--soft)}
+figure{margin:0}
+.dev{width:300px;height:630px;border-radius:42px;background:#1E2340;padding:9px;box-shadow:0 24px 50px rgba(30,35,64,.3)}
+.scr{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:var(--app);display:flex;flex-direction:column}
+.e{width:1em;height:1em;display:inline-block;vertical-align:-.15em}
+.btn{font-family:Fredoka;font-weight:700;font-size:21px;height:58px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;color:var(--ink)}
+.b-sun{background:var(--sun);box-shadow:0 5px 0 var(--sunD)}
+.b-go{background:var(--go);color:#fff;box-shadow:0 5px 0 var(--goD)}
+.b-white{background:#fff;box-shadow:0 5px 0 #D9DCEA}
+.pill{background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:5px;box-shadow:0 3px 0 rgba(30,35,64,.12)}
+.bub{background:#fff;border-radius:20px;padding:10px 13px;font-weight:800;font-size:15px;line-height:1.3;box-shadow:0 4px 0 rgba(30,35,64,.12);position:relative}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.tags{justify-content:center}.bitbig{width:240px;grid-row:1}}
+</style>
+</head>
+<body>
+
+<header class="band" style="position:relative;overflow:hidden">
+  <div class="cloud" style="width:180px;height:46px;left:4%;top:60px"></div>
+  <div class="cloud" style="width:240px;height:60px;right:6%;top:30px"></div>
+  <div class="cloud" style="width:150px;height:40px;left:46%;bottom:30px;opacity:.7"></div>
+  <div class="wrap hero">
+    <div style="position:relative">
+      <h1>Bit's Big Story</h1>
+      <p>A little robot has forgotten how he was born. Travel through 7 storybooks with Bit, from clever machines long ago to the AI of today, and give him back his story.</p>
+      <div class="tags"><span class="tag">Ages 3 to 13</span><span class="tag">7 books · 35 levels</span><span class="tag">Stars, cards and badges</span></div>
+    </div>
+    <div class="bitbig"><div class="glow"></div><img data-e="Robot" alt="Bit the robot"></div>
+  </div>
+</header>
+
+<section class="band sec"><div class="wrap">
+  <h2>The story, book by book</h2>
+  <p class="lead">Each book is one step in how AI grew up. Finish a book and Bit remembers that part of his story and gets an upgrade. Every level is 2 to 5 minutes.</p>
+  <div class="shelf" id="shelf"></div>
+  <div class="modes" id="modes"></div>
+</div></section>
+
+<section class="band sec" style="padding-top:8px"><div class="wrap">
+  <h2>The app screens</h2>
+  <p class="lead">Bright, chunky and tactile: big buttons that press down, one colour world per book, real photos of the real machines, and Bit talking on every screen.</p>
+  <div class="phones" id="phones"></div>
+</div></section>
+
+<footer class="band" style="text-align:center;color:var(--soft);font-size:14px;padding-top:0">Design draft for review. Bit and the icons are Microsoft Fluent Emoji (MIT licence), used unchanged; photos are public domain.</footer>
+
+<script>
+{
+const E = n => 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/' + encodeURIComponent(n) + '/3D/' + n.toLowerCase().replace(/ /g, '_') + '_3d.png';
+const em = (n, s, x = '') => `<img src="${E(n)}" alt="" style="width:${s}px;height:${s}px;${x}">`;
+const P = n => '../prototype/img/' + n + '.jpg';
+
+const BOOKS = [
+  ['Clever Machines Long Ago', 'Gear', '#F29E1F', [['Hero\'s magic doors', 'about 50 AD'], ['Al-Jazari\'s robot band', '1206'], ['The loom that read cards', '1804'], ['Ada writes the first program', '1843']], 'Bit gets a gear heart'],
+  ['Can Machines Think?', 'Light bulb', '#17A9A0', [['Turing\'s big idea', '1936'], ['ENIAC, the giant computer', '1945'], ['The thinking-machine test', '1950'], ['AI gets its name', '1956']], 'Bit gets a memory chip'],
+  ['Machines That Follow Rules', 'Puzzle piece', '#F2643A', [['Rules like a recipe', '1950s'], ['ELIZA, the first chatbot', '1966'], ['Shakey the robot', '1966'], ['The long AI winter', '1970s']], 'Bit gets wheels'],
+  ['Machines That Learn', 'Brain', '#E2508C', [['Learning from examples', '1958'], ['Deep Blue plays chess', '1997'], ['A robot that cleans', '2002'], ['Seeing cats in pictures', '2012']], 'Bit gets a brain light'],
+  ['AI in Our Pockets', 'Mobile phone', '#2F7FE0', [['Talking helpers', '2011'], ['Hello in any language', '2010s'], ['AlphaGo plays Go', '2016'], ['AI helps doctors and farmers', 'today']], 'Bit gets a voice'],
+  ['AI That Talks and Creates', 'Artist palette', '#7A55E6', [['Paying attention', '2017'], ['The protein puzzle', '2020'], ['Chatbots that write', '2022'], ['When AI gets it wrong', 'today']], 'Bit gets a paintbrush'],
+  ['You Build the Future', 'Rocket', '#1FA463', [['Let\'s check it!', 'always'], ['Keep secrets safe', 'always'], ['Be kind online', 'always'], ['Invent your own helper', 'you!']], 'Bit gets a rocket pack'],
+];
+document.getElementById('shelf').innerHTML = BOOKS.map(([t, ic, c, lv, rw], i) => `<div class="bk" style="background:${c}">
+  ${em(ic, 70)}<span class="n">Book ${i + 1}</span><h3>${t}</h3>
+  <ol>${lv.map(([a, y]) => `<li>${a}<span>${y}</span></li>`).join('')}</ol>
+  <div class="rw">${em('Wrapped gift', 18, 'display:inline;vertical-align:-3px;margin-right:6px')}${rw}</div></div>`).join('');
+
+document.getElementById('modes').innerHTML = [
+  ['Baby chick', 'Little · 3 to 5', 'Everything is spoken. One big tap or drag per page. No reading, no dates.'],
+  ['Fox', 'Explorer · 6 to 9', 'Short captions. Tap, drag, match and order games. A few inventor names.'],
+  ['Owl', 'Innovator · 10 to 13', 'Dates, inventors and how-it-works cards. A 3-question quiz each level.'],
+].map(([ic, t, d]) => `<div class="mode">${em(ic, 56)}<div><b>${t}</b>${d}</div></div>`).join('');
+
+/* ---------- phone screens ---------- */
+const stars = (n, s = 22) => [0, 1, 2].map(k => em('Star', s, k < n ? '' : 'opacity:.35;filter:grayscale(1)')).join('');
+const S = [];
+
+S.push(['Welcome', 'Bit says hello and the family picks an age', `
+<div class="scr" style="background:linear-gradient(#6FCBFF,#C7EEFF 55%,#FFF4D6)">
+  <div class="cloud" style="width:90px;height:24px;left:20px;top:60px"></div><div class="cloud" style="width:110px;height:28px;right:16px;top:110px"></div>
+  <div style="margin:96px auto 0;position:relative;width:210px">${em('Robot', 210, 'animation:float 3.5s ease-in-out infinite')}</div>
+  <div class="bub" style="margin:4px 26px 0;text-align:center">Hi! I'm Bit. Can you help me find my story?</div>
+  <h2 class="f" style="text-align:center;font-size:36px;color:#fff;text-shadow:0 4px 0 #2E8BD0;margin-top:16px">Bit's Big Story</h2>
+  <div style="margin:auto 22px 14px;display:flex;gap:8px">${[['Baby chick', '3–5'], ['Fox', '6–9'], ['Owl', '10–13']].map(([i, a], k) => `<div style="flex:1;background:#fff;border-radius:16px;padding:6px 0;text-align:center;font-weight:800;font-size:14px;border:3px solid ${k == 1 ? '#3DCB7A' : 'transparent'}">${em(i, 34, 'margin:0 auto')}${a}</div>`).join('')}</div>
+  <div class="btn b-sun" style="margin:0 22px 26px">Let's go!</div>
+</div>`]);
+
+S.push(['Bookshelf (home)', 'Seven books on a shelf; finished ones shine', `
+<div class="scr">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 18px 8px">
+    <span class="pill">${em('Star', 20)} 9</span><span class="pill">${em('Sun', 20)} 3 days</span><span class="pill">${em('Trophy', 20)} 4</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;gap:6px;padding:0 16px">${em('Robot', 70)}<div class="bub" style="margin-bottom:14px">Book 2 is open! Let's go!</div></div>
+  <div style="flex:1;margin:10px 14px 0;display:flex;flex-direction:column;gap:12px">
+    ${BOOKS.slice(0, 5).map(([t, ic, c], i) => `<div style="min-height:${i == 1 ? 96 : 62}px;padding-block:6px!important;border-radius:18px;background:${i > 1 ? '#E7E3DA' : c};display:flex;align-items:center;gap:10px;padding:0 12px;box-shadow:0 5px 0 ${i > 1 ? '#D2CCBF' : 'rgba(0,0,0,.2)'};color:${i > 1 ? '#8E8A80' : '#fff'};${i == 1 ? 'outline:4px solid #FFC933;outline-offset:3px' : ''}">
+      ${em(i > 1 ? 'Locked' : ic, i == 1 ? 56 : 40, i > 1 ? 'opacity:.6' : '')}
+      <div style="flex:1"><div style="font-size:12px;font-weight:800;opacity:.85">BOOK ${i + 1}</div><div class="f" style="font-size:${i == 1 ? 20 : 17}px;line-height:1.1">${t}</div>
+      ${i == 1 ? `<div style="height:9px;border-radius:5px;background:rgba(255,255,255,.35);margin-top:6px"><div style="width:40%;height:9px;border-radius:5px;background:#FFE58A"></div></div>` : ''}</div>
+      ${i == 0 ? `<span style="display:flex">${stars(3, 16)}</span>` : ''}</div>`).join('')}
+  </div>
+</div>`]);
+
+const lv = [['Light bulb', 'Turing\'s big idea', 3], ['Desktop computer', 'ENIAC', 2], ['Speech balloon', 'The test', 0], ['Sparkles', 'AI gets a name', -1], ['Wrapped gift', 'Treasure', -1]];
+S.push(['Book map', 'A winding road of levels; Bit waits at the next one', `
+<div class="scr" style="background:linear-gradient(#17A9A0,#5FD3C4 40%,#C9F3EA)">
+  <div style="padding:20px 18px 0;color:#fff"><div style="font-weight:800;font-size:13px;opacity:.9">BOOK 2</div><div class="f" style="font-size:27px;line-height:1.05">Can Machines Think?</div></div>
+  <svg viewBox="0 0 282 470" style="position:absolute;left:0;top:96px;width:282px;height:470px"><path d="M70 40 C 250 60, 250 140, 150 170 S 20 260, 120 300 S 260 380, 150 440" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" opacity=".55"/><path d="M70 40 C 250 60, 250 140, 150 170 S 20 260, 120 300 S 260 380, 150 440" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/></svg>
+  ${lv.map(([ic, t, s], i) => { const pos = [[34, 100], [164, 196], [56, 304], [150, 400], [96, 500]][i], cur = s === 0, lock = s < 0;
+    return `<div style="position:absolute;left:${pos[0]}px;top:${pos[1]}px;width:84px;text-align:center">
+      <div class="${cur ? 'pulse' : ''}" style="width:84px;height:84px;border-radius:50%;background:${lock ? '#E7E3DA' : cur ? '#FFC933' : '#fff'};box-shadow:0 6px 0 ${lock ? '#C9C3B6' : cur ? '#E8A200' : '#0F7F78'};display:flex;align-items:center;justify-content:center;${cur ? 'outline:5px solid rgba(255,255,255,.7)' : ''}">${em(ic, 50, lock ? 'opacity:.45;filter:grayscale(1)' : '')}</div>
+      <div style="font-weight:800;font-size:13px;margin-top:6px;color:${lock ? '#5D6383' : '#0B3F3B'}">${t}</div>
+      ${s > 0 ? `<div style="display:flex;justify-content:center;margin-top:-2px">${stars(s, 15)}</div>` : ''}</div>`; }).join('')}
+  <div style="position:absolute;left:150px;top:296px">${em('Robot', 76)}</div>
+</div>`]);
+
+S.push(['Story page', 'Real photo, Bit tells the story, a time badge shows when', `
+<div class="scr">
+  <div style="display:flex;align-items:center;gap:10px;padding:20px 16px 10px">
+    <span style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #D9DCEA;display:flex;align-items:center;justify-content:center;font-weight:800;color:#5D6383">✕</span>
+    <div style="flex:1;height:14px;border-radius:7px;background:#E7E3DA"><div style="width:45%;height:14px;border-radius:7px;background:#3DCB7A"></div></div>
+  </div>
+  <div style="margin:0 14px;height:250px;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 6px 0 rgba(30,35,64,.12)">
+    <img src="${P('eniac')}" alt="ENIAC, an early computer that filled a room" style="width:100%;height:100%;object-fit:cover">
+    <span class="pill" style="position:absolute;left:10px;top:10px;background:#17A9A0;color:#fff;box-shadow:none">${em('Hourglass done', 18)} 1945</span>
+    <span class="pill" style="position:absolute;right:10px;bottom:10px;background:#FFC933">As big as a room!</span>
+  </div>
+  <h3 class="f" style="font-size:25px;line-height:1.1;margin:16px 18px 0">ENIAC, the giant computer</h3>
+  <div style="display:flex;align-items:flex-end;gap:4px;margin:10px 14px 0">${em('Robot', 72)}<div class="bub" style="flex:1;margin-bottom:12px">This is my great-grandpa! He filled a whole room and did sums super fast.</div></div>
+  <div style="margin:auto 16px 22px;display:flex;gap:10px"><div class="btn b-white" style="width:58px">${em('Speaker high volume', 30)}</div><div class="btn b-go" style="flex:1">Next</div></div>
+</div>`]);
+
+S.push(['Game: the thinking-machine test', 'Two chats: tap the one written by a machine', `
+<div class="scr" style="background:#FFF1DE">
+  <div style="padding:20px 18px 6px"><div style="font-weight:800;font-size:13px;color:#F2643A">TURING'S TEST</div><div class="f" style="font-size:25px;line-height:1.1">Who is the machine?</div></div>
+  ${[['Hi! I love mangoes. They are sweet and sticky!', 'Girl', '#fff', ''], ['HELLO. I LIKE FRUIT. FRUIT IS FOOD.', 'Desktop computer', '#fff', 'border:4px solid #3DCB7A']].map(([m, ic, bg, x], k) => `
+  <div style="margin:10px 16px 0;background:${bg};border-radius:22px;padding:14px;box-shadow:0 5px 0 rgba(30,35,64,.1);${x};display:flex;gap:10px;align-items:center">
+    <div style="width:56px;height:56px;border-radius:16px;background:#FFF1DE;display:flex;align-items:center;justify-content:center;flex:none">${k ? em('Desktop computer', 40) : '<span class="f" style="font-size:30px;color:#F2643A">?</span>'}</div>
+    <div style="font-weight:800;font-size:16px;line-height:1.3">${m}</div></div>`).join('')}
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#DDF7E8;border-radius:28px 28px 0 0;padding:16px 18px 22px">
+    <div style="display:flex;align-items:center;gap:10px">${em('Party popper', 44)}<div class="f" style="font-size:24px;color:#178A4A">You found it!</div></div>
+    <div style="font-weight:800;font-size:15px;margin:6px 0 12px;color:#1E4A33">Old machines talked like a list. Today's AI talks much more like people!</div>
+    <div class="btn b-go">Continue</div>
+  </div>
+</div>`]);
+
+S.push(['Level complete', 'Stars, a new inventor card and Bit\'s upgrade', `
+<div class="scr" style="background:radial-gradient(circle at 50% 30%,#FFF6C8,#FFD45C 60%,#FFB928)">
+  ${Array.from({ length: 14 }, (_, k) => `<span style="position:absolute;left:${(k * 41) % 270 + 8}px;top:${(k * 67) % 300 + 10}px;width:9px;height:14px;border-radius:3px;background:${['#7A55E6', '#17A9A0', '#F2643A', '#2F7FE0', '#E2508C'][k % 5]};transform:rotate(${k * 37}deg)"></span>`).join('')}
+  <div style="display:flex;justify-content:center;align-items:flex-end;gap:4px;margin-top:34px">${em('Star', 62)}${em('Star', 84, 'margin-bottom:12px')}${em('Star', 62)}</div>
+  <div class="f" style="text-align:center;font-size:32px;margin-top:6px">Level done!</div>
+  <div style="margin:14px 26px 0;background:#fff;border-radius:22px;padding:12px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.12);transform:rotate(-2deg)">
+    <div style="width:76px;height:96px;border-radius:14px;background:linear-gradient(#17A9A0,#0F7F78);display:flex;align-items:center;justify-content:center;flex:none">${em('Light bulb', 54)}</div>
+    <div><div style="font-size:12px;font-weight:800;color:#17A9A0">NEW INVENTOR CARD</div><div class="f" style="font-size:21px;line-height:1.1">Alan Turing</div><div style="font-size:13px;font-weight:700;color:#5D6383">Asked "Can machines think?"</div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;margin:18px 20px 0">${em('Robot', 78)}<div class="bub" style="flex:1">I remember now! I got a memory chip!</div></div>
+  <div style="margin:auto 20px 22px;display:flex;gap:10px"><div class="btn b-white" style="width:96px;font-size:18px">Again</div><div class="btn b-go" style="flex:1">Next level</div></div>
+</div>`]);
+
+const badges = [['Gear', 'Gear Heart', 1], ['Joystick', 'Code Breaker', 1], ['Chess pawn', 'Chess Master', 1], ['Magnifying glass tilted left', 'Super Checker', 1], ['Sun', 'Week of Sunshine', 0], ['Crown', 'Future Inventor', 0]];
+S.push(['Trophy room', 'Badges, inventor cards and Bit\'s upgrades', `
+<div class="scr" style="background:linear-gradient(#7A55E6,#9D82F2 45%,#F3EEFF 45%)">
+  <div style="padding:20px 18px 0;color:#fff;display:flex;align-items:center;gap:10px">${em('Trophy', 48)}<div><div class="f" style="font-size:27px;line-height:1">My Trophies</div><div style="font-weight:800;font-size:14px;opacity:.9">4 of 20 badges</div></div></div>
+  <div style="margin:14px 14px 0;background:#fff;border-radius:24px;padding:14px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:0 6px 0 rgba(30,35,64,.12)">
+    ${badges.map(([ic, t, on]) => `<div style="text-align:center"><div style="width:70px;height:70px;margin:0 auto;border-radius:50%;background:${on ? '#FFF1C2' : '#EEEAF6'};display:flex;align-items:center;justify-content:center;${on ? 'box-shadow:0 0 0 4px #FFC933' : ''}">${em(ic, 46, on ? '' : 'opacity:.3;filter:grayscale(1)')}</div><div style="font-size:12px;font-weight:800;margin-top:5px;color:${on ? '#1E2340' : '#9A96AD'}">${t}</div></div>`).join('')}
+  </div>
+  <div class="f" style="margin:16px 18px 8px;font-size:19px">Inventor cards</div>
+  <div style="display:flex;gap:10px;padding:0 14px">
+    ${[['Ada Lovelace', 'Gear', '#F29E1F'], ['Alan Turing', 'Light bulb', '#17A9A0'], ['?', 'Puzzle piece', '#C9C3DB']].map(([n, ic, c]) => `<div style="flex:1;height:120px;border-radius:16px;background:${c};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.15)">${em(ic, 46, n == '?' ? 'opacity:.4;filter:grayscale(1)' : '')}<b class="f" style="font-size:14px;text-align:center;line-height:1.1">${n}</b></div>`).join('')}
+  </div>
+  <div style="margin:auto 14px 20px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 5px 0 rgba(30,35,64,.1)">${em('Robot', 50)}<div style="flex:1;font-weight:800;font-size:14px">Bit's upgrades: 2 of 7</div>${em('Gear', 28)}${em('Floppy disk', 28)}</div>
+</div>`]);
+
+document.getElementById('phones').innerHTML = S.map(([t, d, h]) => `<figure class="ph"><div class="dev">${h}</div><figcaption>${t}<small>${d}</small></figcaption></figure>`).join('');
+document.querySelectorAll('img[data-e]').forEach(i => i.src = E(i.dataset.e));
+}
+</script>
+</body>
+</html>

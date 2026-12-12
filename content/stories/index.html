@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Window · 25 stories for review</title>
+<link rel="stylesheet" href="../../design/mascot.css">
+<style>
+:root{--ink:#22170C;--soft:#7A6A58;--line:#EDE3D0;--app:#FFFBF3;--y:#FFC53D;--yD:#D99A00;--g:#2FBF71}
+*{box-sizing:border-box}
+body{margin:0;background:#FFF4DC;color:var(--ink);font:16px/1.55 Lexend,"Segoe UI",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:22px 16px}
+nav h1{font-size:20px;margin:0 0 2px}nav p{margin:0 0 16px;color:var(--soft);font-size:13px}
+nav h4{margin:18px 6px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+nav button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:12px;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink)}
+nav button span{color:var(--soft);width:22px;flex:none;font-weight:600}
+nav button:hover{background:#FFF4DC}nav button.on{background:var(--y);font-weight:600}nav button.on span{color:var(--ink)}
+main{padding:34px clamp(18px,4vw,56px) 80px;max-width:1150px}
+.top{display:flex;gap:22px;align-items:center}
+.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--yD)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:4px 0 8px}
+.q{font-size:19px;color:var(--soft);margin:0}
+.tn{display:flex;align-items:center;gap:14px;margin:24px 0 10px;flex-wrap:wrap}
+.tn div{background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 3px 0 var(--line);font-weight:600}
+.tn div small{display:block;font-size:12px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.tn .now{background:var(--ink);color:#FFE27A;box-shadow:0 3px 0 #000}.tn .now small{color:#d8c79a}
+.tn b{font-size:26px;color:var(--yD)}
+.obj{color:var(--soft);font-size:14px}
+h3{font-size:22px;margin:38px 0 14px}
+.stages{display:grid;gap:14px}
+.stg{display:grid;grid-template-columns:200px 1fr;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 3px 0 var(--line)}
+.stg.ai{box-shadow:0 0 0 3px var(--y),0 5px 0 var(--yD)}
+.pic{position:relative;background:#E9DFCB;min-height:170px;display:flex;align-items:flex-end}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15) sepia(.2)}
+.pic .ph{padding:14px;font-size:13px;color:#6b5c48;line-height:1.35}
+.pic .ph i{display:block;font-style:normal;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;color:#a08b6c}
+.yr{position:absolute;top:10px;left:10px;background:var(--ink);color:#FFE27A;font-weight:700;font-size:13px;padding:3px 10px;border-radius:10px;z-index:1}
+.body{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.body h5{margin:0;font-size:18px}
+.line{display:flex;gap:12px;align-items:flex-start}
+.line p{margin:0;background:#FFFBF3;border-radius:16px;padding:10px 14px;font-size:15.5px;line-height:1.45;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;padding:4px 10px;border-radius:12px;background:#FFF4DC}
+.chip.s{background:#EEF6FF;color:#2f5f93}
+.ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ben div{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 3px 0 var(--line)}
+.ben b{display:inline-block;background:var(--g);color:#fff;border-radius:10px;padding:2px 10px;font-size:13px;margin-bottom:6px}
+.ben p{margin:0;font-size:15px}
+.last{display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:22px;padding:16px 20px;margin-top:18px;font-size:17px;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 3px 0 var(--line)}
+.card h4{margin:0 0 10px}
+.card ul,.card ol{margin:0;padding-left:20px}.card li{margin:0 0 10px;font-size:15px}
+.card li small{display:block;color:var(--soft)}
+.card code{background:#FFF4DC;border-radius:6px;padding:1px 6px;font-size:12px}
+.nx{display:flex;justify-content:space-between;margin-top:30px}
+.nx button{height:48px;padding:0 20px;border-radius:16px;border:0;background:var(--y);box-shadow:0 4px 0 var(--yD);font:inherit;font-weight:700;cursor:pointer}
+.nx button:disabled{opacity:.35}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto}.stg{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav id="nav"><h1>Time Window</h1><p>25 stories for review · long ago → computers → AI</p></nav>
+  <main id="main"></main>
+</div>
+<script src="../../design/mascot.js"></script>
+<script src="stories-1.js"></script>
+<script src="stories-2.js"></script>
+<script src="stories-3.js"></script>
+<script>
+const S = window.STORIES, B = window.BOOKS;
+const M = (s, mood) => Mascot.html(s, { mood, plain: s < 90, follow: s >= 90 });
+const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const nav = document.getElementById('nav'), main = document.getElementById('main');
+B.forEach((b, i) => {
+  nav.insertAdjacentHTML('beforeend', `<h4>Book ${i + 1} · ${b}</h4>`);
+  S.filter(s => s.book === i + 1).forEach(s =>
+    nav.insertAdjacentHTML('beforeend', `<button data-n="${s.n}"><span>${s.n}</span>${s.title}</button>`));
+});
+nav.onclick = e => { const b = e.target.closest('button'); if (b) show(+b.dataset.n); };
+
+function pic(p, yr) {
+  const img = p.startsWith('have:')
+    ? `<img src="../../prototype/img/${p.slice(5)}.jpg" alt="">`
+    : `<div class="ph"><i>Photo to find</i>${esc(p)}</div>`;
+  return `<div class="pic"><span class="yr">${esc(yr)}</span>${img}</div>`;
+}
+
+function show(n) {
+  const s = S.find(x => x.n === n);
+  nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.n === n));
+  main.innerHTML = `
+  <div class="top">${M(130, 'happy')}
+    <div><div class="kick">Story ${s.n} of ${S.length} · Book ${s.book}: ${B[s.book - 1]}</div>
+    <h2>${s.title}</h2><p class="q">${s.q}</p></div></div>
+  <div class="tn"><div><small>Then</small>${s.tn[0]}</div><b>→</b><div class="now"><small>Now</small>${s.tn[1]}</div></div>
+  <div class="obj">Museum object: ${s.obj}</div>
+
+  <h3>The story, stage by stage</h3>
+  <div class="stages">${s.st.map((t, i) => `
+    <div class="stg ${i === 4 ? 'ai' : ''}">${pic(t[2], t[1])}
+      <div class="body"><h5>${i + 1}. ${t[0]}</h5>
+        <div class="line">${M(54, t[3])}<p>${esc(t[4])}</p></div>
+        <div class="meta"><span class="chip">How hard? ${esc(t[5])}</span><span class="chip s">♪ ${esc(t[6])}</span></div>
+      </div></div>`).join('')}
+  </div>
+
+  <h3>Why AI makes it better</h3>
+  <div class="ben">${s.ben.map(b => `<div><b>${b[0]}</b><p>${esc(b[1])}</p></div>`).join('')}</div>
+  <div class="last">${M(54, 'wink')}<span>${esc(s.last)}</span></div>
+
+  <div class="two" style="margin-top:30px">
+    <div class="card"><h4>Dig deeper (ages 10–13)</h4><ul>${s.dig.map(d => `<li>${esc(d[0])}<small>Source: ${esc(d[1])}</small></li>`).join('')}</ul></div>
+    <div class="card"><h4>Quick questions</h4><ol>${s.quiz.map(q => `<li>${esc(q[1])} <code>${q[0]}</code><small>Answer: ${esc(q[2])}</small></li>`).join('')}</ol></div>
+  </div>
+  <div class="nx"><button ${n === 1 ? 'disabled' : ''} onclick="show(${n - 1})">← Story ${n - 1}</button>
+    <button ${n === S.length ? 'disabled' : ''} onclick="show(${n + 1})">Story ${n + 1} →</button></div>`;
+  main.querySelectorAll('.sun').forEach((el, i) => { if (i) el.dataset.auto = 'off'; Mascot.live(el); });
+  location.hash = n; scrollTo(0, 0);
+}
+addEventListener('hashchange', () => { const n = +location.hash.slice(1); if (n && !nav.querySelector('button.on[data-n="' + n + '"]')) show(n); });
+show(+location.hash.slice(1) || 1);
+</script>
+</body>
+</html>

@@ -568,3 +568,20 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .choice.picked { box-shadow: 0 0 0 2.5px var(--v), var(--sh2); }
 .slots span.filled { background: var(--v); }
 .photo > img.old, .start-photo img.old { filter: none; }
+
+/* the mission card's two explorers (Fluent Emoji 3D, MIT) */
+.hero-kids { position: absolute; right: 0; bottom: 0; width: 46%; height: 100%; z-index: 1; pointer-events: none; }
+.hero-kids img { position: absolute; bottom: -4px; filter: drop-shadow(0 12px 16px rgba(60, 45, 140, .3)); }
+.hero-kids .k1 { right: 34px; width: 128px; bottom: 34px; animation: float 3.6s ease-in-out infinite; }
+.hero-kids .k2 { right: -14px; width: 124px; animation: float 3.6s 1.2s ease-in-out infinite; }
+
+/* each tab has its own colour: a soft tint when resting, a bright pill when open */
+.tabs a:nth-child(1) { --tc: #7B6CF6; --tl: #ECE8FF; }
+.tabs a:nth-child(2) { --tc: #2F9BEA; --tl: #DFF0FF; }
+.tabs a:nth-child(3) { --tc: #F59E0B; --tl: #FFF2C7; }
+.tabs a:nth-child(4) { --tc: #EC4899; --tl: #FFE4F0; }
+.tabs a { color: var(--tc); }
+.tabs a:not(.active) .ti { width: 44px !important; height: 44px !important; border-radius: 50% !important; display: grid; place-items: center; background: var(--tl) !important; }
+.tabs a:not(.active) { padding: 0 3px; }
+.tabs a.active { background: var(--tc); box-shadow: 0 10px 20px -8px var(--tc); }
+.tabs a.active .tl { max-width: 120px; }

@@ -23,7 +23,10 @@
         <div class="hero-bar"><span class="bar2"><i style="width:@(Math.Max(4, p.DoneCount * 100 / c.Stories.Count))%"></i></span><small>@p.DoneCount/@c.Stories.Count</small></div>
         <span class="btn bk hero-go"><Icon Name="play" Size="14" /> @(resumed ? "Continue" : p.IsDone(next.Number) ? "Play again" : "Let's go")</span>
     </div>
-    <img class="hero-kid" src="@Theme.Art("student")" alt="" />
+    <span class="hero-kids">
+        <img class="k1" src="@Theme.Art("hero_girl")" alt="" />
+        <img class="k2" src="@Theme.Art("hero_boy")" alt="" />
+    </span>
     <img class="hero-spark" src="@Theme.Art("sparkles")" alt="" />
 </a>
 

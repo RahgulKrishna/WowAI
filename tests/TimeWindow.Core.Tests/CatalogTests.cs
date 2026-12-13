@@ -71,6 +71,6 @@ public class CatalogTests
         Assert.Equal("img/postman_bike.jpg", stage.Photo);
         Assert.Equal("Days", stage.Time);
         Assert.Equal("postman, sorter, train crew", stage.Helpers);
-        Assert.Null(Catalog.Story(1).Stages[0].Photo);
+        Assert.All(Catalog.Stories.SelectMany(s => s.Stages).Where(s => !s.Picture.StartsWith("have:")), s => Assert.Null(s.Photo));
     }
 }

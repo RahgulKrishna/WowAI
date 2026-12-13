@@ -1,4 +1,5 @@
-@* A stage's photo, or a calm placeholder that says which photo goes here (still to be found). *@
+@* A stage's photo; while a photo is still to be found, the era's own art: a gradient in the time's colours,
+   the year in big type and an icon for the idea (never an empty box). *@
 <div class="photo @Class" style="@Style">
     @if (Stage.Photo is { } src)
     {
@@ -6,7 +7,11 @@
     }
     else
     {
-        <div class="find"><Icon Name="camera" Size="30" />@if (Note) { <span>@Stage.Picture</span> }</div>
+        var era = Era.Of(Stage);
+        <div class="era @era.Kind" role="img" aria-label="@Stage.Title">
+            <span class="era-year">@era.Big</span>
+            <span class="era-icon"><Icon Name="@Era.IconFor(Stage)" Size="34" Weight="1.7" /></span>
+        </div>
     }
     @ChildContent
 </div>
@@ -14,7 +19,7 @@
 @code {
     [Parameter, EditorRequired] public Stage Stage { get; set; } = default!;
     [Parameter] public bool Old { get; set; } = true;
-    /// <summary>Say which photo goes here, when there isn't one yet.</summary>
+    /// <summary>Kept for older callers; the era art never shows the photo's description.</summary>
     [Parameter] public bool Note { get; set; } = true;
     [Parameter] public string? Class { get; set; }
     [Parameter] public string? Style { get; set; }

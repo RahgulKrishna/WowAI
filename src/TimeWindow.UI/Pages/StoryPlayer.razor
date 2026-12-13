@@ -27,7 +27,7 @@
             </div>
             <div class="talk-row" style="position:relative;margin-top:16px">
                 <Sunny @ref="_sunny" Size="58" Mood="think" />
-                <div class="say" style="color:var(--ink)">@_story.Question</div>
+                <div class="say" style="background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);backdrop-filter:blur(12px)">@_story.Question</div>
             </div>
             @if (!little)
             {
@@ -40,7 +40,7 @@
                 </div>
             }
             <div class="foot" style="position:relative">
-                <button class="btn bw" style="width:56px" @onclick="Close" aria-label="Close"><Icon Name="x" Color="var(--soft)" Size="22" /></button>
+                <button class="btn bglass" style="width:56px" @onclick="Close" aria-label="Close"><Icon Name="x" Size="22" /></button>
                 <button class="btn by grow" @onclick="Next"><Icon Name="play" Size="16" /> @(_i == 0 && _resumeAt > 0 ? "Carry on" : "Start the story")</button>
             </div>
         </div>
@@ -49,56 +49,43 @@
     case StepKind.Stage:
         var stage = _story.Stages[step.Index];
         var ai = StoryPlan.IsAiStage(_story, step.Index);
-        if (little)
-        {
-            <div class="screen player dark" style="position:relative">
-                <Photo Stage="stage" Style="position:absolute;inset:0" Old="!ai" />
-                <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.3),transparent 30%,transparent 55%,rgba(20,12,4,.85))"></div>
-                <div style="position:relative">@Bar()</div>
-                <div style="position:relative;margin-top:auto;padding:0 18px">
-                    <span class="chip" style="background:@(ai ? "var(--v)" : "var(--ink)");color:#fff;box-shadow:none">@(ai ? "Today, with AI" : stage.Year)</span>
-                    <div class="row" style="margin-top:14px;align-items:flex-end"><Sunny @ref="_sunny" Size="88" Mood="@stage.Mood" Rays="true" /></div>
-                </div>
-                <div class="foot" style="position:relative">
-                    <button class="btn bw" style="width:84px;min-height:84px;border-radius:26px" @onclick="SayAgain" aria-label="Hear it again"><Icon Name="spk" Color="#8A6022" Size="36" /></button>
-                    <button class="btn by grow" style="min-height:84px;border-radius:26px" @onclick="Next" aria-label="Next"><Icon Name="arrow" Size="40" Weight="2.6" /></button>
-                </div>
+        @* One layout for every age: a big picture of the time (a photo, or the era's own art while photos are found),
+           then the words. Little explorers get bigger words and fewer details; Sunny reads it all aloud. *@
+        <div class="screen stage @(ai ? "ai" : null) @(little ? "little" : null)">
+            <div class="stage-hero">
+                <Photo Stage="stage" Old="!ai" Note="false" />
+                <div class="stage-top">@Bar()</div>
+                <span class="era-chip">@if (ai) { <Icon Name="spark" Size="14" /> <text>Today, with AI</text> } else { @stage.Year }</span>
             </div>
-        }
-        else
-        {
-            <div class="screen player @(ai ? "ai" : null)">
-                @Bar()
-                <Photo Stage="stage" Class="@(ai ? "stage-photo ai" : "stage-photo")" Old="!ai">
-                    @if (ai) { <span class="yr" style="background:var(--v);color:#fff;display:flex;gap:4px;align-items:center"><Icon Name="spark" Color="#fff" Size="14" /> Today, with AI</span> }
-                    else { <span class="yr">@stage.Year</span> }
-                    <span class="chip sound"><Icon Name="note" Color="#8A6022" Size="15" /> @stage.Sound</span>
-                </Photo>
+            <div class="stage-body">
                 <h2 class="stage-title">@stage.Title</h2>
-                <div class="talk-row"><Sunny @ref="_sunny" Size="50" Mood="@stage.Mood" /><div class="say">@stage.Line</div></div>
-                @if (ai)
+                <div class="talk-row"><Sunny @ref="_sunny" Size="@(little ? 64 : 52)" Mood="@stage.Mood" /><div class="say">@stage.Line</div></div>
+                @if (ai && !little)
                 {
-                    <div class="cap" style="margin:14px 18px 8px;color:var(--vD)">Why it's better now</div>
+                    <div class="cap section-cap">Why it's better now</div>
                     <div class="benefits">
                         @foreach (var b in _story.Benefits)
                         {
-                            <div class="benefit"><i><Icon Name="@Icon.ForBenefit(b.Name)" Color="var(--v)" Size="19" /></i><div><b>@b.Name</b><span>@b.Text</span></div></div>
+                            <div class="benefit"><i><Icon Name="@Icon.ForBenefit(b.Name)" Size="18" /></i><div><b>@b.Name</b><span>@b.Text</span></div></div>
                         }
                     </div>
                 }
-                else
+                else if (!ai)
                 {
-                    <div class="hard">
-                        <div><span class="cap"><Icon Name="clock" Color="#B5571E" Size="14" /> How long?</span><b>@stage.Time</b></div>
-                        <div><span class="cap"><Icon Name="people" Color="#B5571E" Size="14" /> Who helped?</span>@if (stage.Helpers is { } h) { <small>@h</small> } else { <small>—</small> }</div>
+                    <div class="facts-row">
+                        <div class="pill"><Icon Name="clock" Size="16" /><div><span class="cap">How long</span><b>@stage.Time</b></div></div>
+                        @if (!little && stage.Helpers is { } h)
+                        {
+                            <div class="pill"><Icon Name="people" Size="16" /><div><span class="cap">Who helped</span><b>@h</b></div></div>
+                        }
                     </div>
                 }
-                <div class="foot">
-                    <button class="btn bw" style="width:56px" @onclick="SayAgain" aria-label="Hear it again"><Icon Name="spk" Color="#8A6022" Size="24" /></button>
-                    <button class="btn @(ai ? "bv" : "bg") grow" @onclick="Next">Next</button>
-                </div>
             </div>
-        }
+            <div class="foot">
+                <button class="btn bglass" style="width:56px" @onclick="SayAgain" aria-label="Hear it again"><Icon Name="spk" Size="22" /></button>
+                <button class="btn @(ai ? "bv" : "by") grow" @onclick="Next">Next <Icon Name="arrow" Size="20" /></button>
+            </div>
+        </div>
         break;
 
     case StepKind.ThenNow:

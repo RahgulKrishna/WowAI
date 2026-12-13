@@ -1,6 +1,5 @@
 @page "/"
 @inject AppState State
-@inject NavigationManager Nav
 
 @{
     var p = State.Progress;
@@ -8,31 +7,39 @@
     var next = c.Story(p.Next(c));
     var resumed = p.ResumeStory == next.Number;
     var name = string.IsNullOrEmpty(p.Name) ? "Explorer" : p.Name;
+    var steps = StoryPlan.For(next, p.Age).Count;
+    var at = resumed ? Math.Clamp(p.ResumeStep, 0, steps) : 0;
+    var newer = c.Stories.Where(s => s.Number > next.Number).Take(6).ToList();
+    if (newer.Count < 3) newer = c.Stories.Where(s => s.Number != next.Number).Take(6).ToList();
 }
 <header class="hi">
     <span class="face"><img src="@Theme.Art("child")" alt="" /></span>
-    <div class="grow"><b>Hi, @name</b><small>@Theme.Greeting(DateTime.Now)! Ready for a new story?</small></div>
-    <span class="pill-chip"><img src="@Theme.Art("star")" alt="" />@p.TotalStars</span>
+    <div class="grow"><b>@name's Time Machine</b><small>@Theme.Greeting(DateTime.Now)!</small></div>
+    <a class="pill-chip" href="rewards" aria-label="My stars"><img src="@Theme.Art("star")" alt="" />@p.TotalStars</a>
 </header>
 
-<a class="hero" href="story/@next.Number">
-    <div class="hero-text">
-        <span class="kicker">Today's story</span>
-        <h2>@next.Title</h2>
-        <p>@next.Question</p>
-        <div class="hero-bar"><span class="bar2"><i style="width:@(Math.Max(4, p.DoneCount * 100 / c.Stories.Count))%"></i></span><small>@p.DoneCount/@c.Stories.Count</small></div>
-        <span class="btn bk hero-go"><Icon Name="play" Size="14" /> @(resumed ? "Continue" : p.IsDone(next.Number) ? "Play again" : "Let's go")</span>
+@* The big "continue" card: the story's own picture, with a frosted glass panel and a play button. *@
+<a class="cont" href="story/@next.Number">
+    @if (next.Cover is { } cover) { <img class="cont-bg" src="@Theme.Asset(cover)" alt="" /> }
+    <span class="glass chip-glass"><Icon Name="spark" Size="13" /> @(resumed ? "Continue the story" : p.IsDone(next.Number) ? "Play again" : "Today's story")</span>
+    <div class="glass cont-panel">
+        <div class="grow">
+            <b>@next.Title</b>
+            <small>@(resumed ? $"Step {at} of {steps} · {Theme.Minutes(next, p.Age, at)} min left" : $"Story {next.Number} · {Theme.Minutes(next, p.Age)} min")</small>
+            <span class="bar2"><i style="width:@(Math.Max(4, at * 100 / steps))%"></i></span>
+        </div>
+        <span class="cont-play" aria-label="Play"><Icon Name="play" Size="20" Color="#fff" /></span>
     </div>
-    <span class="hero-kids">
-        <img class="k1" src="@Theme.Art("hero_girl")" alt="" />
-        <img class="k2" src="@Theme.Art("hero_boy")" alt="" />
-    </span>
-    <img class="hero-spark" src="@Theme.Art("sparkles")" alt="" />
 </a>
 
 <div class="stat-row">
     <div class="mini" style="background:#FFF2C7"><img src="@Theme.Art("fire")" alt="" /><span><b>@p.Week(AppState.Today).Count(d => d)</b>days this week</span></div>
     <div class="mini" style="background:#DDF6E8"><img src="@Theme.Art("trophy")" alt="" /><span><b>@p.DoneCount</b>stories done</span></div>
+</div>
+
+<div class="sec-h"><b>Up next</b><a href="stories">See all</a></div>
+<div class="s-row">
+    @foreach (var s in newer) { <StoryCard Story="s" /> }
 </div>
 
 <div class="sec-h"><b>My books</b><span>@p.DoneCount of @c.Stories.Count stories</span></div>

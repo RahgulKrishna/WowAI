@@ -19,9 +19,13 @@ public sealed class Progress
     public bool ReadAloud { get; set; } = true;
     public bool Sounds { get; set; } = true;
     public int DailyMinutes { get; set; } = 20;
+    /// <summary>Stories the child keeps with the heart button: the Saved tab.</summary>
+    public HashSet<int> Saved { get; set; } = [];
 
     public int StarsFor(int story) => Stars.GetValueOrDefault(story);
     public bool IsDone(int story) => Stars.ContainsKey(story);
+    public bool IsSaved(int story) => Saved.Contains(story);
+    public void ToggleSaved(int story) { if (!Saved.Remove(story)) Saved.Add(story); }
     [JsonIgnore] public int TotalStars => Stars.Values.Sum();
     [JsonIgnore] public int DoneCount => Stars.Count;
 

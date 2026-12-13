@@ -1,0 +1,108 @@
+@page "/about/{Number:int}"
+@layout BareLayout
+@inject AppState State
+@inject Voice Speech
+@inject NavigationManager Nav
+@implements IAsyncDisposable
+
+@if (_story is not { } s)
+{
+    return;
+}
+@{
+    var p = State.Progress;
+    var open = p.IsUnlocked(s.Number);
+    var resumed = p.ResumeStory == s.Number;
+}
+@* A story's own page: its picture full size, then a white sheet with what's inside and a big button to start. *@
+<div class="screen about">
+    <div class="about-hero" style="--t:@Theme.BookTint(s.Book)">
+        @if (s.Cover is { } cv) { <img src="@Theme.Asset(cv)" alt="" /> }
+        else { <img class="art" src="@Theme.BookArt(s.Book)" alt="" /> }
+        <button class="glass round l" @onclick="Back" aria-label="Back"><Icon Name="back" Size="20" /></button>
+        <button class="glass round r @(p.IsSaved(s.Number) ? "on" : null)" @onclick="Save" aria-label="@(p.IsSaved(s.Number) ? "Saved" : "Save")">
+            <Icon Name="heart" Size="20" Color="@(p.IsSaved(s.Number) ? "#EC4899" : "currentColor")" Weight="2.4" />
+        </button>
+    </div>
+    <div class="about-sheet">
+        <span class="chip" style="background:@Theme.BookTint(s.Book);color:@Theme.BookDeep(s.Book);box-shadow:none;height:28px;font-size:12.5px">Story @s.Number · @State.Catalog.BookTitle(s.Book)</span>
+        <h1>@s.Title</h1>
+        <div class="about-meta">
+            @if (p.IsDone(s.Number)) { <Stars Count="p.StarsFor(s.Number)" /> }
+            <span><Icon Name="clock" Size="14" /> @Theme.Minutes(s, p.Age) min</span>
+            <span><Icon Name="flag" Size="14" /> @s.Then → @s.Now</span>
+        </div>
+        <p class="about-q">@s.Question</p>
+        <div class="cap" style="margin-top:18px">Times you'll visit</div>
+        <div class="about-steps">
+            @for (var k = 0; k < s.Stages.Count; k++)
+            {
+                var st = s.Stages[k];
+                var pic = st.ComicFor(0) ?? st.Photo;
+                <div class="a-step">
+                    <span class="a-pic" style="--t:@Theme.BookTint(s.Book)">
+                        @if (pic is not null) { <img src="@Theme.Asset(pic)" alt="" loading="lazy" /> }
+                        else if (st.Art is { Count: > 0 } art) { <img class="art" src="@Theme.Asset($"art/fx/{art[0]}.png")" alt="" /> }
+                    </span>
+                    <small>@(StoryPlan.IsAiStage(s, k) ? "Today" : st.Year)</small>
+                </div>
+            }
+        </div>
+        <div class="about-foot">
+            @if (open)
+            {
+                <button class="btn bv grow open-btn" @onclick="Start"><Icon Name="play" Size="16" /> @(resumed ? "Carry on" : p.IsDone(s.Number) ? "Play again" : "Start the story")</button>
+            }
+            else
+            {
+                <button class="btn bw grow" disabled><Icon Name="lock" Size="16" /> Opens after Story @(s.Number - 1)</button>
+            }
+            <button class="btn bw listen" @onclick="Listen" aria-label="Listen"><Icon Name="spk" Size="22" /></button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int Number { get; set; }
+    private Story? _story;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await State.EnsureLoadedAsync();
+        if (!State.Progress.Started) { Nav.NavigateTo("welcome", replace: true); return; }
+        _story = State.Catalog.Stories.FirstOrDefault(s => s.Number == Number);
+        if (_story is null) Nav.NavigateTo("stories", replace: true);
+    }
+
+    private async Task Save()
+    {
+        State.Progress.ToggleSaved(Number);
+        await State.SaveAsync();
+    }
+
+    private async Task Listen()
+    {
+        if (_story is null) return;
+        try { await Speech.StopAsync(); await Speech.SayAsync(_story.Question); }
+        catch (JSDisconnectedException) { }
+    }
+
+    private async Task Start()
+    {
+        await Speech.StopAsync();
+        Nav.NavigateTo($"story/{Number}");
+    }
+
+    private async Task Back()
+    {
+        await Speech.StopAsync();
+        Nav.NavigateTo("stories");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try { await Speech.StopAsync(); }
+        catch (JSDisconnectedException) { }
+        catch (InvalidOperationException) { }
+    }
+}

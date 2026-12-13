@@ -13,6 +13,8 @@
     <div style="--t:#DDF6E8"><img src="@Theme.Art("museum")" alt="" /><b>@p.DoneCount</b><span>objects</span></div>
 </div>
 <div class="card list">
+    <a href="rewards"><span class="li-ic" style="background:#FFF2C7"><img src="@Theme.Art("medal")" alt="" style="width:22px" /></span><span class="grow">My rewards</span><Icon Name="arrow" Color="var(--faint)" Size="16" /></a>
+    <a href="museum"><span class="li-ic" style="background:#ECE8FF"><img src="@Theme.Art("museum")" alt="" style="width:22px" /></span><span class="grow">My museum</span><Icon Name="arrow" Color="var(--faint)" Size="16" /></a>
     <button @onclick="() => Toggle(read: true)"><span class="li-ic" style="background:#ECE8FF"><Icon Name="spk" Color="#5B4BD9" Size="19" /></span><span class="grow">Sunny reads aloud</span><span class="toggle @(p.ReadAloud ? null : "off")"></span></button>
     <button @onclick="() => Toggle(read: false)"><span class="li-ic" style="background:#FFE4F0"><Icon Name="note" Color="#C2417F" Size="19" /></span><span class="grow">Music and sounds</span><span class="toggle @(p.Sounds ? null : "off")"></span></button>
     <button @onclick="@(() => Nav.NavigateTo("grownups"))"><span class="li-ic" style="background:#DFF0FF"><Icon Name="lock" Color="#2B6CB0" Size="19" /></span><span class="grow">Grown-ups</span><Icon Name="arrow" Color="var(--faint)" Size="16" /></button>

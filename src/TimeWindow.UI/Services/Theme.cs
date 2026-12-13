@@ -1,3 +1,4 @@
+using TimeWindow.Core;
 namespace TimeWindow.UI.Services;
 
 public static class Theme
@@ -31,6 +32,10 @@ public static class Theme
 
     /// <summary>A file from TimeWindow.UI/wwwroot (photos), as the page sees it.</summary>
     public static string Asset(string path) => "_content/TimeWindow.UI/" + path;
+
+    /// <summary>About how long a story takes, in minutes (from its steps for this age).</summary>
+    public static int Minutes(Story story, AgeMode age, int fromStep = 0) =>
+        Math.Max(1, (int)Math.Ceiling(Math.Max(0, StoryPlan.For(story, age).Count - fromStep) * 0.6));
 
     public static string Greeting(DateTime now) => now.Hour switch { < 12 => "Good morning", < 17 => "Good afternoon", _ => "Good evening" };
 }

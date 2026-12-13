@@ -1,0 +1,23 @@
+@* A story's cover card (Stories, Saved and the Home row): the cover picture with the book's badge, then the title. *@
+@inject AppState State
+
+@{
+    var p = State.Progress;
+    var open = p.IsUnlocked(Story.Number);
+}
+<a class="s-card @(Wide ? "wide" : null) @(open ? null : "locked")" href="about/@Story.Number">
+    <span class="s-cover" style="--t:@Theme.BookTint(Story.Book)">
+        @if (Story.Cover is { } cv) { <img src="@Theme.Asset(cv)" alt="" loading="lazy" /> }
+        else { <img class="art" src="@Theme.BookArt(Story.Book)" alt="" /> }
+        <span class="s-badge">@(p.IsDone(Story.Number) ? "Done" : $"Story {Story.Number}")</span>
+        @if (p.IsSaved(Story.Number)) { <span class="s-heart"><Icon Name="heart" Size="14" Color="#EC4899" Weight="2.6" /></span> }
+        @if (!open) { <span class="s-lock"><Icon Name="lock" Size="18" Color="#fff" /></span> }
+    </span>
+    <b>@Story.Title</b>
+    <small>@if (p.IsDone(Story.Number)) { <Stars Count="p.StarsFor(Story.Number)" /> } else { <text>5 stops · @Theme.Minutes(Story, p.Age) min</text> }</small>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public Story Story { get; set; } = null!;
+    [Parameter] public bool Wide { get; set; }
+}

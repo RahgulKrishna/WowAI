@@ -21,7 +21,7 @@
     {
         var open = p.IsUnlocked(s.Number);
         var isNow = s == current;
-        <button class="story-card @(isNow ? "now" : null) @(open ? null : "locked")" disabled="@(!open)" @onclick="@(() => Nav.NavigateTo($"story/{s.Number}"))">
+        <button class="story-card @(isNow ? "now" : null) @(open ? null : "locked")" disabled="@(!open)" @onclick="@(() => Nav.NavigateTo($"about/{s.Number}"))">
             <span class="thumb" style="--t:@Theme.BookTint(Number)">
                 @if (s.Cover is { } cv) { <img src="@Theme.Asset(cv)" alt="" /> }
                 else { <img class="art" src="@Theme.BookArt(Number)" alt="" /> }
@@ -31,7 +31,7 @@
                 <b>@s.Title</b>
                 @if (p.IsDone(s.Number)) { <Stars Count="p.StarsFor(s.Number)" /> }
                 else if (!open) { <small class="row" style="gap:4px;color:var(--faint)"><Icon Name="lock" Size="13" /> Locked</small> }
-                else { <small>@s.Goal</small> }
+                else { <small>5 stops · @Theme.Minutes(s, p.Age) min</small> }
             </span>
             @if (isNow) { <span class="go-btn"><Icon Name="play" Size="14" Color="#fff" /></span> }
         </button>

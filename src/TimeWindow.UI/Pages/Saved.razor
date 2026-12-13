@@ -1,0 +1,13 @@
+@page "/saved"
+@inject AppState State
+
+@{ var saved = State.Catalog.Stories.Where(s => State.Progress.IsSaved(s.Number)).ToList(); }
+<div class="page-head"><h1>Saved</h1><span>Stories you love</span></div>
+@if (saved.Count == 0)
+{
+    <div class="empty"><img src="@Theme.Art("gift")" alt="" /><b>Nothing saved yet</b><span>Tap the heart on a story to keep it here.</span><a class="btn bv" href="stories" style="margin-top:14px;min-height:48px;padding:0 22px">Find a story</a></div>
+}
+else
+{
+    <div class="s-grid">@foreach (var s in saved) { <StoryCard Story="s" /> }</div>
+}

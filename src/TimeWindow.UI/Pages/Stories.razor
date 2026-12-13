@@ -1,0 +1,57 @@
+@page "/stories"
+@inject AppState State
+@inject NavigationManager Nav
+
+@{
+    var c = State.Catalog;
+    var q = _query.Trim();
+    var list = c.Stories
+        .Where(s => _book == 0 || s.Book == _book)
+        .Where(s => q.Length == 0 || Matches(s, q))
+        .ToList();
+}
+<div class="page-head"><h1>Stories</h1><span>@c.Stories.Count trips through time</span></div>
+<label class="search">
+    <Icon Name="mag" Size="18" Color="var(--faint)" />
+    <input @ref="_box" @bind="_query" @bind:event="oninput" placeholder="Search stories, inventions" autocomplete="off" />
+    @if (_query.Length > 0) { <button @onclick="@(() => _query = "")" aria-label="Clear"><Icon Name="x" Size="16" /></button> }
+</label>
+<div class="chips">
+    <button class="@(_book == 0 ? "on" : null)" @onclick="() => _book = 0">All</button>
+    @for (var b = 1; b <= c.Books.Count; b++)
+    {
+        var book = b;
+        <button class="@(_book == book ? "on" : null)" @onclick="() => _book = book">@c.BookTitle(book)</button>
+    }
+</div>
+@if (list.Count == 0)
+{
+    <div class="empty"><img src="@Theme.Art("telescope")" alt="" /><b>No stories found</b><span>Try another word.</span></div>
+}
+else
+{
+    <div class="s-grid">@foreach (var s in list) { <StoryCard Story="s" /> }</div>
+}
+
+@code {
+    private string _query = "";
+    private int _book;
+    private ElementReference _box;
+    private bool _focus;
+
+    protected override void OnInitialized() =>
+        _focus = new Uri(Nav.Uri).Query.Contains("search", StringComparison.Ordinal);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && _focus)
+        {
+            try { await _box.FocusAsync(); } catch (Exception e) when (e is InvalidOperationException or Microsoft.JSInterop.JSException) { }
+        }
+    }
+
+    private static bool Matches(Story s, string q) =>
+        s.Title.Contains(q, StringComparison.OrdinalIgnoreCase)
+        || s.Question.Contains(q, StringComparison.OrdinalIgnoreCase)
+        || s.Stages.Any(st => st.Title.Contains(q, StringComparison.OrdinalIgnoreCase));
+}

@@ -33,8 +33,8 @@
 </a>
 
 <div class="stat-row">
-    <div class="mini" style="background:#FFF2C7"><img src="@Theme.Art("fire")" alt="" /><span><b>@p.Week(AppState.Today).Count(d => d)</b>days this week</span></div>
-    <div class="mini" style="background:#DDF6E8"><img src="@Theme.Art("trophy")" alt="" /><span><b>@p.DoneCount</b>stories done</span></div>
+    <div class="mini"><span class="m-ic"><Icon Name="sun" Size="20" /></span><span><b>@p.Week(AppState.Today).Count(d => d)</b>days this week</span></div>
+    <div class="mini"><span class="m-ic"><Icon Name="check" Size="20" Weight="2.4" /></span><span><b>@p.DoneCount</b>stories done</span></div>
 </div>
 
 <div class="sec-h"><b>Up next</b><a href="stories">See all</a></div>
@@ -50,18 +50,23 @@
         var first = c.InBook(book).First();
         var open = p.IsUnlocked(first.Number);
         var done = p.BookDone(c, book);
-        <a class="tile @(open ? null : "locked") @(book == c.Books.Count && c.Books.Count % 2 == 1 ? "wide" : null)" href="@(open ? $"book/{book}" : null)" style="--t:@Theme.BookTint(book);--d:@Theme.BookDeep(book)">
-            <img src="@Theme.BookArt(book)" alt="" />
-            <b>@c.BookTitle(book)</b>
-            @if (open)
-            {
-                <small>@done of 5 stories</small>
-                <span class="bar2"><i style="width:@(Math.Max(4, done * 20))%"></i></span>
-            }
-            else
-            {
-                <small class="row" style="gap:4px"><Icon Name="lock" Size="13" /> Opens after Book @(book - 1)</small>
-            }
+        var bookPic = c.InBook(book).Select(s => s.Cover).FirstOrDefault(x => x is not null);
+        @* each book is a picture card: its first story's picture, with the name on a frosted label *@
+        <a class="tile pic @(open ? null : "locked") @(book == c.Books.Count && c.Books.Count % 2 == 1 ? "wide" : null)" href="@(open ? $"book/{book}" : null)">
+            @if (bookPic is not null) { <img class="tile-bg" src="@Theme.Asset(bookPic)" alt="" loading="lazy" /> }
+            @if (!open) { <span class="tile-lock"><Icon Name="lock" Size="16" Color="#fff" /></span> }
+            <span class="glass tile-label">
+                <b>@c.BookTitle(book)</b>
+                @if (open)
+                {
+                    <small>@done of 5 stories</small>
+                    <span class="bar2"><i style="width:@(Math.Max(4, done * 20))%"></i></span>
+                }
+                else
+                {
+                    <small>Opens after Book @(book - 1)</small>
+                }
+            </span>
         </a>
     }
 </div>

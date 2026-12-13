@@ -1,4 +1,4 @@
-@* The floating glass tab bar (Home, Stories, Saved, Me) and a round search button beside it. Museum and Rewards open from Me. *@
+@* The floating glass tab bar (Home, Stories, Saved, Me) centred. Museum and Rewards open from Me. *@
 <nav class="tabs" aria-label="Main">
     @foreach (var (href, label, icon) in Tabs)
     {
@@ -7,7 +7,6 @@
         </NavLink>
     }
 </nav>
-<a class="tab-search" href="stories?search=1" aria-label="Search stories"><Icon Name="mag" Size="22" /></a>
 
 @code {
     private static readonly (string, string, string)[] Tabs =

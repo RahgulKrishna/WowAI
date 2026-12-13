@@ -9,13 +9,13 @@
     <link rel="stylesheet" href="_content/TimeWindow.UI/app.css" />
     <link rel="stylesheet" href="_content/TimeWindow.UI/sunny.css" />
     <style>
-        .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #F4F1FF; font: 800 34px Roboto, sans-serif; color: #1F1B3D; transition: opacity .4s; }
+        .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #F7F5F0; font: 800 34px Roboto, sans-serif; color: #1F1D26; transition: opacity .4s; }
         .boot.out { opacity: 0; pointer-events: none; }
         .app { max-width: none; border-radius: 0; box-shadow: none; margin: 0; height: 100dvh; }
     </style>
 </head>
 <body>
-    <div id="boot" class="boot" role="status" aria-label="Loading WOW AI"><div>WOW <span style="color:#7B5CFF">AI</span></div></div>
+    <div id="boot" class="boot" role="status" aria-label="Loading WOW AI"><div>WOW <span style="color:#1F1D26;background:linear-gradient(transparent 58%,#FFD35C 58%,#FFD35C 92%,transparent 92%);padding:0 3px">AI</span></div></div>
     <div id="app"></div>
     <div id="blazor-error-ui">Something went wrong. <a href="." class="reload">Reload</a></div>
     <script>

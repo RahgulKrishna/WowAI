@@ -2,25 +2,128 @@
 @inject AppState State
 @inject NavigationManager Nav
 
-@{ var p = State.Progress; }
-<div class="me-head">
+@{
+    var p = State.Progress;
+    var c = State.Catalog;
+    var (level, rank) = Level(p.DoneCount);
+    var toNext = level < Ranks.Length ? level * 5 - p.DoneCount : 0;
+    var inLevel = level < Ranks.Length ? (p.DoneCount - (level - 1) * 5) * 20 : 100;
+}
+@* Me: who you are (name you can change, your level), what you've done, your books, and the settings. *@
+<header class="me-top">
     <span class="me-face"><img src="@Theme.Art("child")" alt="" /></span>
-    <h1>@(string.IsNullOrEmpty(p.Name) ? "Explorer" : p.Name)</h1>
-</div>
-<div class="stats">
-    <div><span class="m-ic"><Icon Name="book" Size="19" /></span><b>@p.DoneCount</b><span>stories</span></div>
-    <div><span class="m-ic"><Icon Name="medal" Size="19" /></span><b>@p.TotalStars</b><span>stars</span></div>
-    <div><span class="m-ic"><Icon Name="museum" Size="19" /></span><b>@p.DoneCount</b><span>objects</span></div>
-</div>
-<div class="card list">
-    <a href="rewards"><span class="li-ic"><Icon Name="medal" Size="19" /></span><span class="grow">My rewards</span><Icon Name="arrow" Color="var(--faint)" Size="16" /></a>
-    <a href="museum"><span class="li-ic"><Icon Name="museum" Size="19" /></span><span class="grow">My museum</span><Icon Name="arrow" Color="var(--faint)" Size="16" /></a>
-    <button @onclick="() => Toggle(read: true)"><span class="li-ic"><Icon Name="spk" Size="19" /></span><span class="grow">Sunny reads aloud</span><span class="toggle @(p.ReadAloud ? null : "off")"></span></button>
-    <button @onclick="() => Toggle(read: false)"><span class="li-ic"><Icon Name="note" Size="19" /></span><span class="grow">Music and sounds</span><span class="toggle @(p.Sounds ? null : "off")"></span></button>
-    <button @onclick="@(() => Nav.NavigateTo("grownups"))"><span class="li-ic"><Icon Name="lock" Size="19" /></span><span class="grow">Grown-ups</span><Icon Name="arrow" Color="var(--faint)" Size="16" /></button>
+    <div class="grow">
+        @if (_editing)
+        {
+            <form class="me-edit" @onsubmit="SaveName">
+                <input class="name-in" @ref="_nameBox" @bind="_name" @bind:event="oninput" maxlength="20" aria-label="Your name" />
+                <button class="me-save" type="submit" aria-label="Save name"><Icon Name="check" Size="20" /></button>
+            </form>
+        }
+        else
+        {
+            <button class="me-name" @onclick="EditName" aria-label="Change your name">
+                <h1>@(string.IsNullOrEmpty(p.Name) ? "Explorer" : p.Name)</h1>
+                <span class="me-pen"><Icon Name="pencil" Size="15" /></span>
+            </button>
+        }
+        <span class="me-rank"><Icon Name="trophy" Size="14" /> Level @level · @rank</span>
+    </div>
+</header>
+
+<div class="card me-level">
+    <div class="row">
+        <b class="grow">@(toNext > 0 ? $"{toNext} more {(toNext == 1 ? "story" : "stories")} to Level {level + 1}" : "Top level reached!")</b>
+        <span>@p.DoneCount / @c.Stories.Count</span>
+    </div>
+    <span class="bar2"><i style="width:@(Math.Max(4, inLevel))%"></i></span>
+    <small>@(level < Ranks.Length ? $"Next: {Ranks[level]}" : "You've seen how AI grew, all the way")</small>
 </div>
 
+<div class="stats">
+    <div><span class="m-ic"><Icon Name="book" Size="20" /></span><b>@p.DoneCount</b><span>stories</span></div>
+    <div><span class="m-ic"><Icon Name="star" Size="20" /></span><b>@p.TotalStars</b><span>stars</span></div>
+    <div><span class="m-ic"><Icon Name="fire" Size="20" /></span><b>@Streak(p)</b><span>days in a row</span></div>
+</div>
+
+<div class="sec-h"><b>My books</b><span>@c.Books.Count books</span></div>
+<div class="card list me-books">
+    @for (var b = 1; b <= c.Books.Count; b++)
+    {
+        var book = b;
+        var open = p.IsUnlocked(c.InBook(book).First().Number);
+        var done = p.BookDone(c, book);
+        var pic = c.InBook(book).Select(s => s.Cover).FirstOrDefault(x => x is not null);
+        <a href="@(open ? $"book/{book}" : null)" class="@(open ? null : "locked")">
+            <span class="me-book-pic">@if (pic is not null) { <img src="@Theme.Asset(pic)" alt="" loading="lazy" /> }</span>
+            <span class="grow">
+                <b>@c.BookTitle(book)</b>
+                @if (open)
+                {
+                    <small>@(done == 5 ? "Finished" : $"{done} of 5 stories")</small>
+                    <span class="bar2"><i style="width:@(Math.Max(4, done * 20))%"></i></span>
+                }
+                else { <small>Opens after Book @(book - 1)</small> }
+            </span>
+            <Icon Name="@(open ? "arrow" : "lock")" Color="var(--faint)" Size="16" />
+        </a>
+    }
+</div>
+
+<div class="sec-h"><b>Collections</b></div>
+<div class="card list">
+    <a href="rewards"><span class="li-ic"><Icon Name="medal" Size="20" /></span><span class="grow">My rewards<small>Stars and badges</small></span><Icon Name="arrow" Color="var(--faint)" Size="16" /></a>
+    <a href="museum"><span class="li-ic"><Icon Name="museum" Size="20" /></span><span class="grow">My museum<small>@p.DoneCount old @(p.DoneCount == 1 ? "thing" : "things") collected</small></span><Icon Name="arrow" Color="var(--faint)" Size="16" /></a>
+    <a href="saved"><span class="li-ic"><Icon Name="heart" Size="20" /></span><span class="grow">Saved stories<small>@p.Saved.Count saved</small></span><Icon Name="arrow" Color="var(--faint)" Size="16" /></a>
+</div>
+
+<div class="sec-h"><b>Settings</b></div>
+<div class="card list">
+    <button @onclick="() => Toggle(read: true)"><span class="li-ic"><Icon Name="spk" Size="20" /></span><span class="grow">Sunny reads aloud<small>Hear every line</small></span><span class="toggle @(p.ReadAloud ? null : "off")"></span></button>
+    <button @onclick="() => Toggle(read: false)"><span class="li-ic"><Icon Name="note" Size="20" /></span><span class="grow">Music and sounds<small>Bells and sparkles</small></span><span class="toggle @(p.Sounds ? null : "off")"></span></button>
+    <button @onclick="@(() => Nav.NavigateTo("grownups"))"><span class="li-ic"><Icon Name="shield" Size="20" /></span><span class="grow">Grown-ups<small>Progress and app info</small></span><Icon Name="arrow" Color="var(--faint)" Size="16" /></button>
+</div>
+<p class="me-foot">WOW AI · made for curious minds</p>
+
 @code {
+    private static readonly string[] Ranks = ["New traveller", "Time explorer", "History hunter", "AI detective", "Future builder", "Time master"];
+    private bool _editing, _focus;
+    private string _name = "";
+    private ElementReference _nameBox;
+
+    /// <summary>A new level every 5 stories: Level 1 at the start, Level 6 when all 25 are done.</summary>
+    private static (int Level, string Rank) Level(int done)
+    {
+        var level = Math.Min(Ranks.Length, done / 5 + 1);
+        return (level, Ranks[level - 1]);
+    }
+
+    /// <summary>Days in a row with a finished story, counting back from today (or yesterday, if today isn't done yet).</summary>
+    private static int Streak(Progress p)
+    {
+        var day = AppState.Today;
+        if (!p.Days.Contains(day)) day = day.AddDays(-1);
+        var n = 0;
+        while (p.Days.Contains(day)) { n++; day = day.AddDays(-1); }
+        return n;
+    }
+
+    private void EditName() { _name = State.Progress.Name; _editing = _focus = true; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_focus) return;
+        _focus = false;
+        await _nameBox.FocusAsync(); // the keyboard comes up straight away
+    }
+
+    private async Task SaveName()
+    {
+        var name = _name.Trim();
+        if (name.Length > 0) { State.Progress.Name = name; await State.SaveAsync(); }
+        _editing = false;
+    }
+
     private async Task Toggle(bool read)
     {
         if (read) State.Progress.ReadAloud = !State.Progress.ReadAloud;

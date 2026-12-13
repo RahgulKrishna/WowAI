@@ -75,17 +75,18 @@ window.Mascot = (() => {
 window.tw = {
   /* draws Sunny inside host; auto = now and then a surprise reaction */
   mount(host, size, mood, plain, auto, follow) {
+    if (!host) return; /* the page was left before Sunny drew */
     host.innerHTML = Mascot.html(size, { mood, plain, follow });
-    const s = host.firstElementChild;
+    const s = host.firstElementChild; if (!s) return;
     if (!auto) s.dataset.auto = 'off';
     Mascot.live(s);
   },
   mood(host, mood) {
-    const s = host.firstElementChild; if (!s) return;
+    const s = host && host.firstElementChild; if (!s) return;
     s.dataset.rest = mood || ''; Mascot.react(s, mood || '');
   },
-  react(host, mood, ms) { const s = host.firstElementChild; if (s) Mascot.react(s, mood, ms); },
-  talk(host, ms) { const s = host.firstElementChild; if (s) Mascot.talk(s, ms); },
+  react(host, mood, ms) { const s = host && host.firstElementChild; if (s) Mascot.react(s, mood, ms); },
+  talk(host, ms) { const s = host && host.firstElementChild; if (s) Mascot.talk(s, ms); },
   speak(text) {
     if (!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();

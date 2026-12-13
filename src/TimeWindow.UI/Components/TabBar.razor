@@ -3,12 +3,12 @@
     @foreach (var (href, label, icon) in Tabs)
     {
         <NavLink href="@href" Match="@(href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)" ActiveClass="active" aria-label="@label">
-            <span class="ti"><Icon Name="@icon" Size="22" /></span><span class="tl">@label</span>
+            <span class="ti"><Icon Name="@icon" Size="24" Class="off" /><Icon Name="@icon" Size="24" Fill="true" Class="on" /></span><span class="tl">@label</span>
         </NavLink>
     }
 </nav>
 
 @code {
     private static readonly (string, string, string)[] Tabs =
-        [("", "Home", "sun"), ("stories", "Stories", "book"), ("saved", "Saved", "heart"), ("me", "Me", "me")];
+        [("", "Home", "home"), ("stories", "Stories", "book"), ("saved", "Saved", "heart"), ("me", "Me", "me")];
 }

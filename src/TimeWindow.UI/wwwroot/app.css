@@ -875,3 +875,4 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .me-books .locked .me-book-pic img { filter: grayscale(.85); }
 .me-books .locked b { color: var(--soft); }
 .me-foot { text-align: center; color: var(--faint); font-size: 12px; font-weight: 700; padding: 22px 0 8px; flex: none; }
+.mini .m-ic, .stats .m-ic { color: #B4577A; }

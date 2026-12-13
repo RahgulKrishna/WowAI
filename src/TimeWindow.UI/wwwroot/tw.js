@@ -135,6 +135,17 @@ window.tw = {
         src.connect(bp); bp.connect(g); g.connect(out); src.start(t); src.stop(t + 1.45);
         tone(180, 900, 0, 0.9, 'triangle', 0.12);
         [1318, 1568, 2093].forEach((f, i) => tone(f, f, 1.0 + i * 0.09, 0.5, 'sine', 0.18));
+      } else if (kind === 'shimmer' || kind === 'travel') {
+        // soft fairy bells running up the scale over a gentle airy breath: a sparkle, not a bang
+        const long = kind === 'travel', len = long ? 1.4 : 0.8;
+        const n = Math.floor(ctx.sampleRate * len), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        const src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 6000;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(long ? 0.09 : 0.05, t + len * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        src.connect(hp); hp.connect(g); g.connect(out); src.start(t); src.stop(t + len);
+        const notes = long ? [1047, 1319, 1568, 1760, 2093, 2349, 2637, 3136] : [1568, 2093, 2349, 2637, 3136];
+        notes.forEach((f, i) => tone(f, f, i * (long ? 0.11 : 0.07), long ? 0.9 : 0.6, 'sine', 0.07));
       } else if (kind === 'chak') {
         // a comic page snapping in: a quick swish, then a sharp "chak"
         const n = Math.floor(ctx.sampleRate * 0.22), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);

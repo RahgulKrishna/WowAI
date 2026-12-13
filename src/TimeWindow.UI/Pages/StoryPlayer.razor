@@ -57,7 +57,7 @@
             <div class="stage-hero @(_arrived ? "arrive" : null) @(stage.Comic is not null ? "comic-hero" : null)" @key="@($"{step.Index}-{_beat}")">
                 @if (stage.ComicFor(_beat) is { } comic)
                 {
-                    @* a comic panel: it slides in with a "chak", slowly zooms like a camera, and a sound word pops up *@
+                    @* a comic panel: it fades in with a shimmer of stars, slowly zooms like a camera, and its sound word appears *@
                     <div class="comic">
                         <img class="kb @(_beat == 1 ? "kb2" : null)" src="@Theme.Asset(comic)" alt="" />
                         @if (stage.BangFor(_beat) is { } bang) { <span class="bang @(_beat == 1 ? "b2" : null)">@bang</span> }
@@ -78,6 +78,7 @@
                 {
                     <Photo Stage="stage" Old="!ai" Note="false" />
                 }
+                <div class="shimmer" aria-hidden="true">@for (var k = 0; k < 9; k++) { <i style="left:@((k * 41 + 9) % 92)%;top:@((k * 29 + 14) % 80)%;animation-delay:@(120 + k * 90)ms;--s:@(10 + k % 3 * 6)px"></i> }</div>
                 <div class="stage-top">@Bar()</div>
                 <span class="era-chip">@if (ai) { <Icon Name="spark" Size="14" /> <text>Today, with AI</text> } else { @stage.Year }</span>
                 @if (stage.Line2 is not null)
@@ -277,7 +278,7 @@
        picture zooms out into place (.stage-hero.arrive). A whoosh and bells play with it (tw.sfx). *@
     <div class="warp">
         @if (t.Picture is { } pic) { <img class="warp-pic" src="@Theme.Asset(pic)" alt="" /> }
-        <div class="warp-rings">@for (var k = 0; k < 5; k++) { <i style="animation-delay:@(k * 160)ms"></i> }</div>
+        <div class="warp-stars">@for (var k = 0; k < 22; k++) { <i style="left:@((k * 37 + 5) % 96)%;top:@((k * 53 + 7) % 92)%;animation-delay:@(k * 55)ms;--s:@(8 + k % 4 * 6)px"></i> }</div>
         <div class="warp-text">
             <span class="warp-cap">Time travelling to</span>
             <b class="warp-year">@Short(t.To)</b>
@@ -425,7 +426,7 @@
         {
             _beat = 1;
             _arrived = false;
-            Sfx(_story.Stages[from.Index].Comic is not null ? "chak" : "pop");
+            Sfx("shimmer");
             _speak = true;
             return;
         }
@@ -444,7 +445,7 @@
                   ?? (_story.Stages[from.Index] is { Art: { Count: > 0 } art } ? $"art/fx/{art[0]}.png" : _story.Stages[from.Index].Photo)
                 : _story.Cover;
             _travel = new Travel(StoryPlan.IsAiStage(_story, to.Index) ? "Today" : next.Year, pic);
-            Sfx("warp");
+            Sfx("travel");
             StateHasChanged();
             await Task.Delay(1500);
             _travel = null;

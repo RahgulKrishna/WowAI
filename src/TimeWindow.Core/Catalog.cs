@@ -15,11 +15,13 @@ public sealed record Catalog(IReadOnlyList<string> Books, IReadOnlyList<Story> S
     public string BookTitle(int book) => Books[book - 1];
 }
 
-/// <summary>One topic told stage by stage: long ago, each change, and how AI helps now.</summary>
+/// <summary>One mission told as tries through time: each older way gets closer, and AI (with the child) finishes it.</summary>
+/// <param name="Mission">What the child must do, spoken at the start; "{Name}" becomes the child's name.</param>
+/// <param name="Goal">The mission in a few words, shown while the story plays ("Grandma's birthday: tomorrow").</param>
 public sealed record Story(
     int Number, int Book, string Title, string Question, string Then, string Now, string MuseumObject,
     IReadOnlyList<Stage> Stages, IReadOnlyList<Benefit> Benefits, string LastLine,
-    IReadOnlyList<Fact> Facts, IReadOnlyList<QuizItem> Quiz)
+    IReadOnlyList<Fact> Facts, IReadOnlyList<QuizItem> Quiz, string? Mission = null, string? Goal = null)
 {
     /// <summary>The story's cover photo: the first stage that has one.</summary>
     public string? Cover => Stages.Select(s => s.Photo).FirstOrDefault(p => p is not null);
@@ -28,7 +30,13 @@ public sealed record Story(
 /// <param name="Picture">"have:name" for a photo in wwwroot/img, otherwise a description of the photo still to find.</param>
 /// <param name="Mood">Sunny's face for this stage (happy, wow, think, love, excited...).</param>
 /// <param name="HowHard">"Days · postman, sorter, train crew": the time, then who had to help.</param>
-public sealed record Stage(string Title, string Year, string Picture, string Mood, string Line, string HowHard, string Sound)
+/// <param name="Action">What the child taps to try the mission this way ("Ring the bell").</param>
+/// <param name="Result">How the try went: no, almost or yes.</param>
+/// <param name="Verdict">What happened, said after the try ("Weeks on the road. Too late!").</param>
+/// <param name="Choice">For the AI try: the decision the child makes (any option is a good one).</param>
+public sealed record Stage(
+    string Title, string Year, string Picture, string Mood, string Line, string HowHard, string Sound,
+    string? Action = null, string? Result = null, string? Verdict = null, StageChoice? Choice = null)
 {
     public string? Photo => Picture.StartsWith("have:", StringComparison.Ordinal) ? $"img/{Picture[5..]}.jpg" : null;
 
@@ -36,6 +44,9 @@ public sealed record Stage(string Title, string Year, string Picture, string Moo
 
     public string? Helpers => HowHard.Split('·') is { Length: > 1 } parts ? parts[1].Trim() : null;
 }
+
+/// <summary>A choice the child makes in the AI try: the AI offers, the child decides.</summary>
+public sealed record StageChoice(string Prompt, IReadOnlyList<string> Options);
 
 public sealed record Benefit(string Name, string Text);
 

@@ -310,3 +310,30 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 /* the era art already shows the year in big type */
 .stage-hero:has(.era) .era-chip { display: none; }
+
+/* missions: the goal, the try button, the child's choice and how the try went */
+.goal { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; height: 28px; padding: 0 12px; border-radius: 14px; font-size: 12.5px; font-weight: 700;
+  background: rgba(255, 200, 61, .14); color: var(--y); box-shadow: inset 0 0 0 1px rgba(255, 200, 61, .3); }
+.try { margin: 16px 18px 0; min-height: 64px; border-radius: 22px; display: flex; align-items: center; gap: 14px; padding: 0 18px; font-size: 18px; font-weight: 750; text-align: left; color: var(--ink);
+  background: linear-gradient(180deg, #FFD45E, var(--y)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 14px 30px -12px rgba(240, 168, 0, .9); animation: nudge 1.6s ease-in-out infinite; transition: transform .12s; }
+.try:active { transform: scale(.97); }
+.try .tap { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(21, 19, 28, .1); flex: none; }
+.try.ai { background: linear-gradient(180deg, #8070FF, var(--v)); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 14px 30px -12px rgba(82, 65, 230, .95); }
+.try.ai .tap { background: rgba(255, 255, 255, .18); }
+@keyframes nudge { 50% { transform: translateY(-3px); } }
+.decide { margin: 16px 18px 0; padding: 16px; border-radius: 22px; background: rgba(110, 91, 255, .16); box-shadow: inset 0 0 0 1px rgba(160, 145, 255, .3); display: flex; flex-direction: column; gap: 10px; animation: rise .3s ease-out; }
+.decide .cap { color: #C4B8FF; display: flex; align-items: center; gap: 6px; }
+.decide b { font-size: 17px; line-height: 1.3; }
+.decide .opt { min-height: 54px; border-radius: 16px; padding: 10px 16px; text-align: left; font-weight: 650; font-size: 15.5px; color: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); transition: transform .12s, background .2s; }
+.decide .opt:active { transform: scale(.98); background: rgba(110, 91, 255, .5); }
+.verdict { margin: 16px 18px 0; padding: 14px 16px; border-radius: 22px; display: flex; gap: 12px; align-items: flex-start; animation: rise .35s cubic-bezier(.2, .9, .3, 1.2); }
+.verdict .mark { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; }
+.verdict .cap { display: block; }
+.verdict small { display: block; font-size: 12.5px; color: rgba(255, 255, 255, .6); margin-top: 2px; }
+.verdict p { font-size: 16px; font-weight: 600; line-height: 1.35; margin-top: 3px; }
+.verdict.no { background: rgba(255, 122, 69, .14); box-shadow: inset 0 0 0 1px rgba(255, 122, 69, .35); } .verdict.no .mark { background: var(--o); } .verdict.no .cap { color: #FFB08F; }
+.verdict.almost { background: rgba(255, 200, 61, .12); box-shadow: inset 0 0 0 1px rgba(255, 200, 61, .35); } .verdict.almost .mark { background: var(--y); color: var(--ink); } .verdict.almost .cap { color: var(--y); }
+.verdict.yes { background: rgba(31, 181, 122, .16); box-shadow: inset 0 0 0 1px rgba(31, 181, 122, .45); } .verdict.yes .mark { background: var(--g); } .verdict.yes .cap { color: #6FE0B0; }
+.stage.little .verdict p { font-size: 19px; }
+.stage .btn:disabled { background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }

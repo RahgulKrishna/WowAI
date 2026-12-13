@@ -29,6 +29,25 @@ public class CatalogTests
     }
 
     [Fact]
+    public void Every_story_is_a_mission_that_the_child_finishes_with_AI()
+    {
+        Assert.All(Catalog.Stories, s =>
+        {
+            Assert.Contains("{Name}", s.Mission);
+            Assert.False(string.IsNullOrWhiteSpace(s.Goal));
+            Assert.All(s.Stages, st =>
+            {
+                Assert.False(string.IsNullOrWhiteSpace(st.Action));
+                Assert.False(string.IsNullOrWhiteSpace(st.Verdict));
+            });
+            // the older ways never finish the mission; the AI try does, after the child decides
+            Assert.All(s.Stages.Take(4), st => Assert.Contains(st.Result, new[] { "no", "almost" }));
+            Assert.Equal("yes", s.Stages[^1].Result);
+            Assert.Equal(2, s.Stages[^1].Choice!.Options.Count);
+        });
+    }
+
+    [Fact]
     public void Every_question_can_be_played()
     {
         var random = new Random(1);

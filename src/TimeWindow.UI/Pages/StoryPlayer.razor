@@ -23,11 +23,12 @@
             <div class="start-photo">@if (_story.Cover is { } cover) { <img src="@Theme.Asset(cover)" alt="" class="old" /> }</div>
             <div style="position:relative;margin-top:250px;padding:0 20px">
                 <span class="chip" style="background:@Theme.BookColour(_story.Book);color:#fff;box-shadow:none;height:26px;font-size:12px">Story @_story.Number · @State.Catalog.BookTitle(_story.Book)</span>
+                @if (_story.Goal is { } goal) { <div class="goal" style="margin-top:12px"><Icon Name="flag" Size="15" /> Mission: @goal</div> }
                 <h1 style="font-size:34px;font-weight:800;line-height:1.05;margin-top:10px">@_story.Title</h1>
             </div>
             <div class="talk-row" style="position:relative;margin-top:16px">
                 <Sunny @ref="_sunny" Size="58" Mood="think" />
-                <div class="say" style="background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);backdrop-filter:blur(12px)">@_story.Question</div>
+                <div class="say" style="background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);backdrop-filter:blur(12px)">@Named(_story.Mission ?? _story.Question)</div>
             </div>
             @if (!little)
             {
@@ -41,7 +42,7 @@
             }
             <div class="foot" style="position:relative">
                 <button class="btn bglass" style="width:56px" @onclick="Close" aria-label="Close"><Icon Name="x" Size="22" /></button>
-                <button class="btn by grow" @onclick="Next"><Icon Name="play" Size="16" /> @(_i == 0 && _resumeAt > 0 ? "Carry on" : "Start the story")</button>
+                <button class="btn by grow" @onclick="Next"><Icon Name="play" Size="16" /> @(_i == 0 && _resumeAt > 0 ? "Carry on" : _story.Mission is null ? "Start the story" : "Start the mission")</button>
             </div>
         </div>
         break;
@@ -58,9 +59,39 @@
                 <span class="era-chip">@if (ai) { <Icon Name="spark" Size="14" /> <text>Today, with AI</text> } else { @stage.Year }</span>
             </div>
             <div class="stage-body">
+                @if (_story.Goal is { } aim) { <div class="goal" style="margin:0 18px 10px"><Icon Name="flag" Size="14" /> @aim</div> }
                 <h2 class="stage-title">@stage.Title</h2>
-                <div class="talk-row"><Sunny @ref="_sunny" Size="@(little ? 64 : 52)" Mood="@stage.Mood" /><div class="say">@stage.Line</div></div>
-                @if (ai && !little)
+                <div class="talk-row"><Sunny @ref="_sunny" Size="@(little ? 64 : 52)" Mood="@(_mood ?? stage.Mood)" /><div class="say">@Named(stage.Line)</div></div>
+                @if (stage.Action is { } action)
+                {
+                    if (!_tried)
+                    {
+                        <button class="try @(ai ? "ai" : null)" @onclick="() => Try(stage)"><span class="tap"><Icon Name="hand" Size="22" /></span>@action</button>
+                    }
+                    else if (stage.Choice is { } choice && _choice is null)
+                    {
+                        <div class="decide">
+                            <div class="cap"><Icon Name="spark" Size="13" /> You decide</div>
+                            <b>@Named(choice.Prompt)</b>
+                            @foreach (var option in choice.Options)
+                            {
+                                <button class="opt" @onclick="() => Pick(stage, option)">@Named(option)</button>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="verdict @stage.Result">
+                            <span class="mark"><Icon Name="@(stage.Result switch { "yes" => "check", "almost" => "alert", _ => "x" })" Size="20" Weight="2.6" /></span>
+                            <div>
+                                <span class="cap">@(stage.Result switch { "yes" => "Mission done!", "almost" => "Almost!", _ => "Not this time" })</span>
+                                @if (_choice is not null) { <small>You chose: @Named(_choice)</small> }
+                                <p>@Named(stage.Verdict ?? "")</p>
+                            </div>
+                        </div>
+                    }
+                }
+                @if (ai && !little && _story.Mission is null)
                 {
                     <div class="cap section-cap">Why it's better now</div>
                     <div class="benefits">
@@ -83,7 +114,7 @@
             </div>
             <div class="foot">
                 <button class="btn bglass" style="width:56px" @onclick="SayAgain" aria-label="Hear it again"><Icon Name="spk" Size="22" /></button>
-                <button class="btn @(ai ? "bv" : "by") grow" @onclick="Next">Next <Icon Name="arrow" Size="20" /></button>
+                <button class="btn @(ai ? "bv" : "by") grow" disabled="@(!TriedAll(stage))" @onclick="Next">@(TriedAll(stage) ? "Next" : "Try it first") <Icon Name="arrow" Size="20" /></button>
             </div>
         </div>
         break;
@@ -279,6 +310,9 @@
     private Sunny? _sunny;
     private bool _speak, _spinning, _finished;
     private Travel? _travel;
+    // the stage's try: tapped, the option the child chose, and Sunny's face for the result
+    private bool _tried;
+    private string? _choice, _mood;
     private readonly Random _random = new();
 
     // the current question
@@ -327,8 +361,8 @@
 
     private string? Line() => _plan[_i] switch
     {
-        { Kind: StepKind.Start } => _story!.Question,
-        { Kind: StepKind.Stage, Index: var s } => _story!.Stages[s].Line,
+        { Kind: StepKind.Start } => Named(_story!.Mission ?? _story.Question),
+        { Kind: StepKind.Stage, Index: var s } => Named(_story!.Stages[s].Line),
         { Kind: StepKind.ThenNow } => $"Then: {_story!.Then}. Now: {_story.Now}. {_story.LastLine}",
         { Kind: StepKind.Question } => _question?.Prompt,
         { Kind: StepKind.Complete } => $"Story complete! A new object for your museum: {_story!.MuseumObject}.",
@@ -343,6 +377,7 @@
         _left = _shake = _rightPick = null;
         _picked.Clear(); _wrongPicks.Clear(); _matched.Clear(); _placed.Clear();
         _question = null;
+        _tried = false; _choice = null; _mood = null;
         if (step.Kind == StepKind.Question)
         {
             _question = Question.From(_story!.Quiz[step.Index], _random);
@@ -405,6 +440,51 @@
         _stars = TimeWindow.Core.Progress.StarsFromMistakes(_mistakes);
         State.Progress.Complete(Number, _stars, AppState.Today);
         await State.SaveAsync();
+    }
+
+    /// <summary>The child's name in place of "{Name}".</summary>
+    private string Named(string text) =>
+        text.Replace("{Name}", string.IsNullOrWhiteSpace(State.Progress.Name) ? "Explorer" : State.Progress.Name);
+
+    /// <summary>The stage's try (and its choice, if any) is done, so the story can go on.</summary>
+    private bool TriedAll(Stage stage) => stage.Action is null || (_tried && (stage.Choice is null || _choice is not null));
+
+    private async Task Try(Stage stage)
+    {
+        _tried = true;
+        if (stage.Choice is { } choice)
+        {
+            _mood = "think";
+            await SayNow(Named(choice.Prompt));
+        }
+        else
+            await ShowVerdict(stage);
+    }
+
+    private async Task Pick(Stage stage, string option)
+    {
+        _choice = option;
+        await ShowVerdict(stage);
+    }
+
+    private async Task ShowVerdict(Stage stage)
+    {
+        _mood = stage.Result switch { "yes" => "excited", "almost" => "think", _ => "sad" };
+        StateHasChanged();
+        await SayNow(Named(stage.Verdict ?? ""));
+    }
+
+    private async Task SayNow(string line)
+    {
+        if (!State.Progress.ReadAloud || line.Length == 0)
+            return;
+        try
+        {
+            await Speech.StopAsync();
+            var ms = await Speech.SayAsync(line);
+            if (_sunny is not null) await _sunny.Talk(ms);
+        }
+        catch (JSDisconnectedException) { }
     }
 
     private async Task SayAgain()

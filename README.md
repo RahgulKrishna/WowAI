@@ -114,6 +114,8 @@ Not yet: music and sound effects, photos for most stages (they need permission t
 - First install: https://github.com/RahgulKrishna/WowAI/releases/latest/download/WowAI.apk
 - Signing key: `C:\Users\HP\Documents\WOW AI signing key\` (never in the repo). GitHub needs the secrets TW_KEYSTORE and TW_KEYSTORE_PASSWORD from that folder; without them nothing is released.
 
+**Stories are missions (owner approved 2026-12-13).** Every story in `stories.json` starts with a mission for the child ("{Name}, Grandma's birthday is tomorrow!") and a goal shown on every screen. Each of the 5 stages is a try: the child taps the action, and the try ends ❌ (no) or ⚠️ (almost) with a short verdict. The last stage is AI: the child makes a choice, and the mission ends ✅. The sample design is `content/stories-v2/01-grandmas-birthday.md`. Years, photos, facts and quizzes stayed as they were.
+
 ## 4. Pending, in order
 
 1. **Teacher fox:** the owner picks a route (section 2). If they choose the prompts route, they generate the images and save them in `prototype/img/teacher/fox/`. Then:

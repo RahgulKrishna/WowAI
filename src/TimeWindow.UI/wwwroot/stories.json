@@ -11,7 +11,7 @@
    "number": 1,
    "book": 1,
    "title": "Sending a message",
-   "question": "How did people send a message to someone far away?",
+   "question": "Can your birthday wish reach Grandma in time?",
    "then": "Weeks",
    "now": "1 second",
    "museumObject": "An old letter with a stamp",
@@ -21,45 +21,67 @@
      "year": "Long ago",
      "picture": "A dak runner with a spear and bells (old print)",
      "mood": "wow",
-     "line": "Long, long ago, runners and riders carried messages, passing them on from village to village. In India, dak runners rang bells as they ran!",
+     "line": "We open the Time Window to long ago. Runners carried letters from village to village, ringing bells as they ran. Send him off!",
      "howHard": "Weeks · many runners",
-     "sound": "Footsteps and bells"
+     "sound": "Footsteps and bells",
+     "action": "Ring the runner's bell",
+     "result": "no",
+     "verdict": "Weeks on the road. The party will be over!"
     },
     {
      "title": "Letters and the post",
      "year": "1840",
      "picture": "have:postman_bike",
      "mood": "happy",
-     "line": "Then came post offices and stamps. A postman collected your letter, and trains carried it far away.",
+     "line": "Next stop: post offices and stamps! A postman collects your letter and a train carries it far away.",
      "howHard": "Days · postman, sorter, train crew",
-     "sound": "Stamp thump, train whistle"
+     "sound": "Stamp thump, train whistle",
+     "action": "Post the letter",
+     "result": "no",
+     "verdict": "Days on the train. Still too late!"
     },
     {
      "title": "The telegraph",
      "year": "1844",
      "picture": "A telegraph key",
      "mood": "excited",
-     "line": "Then the telegraph sent dots and dashes along wires. Click, click! But only short words, tapped by an operator.",
+     "line": "The telegraph sends words down a wire, the same day! But every word costs money, so keep it short.",
      "howHard": "Minutes · 2 operators",
-     "sound": "Telegraph clicks"
+     "sound": "Telegraph clicks",
+     "action": "Tap the telegraph key",
+     "result": "almost",
+     "verdict": "Same day! But only a few words, and no drawing."
     },
     {
      "title": "Email",
      "year": "1971",
      "picture": "have:computer_woman",
      "mood": "excited",
-     "line": "Then computers sent email. Type, press send, and it arrives anywhere in one second!",
+     "line": "Email! Type your wish, add your drawing, press send. It reaches Grandma in one second!",
      "howHard": "1 second · just you",
-     "sound": "Whoosh"
+     "sound": "Whoosh",
+     "action": "Press Send",
+     "result": "almost",
+     "verdict": "In time! But Grandma reads only Tamil, and her eyes are weak."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "have:phones",
      "mood": "love",
-     "line": "Now AI helps too! It moves junk mail away by itself, suggests quick replies, types what you say, and translates your message into Grandma's language.",
+     "line": "Now AI can help! It can turn your English words into Tamil, and read them aloud for Grandma.",
      "howHard": "1 second · you, with an AI helper",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Make it Tamil",
+     "result": "yes",
+     "verdict": "Grandma hears your wish in Tamil, sees your drawing, and smiles!",
+     "choice": {
+      "prompt": "AI wrote two wishes in Tamil. Which one sounds like you?",
+      "options": [
+       "Happy birthday, Paati! I love you so much!",
+       "Happy birthday, Paati! Here's a sunny drawing, just for you!"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -103,11 +125,11 @@
     },
     {
      "kind": "choose",
-     "prompt": "What does AI do with junk email?",
-     "answer": "Moves it away by itself",
+     "prompt": "What did AI do for Grandma?",
+     "answer": "Turned your wish into Tamil",
      "wrong": [
-      "Prints it on paper",
-      "Sends it to Grandma"
+      "Baked her a cake",
+      "Ran to her village"
      ]
     },
     {
@@ -115,13 +137,15 @@
      "prompt": "Match each way to its time",
      "answer": "runner ↔ weeks · letter ↔ days · email ↔ 1 second"
     }
-   ]
+   ],
+   "mission": "{Name}, Grandma's birthday is tomorrow! She lives far away, in a village. Can we get your birthday wish to her in time?",
+   "goal": "Grandma's birthday: tomorrow"
   },
   {
    "number": 2,
    "book": 1,
    "title": "Talking far away",
-   "question": "How did people talk to someone in another town, or another country?",
+   "question": "Can you cheer for your cousin far away, today?",
    "then": "Shouting and drums",
    "now": "Talk in any language, face to face",
    "museumObject": "An old telephone",
@@ -131,45 +155,67 @@
      "year": "Long ago",
      "picture": "Talking drums or a hilltop signal fire (old print)",
      "mood": "wow",
-     "line": "Long ago, people sent signals with drums, horns and smoke from hilltops. Only simple messages could travel.",
+     "line": "Long ago, people beat drums and lit smoke fires on hills to send signals. Send one!",
      "howHard": "Simple signals only",
-     "sound": "Drum beats"
+     "sound": "Drum beats",
+     "action": "Beat the drum",
+     "result": "no",
+     "verdict": "A drum can say 'come' or 'danger'. Not 'Well done!'"
     },
     {
      "title": "The telephone",
      "year": "1876",
      "picture": "An old wall telephone with a handle",
      "mood": "excited",
-     "line": "Then the telephone carried real voices along wires! An operator connected every call by hand.",
+     "line": "The telephone carries your voice down a wire! Turn the handle and ask the operator to connect you.",
      "howHard": "Minutes to connect · an operator",
-     "sound": "Old phone bell ringing"
+     "sound": "Old phone bell ringing",
+     "action": "Call the operator",
+     "result": "no",
+     "verdict": "France is too far for this wire. No line!"
     },
     {
      "title": "Mobile phones",
      "year": "1973",
      "picture": "An early brick-shaped mobile phone",
      "mood": "happy",
-     "line": "Then phones lost their wires. You could call from the street, a bus, anywhere!",
+     "line": "Mobile phones! You can call from anywhere, even outside.",
      "howHard": "Seconds · just you",
-     "sound": "Ring-ring tone"
+     "sound": "Ring-ring tone",
+     "action": "Make the call",
+     "result": "almost",
+     "verdict": "You hear her! But you can't see her big smile."
     },
     {
      "title": "Video calls",
      "year": "2000s",
      "picture": "have:phones",
      "mood": "love",
-     "line": "Then video calls showed faces. Grandma could see you wave!",
+     "line": "Video calls! Now you can see each other on the screen.",
      "howHard": "Seconds · see and hear",
-     "sound": "Video call pop"
+     "sound": "Video call pop",
+     "action": "Start the video call",
+     "result": "almost",
+     "verdict": "You see her! But her team cheers in French, and you can't understand."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A phone showing two languages side by side",
-     "mood": "excited",
-     "line": "Now AI can translate while you talk, so friends who speak different languages understand each other. It can write captions for people who can't hear, and voice helpers call family when you ask.",
+     "mood": "love",
+     "line": "AI can help! It turns their French into English words on the screen as they talk, and your words into French.",
      "howHard": "Instant · any language",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Turn on live captions",
+     "result": "yes",
+     "verdict": "AI says it in French. The whole team cheers back!",
+     "choice": {
+      "prompt": "What will you say to her team?",
+      "options": [
+       "Well done, everyone!",
+       "You were super fast!"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -225,13 +271,15 @@
       "It hangs up the call"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your cousin in France just won a big race! Can you cheer for her, and her whole team, today?",
+   "goal": "Cheer your cousin today"
   },
   {
    "number": 3,
    "book": 1,
    "title": "Finding an answer",
-   "question": "Why does the Moon change shape? How did people find answers?",
+   "question": "Can you find out why the sky is blue, tonight?",
    "then": "A trip to the library",
    "now": "An answer in seconds, then check it",
    "museumObject": "An old encyclopedia volume",
@@ -241,45 +289,67 @@
      "year": "Long ago",
      "picture": "Elders telling stories under a tree (painting)",
      "mood": "happy",
-     "line": "Long ago, children asked grandparents and wise people. Answers lived in people's memories.",
+     "line": "Long ago, you asked the wisest person in the village. Knock on her door!",
      "howHard": "Only what people remembered",
-     "sound": "Birds and wind"
+     "sound": "Birds and wind",
+     "action": "Knock on the door",
+     "result": "no",
+     "verdict": "She tells a lovely story, but not the real reason."
     },
     {
      "title": "Libraries",
      "year": "Over 2,000 years ago",
      "picture": "have:library",
      "mood": "wow",
-     "line": "Then people built libraries full of books. You walked there and searched shelf by shelf.",
+     "line": "Libraries keep thousands of books on their shelves. Find the right one!",
      "howHard": "Hours · walk, search, read",
-     "sound": "Pages turning"
+     "sound": "Pages turning",
+     "action": "Search the shelves",
+     "result": "no",
+     "verdict": "So many books! Finding it would take days."
     },
     {
      "title": "Encyclopedias",
      "year": "1768",
      "picture": "A row of old encyclopedia books",
      "mood": "think",
-     "line": "Then encyclopedias put facts from A to Z in big books at home. Heavy, but handy!",
+     "line": "An encyclopedia puts answers in one set of books, from A to Z. Turn to S, for sky!",
      "howHard": "Minutes · look up the letter",
-     "sound": "Heavy book thud"
+     "sound": "Heavy book thud",
+     "action": "Turn to S",
+     "result": "almost",
+     "verdict": "Found it! But the words are too hard to understand."
     },
     {
      "title": "Web search",
      "year": "1990s",
      "picture": "have:typing",
      "mood": "excited",
-     "line": "Then search on the internet found millions of pages in a second. But you still had to read many to find your answer.",
+     "line": "Web search! Type your question and get millions of pages in a second.",
      "howHard": "Seconds to search · minutes to read",
-     "sound": "Keyboard clicks"
+     "sound": "Keyboard clicks",
+     "action": "Search the web",
+     "result": "almost",
+     "verdict": "Millions of pages! But which ones are right?"
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A phone explaining the Moon with a picture",
      "mood": "love",
-     "line": "Now AI can explain the answer in simple words, with a picture: the Sun lights half the Moon, and we see more or less of it as it goes around Earth. And we check it in a good book!",
+     "line": "AI can explain it simply, and show where each fact comes from, so you can check it yourself.",
      "howHard": "Seconds · ask, then check",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Ask AI to explain",
+     "result": "yes",
+     "verdict": "Sunlight is all colours. Air scatters the blue the most, so blue fills the sky! You checked the sources too.",
+     "choice": {
+      "prompt": "How should AI explain it?",
+      "options": [
+       "Simply, with a picture",
+       "With a fun experiment"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -335,13 +405,15 @@
       "Forget it"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your class quiz is tomorrow, and the big question is: why is the sky blue? Can you find the real answer tonight?",
+   "goal": "Quiz: tomorrow"
   },
   {
    "number": 4,
    "book": 1,
    "title": "Going to school",
-   "question": "How did children learn long ago, and how does AI help now?",
+   "question": "Can you help your friend catch up at school?",
    "then": "One teacher for everyone",
    "now": "Practice made just for you",
    "museumObject": "A school slate",
@@ -351,45 +423,67 @@
      "year": "Long ago",
      "picture": "A village verandah (thinnai) school (old print)",
      "mood": "happy",
-     "line": "Long ago in Tamil Nadu, children learned on the verandah of a house, called a thinnai school. They wrote letters in sand!",
+     "line": "Long ago, children learned together on a teacher's verandah, writing in the sand. Draw a sum!",
      "howHard": "One teacher · many children",
-     "sound": "Children reciting"
+     "sound": "Children reciting",
+     "action": "Draw in the sand",
+     "result": "no",
+     "verdict": "One teacher, many children. No time just for Meena."
     },
     {
      "title": "Slates and chalk",
      "year": "1800s",
      "picture": "have:classroom",
      "mood": "wow",
-     "line": "Then classrooms had slates and chalk. The teacher checked every slate by hand.",
+     "line": "Slates and chalk! Write, wipe, and write again.",
      "howHard": "Hours of checking",
-     "sound": "Chalk squeak"
+     "sound": "Chalk squeak",
+     "action": "Write on the slate",
+     "result": "no",
+     "verdict": "Wipe it, and the lesson is gone. Meena can't take it home."
     },
     {
      "title": "Machines check tests",
      "year": "1937",
      "picture": "A bubble answer sheet and pencil",
      "mood": "excited",
-     "line": "Then machines learned to read pencil marks on answer sheets. Piles of tests were checked fast!",
+     "line": "A machine checks test answers, fast! Feed in Meena's answer sheet.",
      "howHard": "Minutes to check a pile",
-     "sound": "Machine whirr"
+     "sound": "Machine whirr",
+     "action": "Check the test",
+     "result": "almost",
+     "verdict": "It says 'wrong', but not why."
     },
     {
      "title": "Computers in class",
      "year": "1990s",
      "picture": "have:computer_woman",
      "mood": "think",
-     "line": "Then computers came to schools. Children could type, draw and find facts.",
+     "line": "Computers in class! Lessons and games on a screen.",
      "howHard": "One lesson for the whole class",
-     "sound": "Computer startup chime"
+     "sound": "Computer startup chime",
+     "action": "Open a lesson",
+     "result": "almost",
+     "verdict": "The same lesson for everyone. Meena is stuck on one step."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A tablet giving a picture hint",
      "mood": "love",
-     "line": "Now AI can give each child practice at their own level. Too easy? A harder one. Stuck? A hint. The teacher sees who needs help!",
+     "line": "An AI tutor finds the exact step Meena is stuck on, and explains it a new way, as many times as she needs.",
      "howHard": "Practice just for you",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Find the tricky step",
+     "result": "yes",
+     "verdict": "Meena gets it! She smiles, and she's ready for Friday.",
+     "choice": {
+      "prompt": "How should Meena practise?",
+      "options": [
+       "With a game",
+       "With shopping sums"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -445,13 +539,15 @@
       "In the chalk"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your friend Meena was sick for a week, and now the maths is hard for her. Can you help her catch up by Friday?",
+   "goal": "Catch up by Friday"
   },
   {
    "number": 5,
    "book": 1,
    "title": "Reading and writing for everyone",
-   "question": "How can people who cannot see or hear well read and talk?",
+   "question": "Can you help Ravi read the new storybook?",
    "then": "Waiting for someone to read to you",
    "now": "Your phone reads and describes the world",
    "museumObject": "A Braille book",
@@ -461,45 +557,67 @@
      "year": "Long ago",
      "picture": "A person reading aloud (painting)",
      "mood": "think",
-     "line": "Long ago, a person who could not see had to wait for someone to read to them.",
+     "line": "Long ago, someone had to read the book aloud to you. Ask a friend!",
      "howHard": "Always need a helper",
-     "sound": "Quiet room"
+     "sound": "Quiet room",
+     "action": "Ask a friend to read",
+     "result": "no",
+     "verdict": "Only when someone is free. Nobody is free today."
     },
     {
      "title": "Braille",
      "year": "1824",
      "picture": "Braille dots on paper (close-up)",
      "mood": "wow",
-     "line": "Then Louis Braille, who was blind, invented raised dots you read with your fingers. He was only 15!",
+     "line": "Louis Braille made raised dots you read with your fingertips. Feel the dots!",
      "howHard": "Read alone · special books",
-     "sound": "Paper rustle"
+     "sound": "Paper rustle",
+     "action": "Feel the dots",
+     "result": "almost",
+     "verdict": "Ravi can read it himself! But this new book isn't in Braille yet."
     },
     {
      "title": "Talking books",
      "year": "1930s",
      "picture": "An old record player playing a talking book",
      "mood": "happy",
-     "line": "Then talking books recorded people reading whole stories aloud.",
+     "line": "Talking books! An actor reads a whole book onto a record.",
      "howHard": "Only recorded books",
-     "sound": "Record crackle"
+     "sound": "Record crackle",
+     "action": "Play the record",
+     "result": "no",
+     "verdict": "Only a few books were recorded. Not this one."
     },
     {
      "title": "Screen readers",
      "year": "1990s",
      "picture": "A computer reading text aloud with headphones",
      "mood": "excited",
-     "line": "Then computers read the words on a screen out loud.",
+     "line": "A screen reader reads the words on a computer out loud.",
      "howHard": "Only typed words",
-     "sound": "Robot-like voice beep"
+     "sound": "Robot-like voice beep",
+     "action": "Turn it on",
+     "result": "almost",
+     "verdict": "It reads the words! But the book has pictures, and it can't see them."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A phone camera pointed at a street sign",
      "mood": "love",
-     "line": "Now AI can look through a phone camera and say what it sees: a bus number, a menu, a friend's smile. It writes live captions for people who can't hear, and turns speech into text.",
+     "line": "AI can read the words, and describe the pictures too: who's in them, and what they're doing.",
      "howHard": "Instant · anywhere",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Describe the pictures",
+     "result": "yes",
+     "verdict": "Ravi hears every word and every picture. He laughs at the funny part!",
+     "choice": {
+      "prompt": "How should it sound for Ravi?",
+      "options": [
+       "Slow and calm",
+       "Fast and funny"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -555,13 +673,15 @@
       "Paint a picture"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your neighbour Ravi can't see. He wants to read the new storybook everyone is talking about. Can we help him read it today?",
+   "goal": "Ravi reads it today"
   },
   {
    "number": 6,
    "book": 2,
    "title": "Finding the way",
-   "question": "How did travellers know which way to go?",
+   "question": "Can you reach the park on time?",
    "then": "Stars and guesses",
    "now": "A map that knows where you are",
    "museumObject": "An old compass",
@@ -571,45 +691,67 @@
      "year": "Long ago",
      "picture": "A starry night sky (NASA)",
      "mood": "wow",
-     "line": "Long ago, sailors and travellers followed the stars at night. The North Star always showed the way.",
+     "line": "Long ago, travellers found their way by the stars. Find the bright Pole Star!",
      "howHard": "Only on clear nights",
-     "sound": "Waves and wind"
+     "sound": "Waves and wind",
+     "action": "Find the star",
+     "result": "no",
+     "verdict": "It's daytime! No stars to see."
     },
     {
      "title": "The compass",
      "year": "Over 900 years ago",
      "picture": "An old magnetic compass",
      "mood": "happy",
-     "line": "Then the compass pointed north, day or night, even in clouds!",
+     "line": "A compass needle always points north. Turn and follow it!",
      "howHard": "Any weather · still need a map",
-     "sound": "Needle spin"
+     "sound": "Needle spin",
+     "action": "Turn the compass",
+     "result": "no",
+     "verdict": "That's north. But which road goes to the park?"
     },
     {
      "title": "Paper maps",
      "year": "1500s",
      "picture": "An old paper map",
      "mood": "think",
-     "line": "Then paper maps showed roads, rivers and towns. You had to find yourself on it!",
+     "line": "Paper maps show every road. Unfold it!",
      "howHard": "Easy to get lost",
-     "sound": "Paper unfolding"
+     "sound": "Paper unfolding",
+     "action": "Unfold the map",
+     "result": "almost",
+     "verdict": "Found the park! But one road is closed today."
     },
     {
      "title": "GPS",
      "year": "1995",
      "picture": "A satellite above Earth (NASA)",
      "mood": "excited",
-     "line": "Then satellites in space helped devices know exactly where you are, anywhere on Earth.",
+     "line": "GPS! Satellites tell you exactly where you are.",
      "howHard": "A dot on the map",
-     "sound": "Satellite beep"
+     "sound": "Satellite beep",
+     "action": "Find me",
+     "result": "almost",
+     "verdict": "You know where you are. But the traffic is jammed!"
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A map app showing a faster road around traffic",
      "mood": "love",
-     "line": "Now AI looks at traffic from millions of trips and finds a faster road around jams. It tells you when you'll arrive!",
+     "line": "AI looks at the traffic right now and finds a quicker way.",
      "howHard": "Best road · on time",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Find a faster way",
+     "result": "yes",
+     "verdict": "You arrive at 3:58. Your friend waves!",
+     "choice": {
+      "prompt": "Which way will you take?",
+      "options": [
+       "The quick bus",
+       "The path by the lake"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -665,13 +807,15 @@
       "It asks the stars"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, you're meeting your friend at a new park across the city at 4 o'clock. Can you get there on time?",
+   "goal": "Park at 4 o'clock"
   },
   {
    "number": 7,
    "book": 2,
    "title": "Driving",
-   "question": "How did people travel to the next town?",
+   "question": "Can your family drive to the beach safely in the rain?",
    "then": "A whole day on a cart",
    "now": "Under an hour, in a car that helps keep you safe",
    "museumObject": "A toy bullock cart",
@@ -681,45 +825,67 @@
      "year": "Long ago",
      "picture": "A bullock cart on a village road",
      "mood": "happy",
-     "line": "Long ago, people walked or rode in carts pulled by bullocks and horses. Slow and bumpy!",
+     "line": "Long ago, people walked, or rode in carts. Climb on the bullock cart!",
      "howHard": "A whole day to the next town",
-     "sound": "Cart wheels, bullock bells"
+     "sound": "Cart wheels, bullock bells",
+     "action": "Climb on",
+     "result": "no",
+     "verdict": "So slow! The day will be over."
     },
     {
      "title": "The first cars",
      "year": "1886",
      "picture": "Carl Benz's first motor car",
      "mood": "wow",
-     "line": "Then Carl Benz built a car with an engine! No animals needed. But roads were few, and you started it by hand.",
+     "line": "The first car! In 1888 Bertha Benz drove one on a long trip, the first ever.",
      "howHard": "As fast as a bicycle · very few cars",
-     "sound": "Put-put engine"
+     "sound": "Put-put engine",
+     "action": "Start the engine",
+     "result": "no",
+     "verdict": "It's hard to start, and it breaks down a lot!"
     },
     {
      "title": "Cars for everyone",
      "year": "1908",
      "picture": "A Ford Model T and a factory line",
      "mood": "excited",
-     "line": "Then factories made cars quickly, so many families could buy one. Traffic lights kept roads safe.",
+     "line": "The Model T made cars cheap enough for many families.",
      "howHard": "Much faster · millions of cars",
-     "sound": "Factory clank, car horn"
+     "sound": "Factory clank, car horn",
+     "action": "Drive off",
+     "result": "almost",
+     "verdict": "Faster! But no seat belts yet, and wet roads are slippery."
     },
     {
      "title": "Computers in cars",
      "year": "1990s",
      "picture": "A car dashboard with a map screen",
      "mood": "think",
-     "line": "Then small computers went inside cars. They helped brakes stop safely and showed maps.",
+     "line": "Computers help the brakes stop safely, even on wet roads.",
      "howHard": "Driver does everything, with helpers",
-     "sound": "Beep beep"
+     "sound": "Beep beep",
+     "action": "Press the brake",
+     "result": "almost",
+     "verdict": "Safer! But in the rain, a driver can miss a cyclist."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A car with cameras and sensors",
      "mood": "love",
-     "line": "Now AI watches the road with cameras. It can brake by itself if something is suddenly in front, keep the car in its lane, and park. In some cities, taxis even drive themselves!",
+     "line": "AI cameras watch the road and warn the driver: cyclist ahead!",
      "howHard": "Driver helped by AI",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Check the road",
+     "result": "yes",
+     "verdict": "Both are smart! The driver chooses, and everyone reaches the beach safely.",
+     "choice": {
+      "prompt": "What should the driver do?",
+      "options": [
+       "Slow down",
+       "Keep a big gap"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -771,13 +937,15 @@
      "prompt": "AI can help / People decide",
      "answer": "braking, parking / where to go, being careful"
     }
-   ]
+   ],
+   "mission": "{Name}, your family is driving to the beach, and it's raining. Can everyone get there safely?",
+   "goal": "Beach, safely"
   },
   {
    "number": 8,
    "book": 2,
    "title": "Travelling by train",
-   "question": "How did people catch a train and know when it would come?",
+   "question": "Can you get a seat on the busy festival train?",
    "then": "Long queues and paper tickets",
    "now": "Book on a phone, know exactly when the train comes",
    "museumObject": "An old cardboard train ticket",
@@ -787,45 +955,67 @@
      "year": "1853",
      "picture": "An early steam train (old print)",
      "mood": "wow",
-     "line": "In 1853, India's first passenger train ran from Bombay to Thane. Choo choo! Steam engines pulled the carriages.",
+     "line": "In 1853 India's first passenger train ran from Bombay to Thane! Wave it off.",
      "howHard": "A new adventure",
-     "sound": "Steam whistle"
+     "sound": "Steam whistle",
+     "action": "Wave it off",
+     "result": "no",
+     "verdict": "Just one short line. It doesn't go to Grandpa's town."
     },
     {
      "title": "Flags and signals",
      "year": "1800s",
      "picture": "A station master with a flag and lamp",
      "mood": "happy",
-     "line": "Station masters waved flags and lamps, and telegraph messages told the next station a train was coming.",
+     "line": "Signalmen waved flags and moved signals so trains didn't crash.",
      "howHard": "People watched every train",
-     "sound": "Bell and flag flap"
+     "sound": "Bell and flag flap",
+     "action": "Wave the flag",
+     "result": "almost",
+     "verdict": "Safe! But trains often waited a long time."
     },
     {
      "title": "Paper tickets and queues",
      "year": "1900s",
      "picture": "A busy ticket counter (old photo)",
      "mood": "think",
-     "line": "You stood in a long line, and a clerk wrote your seat in a big book by hand.",
+     "line": "Paper tickets! Join the queue at the ticket window.",
      "howHard": "Hours in the queue",
-     "sound": "Crowd murmur"
+     "sound": "Crowd murmur",
+     "action": "Join the queue",
+     "result": "no",
+     "verdict": "A long, long queue. The seats are all gone!"
     },
     {
      "title": "Computer tickets",
      "year": "1986",
      "picture": "A printed computer train ticket",
      "mood": "excited",
-     "line": "In 1986, Indian Railways began booking seats by computer. Later you could book on the internet from home!",
+     "line": "Computers book seats in seconds, from many stations.",
      "howHard": "Minutes · from home",
-     "sound": "Printer buzz"
+     "sound": "Printer buzz",
+     "action": "Book a seat",
+     "result": "almost",
+     "verdict": "Booked! But the train is late, and nobody knows how late."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A phone app showing a live train position",
      "mood": "love",
-     "line": "Now AI helps predict when your train will arrive, spots parts that need fixing before they break, and some metro trains drive themselves!",
+     "line": "AI predicts when the train will really come, and how full each train will be.",
      "howHard": "Live times · safer trains",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Check the trains",
+     "result": "yes",
+     "verdict": "A window seat all the way to Grandpa's town!",
+     "choice": {
+      "prompt": "What will you do?",
+      "options": [
+       "Wait for this train",
+       "Take the earlier, emptier one"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -881,13 +1071,15 @@
       "Chennai to Madurai"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, you're going to Grandpa's town by train, on a busy festival day. Can you get a seat?",
+   "goal": "A seat to Grandpa's"
   },
   {
    "number": 9,
    "book": 2,
    "title": "Flying",
-   "question": "How did people learn to fly, and how does AI help planes today?",
+   "question": "Can Aunty's plane land safely in the storm?",
    "then": "Dreaming like birds",
    "now": "Safe flights planned around storms",
    "museumObject": "A model aeroplane",
@@ -897,45 +1089,67 @@
      "year": "Long ago",
      "picture": "Kites in the sky; a bird in flight",
      "mood": "think",
-     "line": "Long ago, people watched birds and flew kites, dreaming of flying too.",
+     "line": "Long ago, people only dreamed of flying, and flew kites. Fly one!",
      "howHard": "Only dreams",
-     "sound": "Wind whoosh"
+     "sound": "Wind whoosh",
+     "action": "Fly the kite",
+     "result": "no",
+     "verdict": "A kite can't carry Aunty!"
     },
     {
      "title": "The first plane",
      "year": "1903",
      "picture": "The Wright brothers' first flight (old photo)",
      "mood": "wow",
-     "line": "In 1903, the Wright brothers flew the first powered plane. It flew for 12 seconds!",
+     "line": "In 1903 the Wright brothers flew the first plane, for 12 seconds!",
      "howHard": "12 seconds · 1 pilot",
-     "sound": "Propeller buzz"
+     "sound": "Propeller buzz",
+     "action": "Take off",
+     "result": "no",
+     "verdict": "Just 12 seconds. Not far enough!"
     },
     {
      "title": "Autopilot",
      "year": "1914",
      "picture": "An old aeroplane cockpit",
      "mood": "excited",
-     "line": "Then inventors made an autopilot that kept the plane steady, so pilots could rest their hands.",
+     "line": "An autopilot holds the plane steady, so the pilots can rest.",
      "howHard": "Pilots watch everything",
-     "sound": "Engine hum"
+     "sound": "Engine hum",
+     "action": "Turn on autopilot",
+     "result": "almost",
+     "verdict": "Steady! But storms still shake it."
     },
     {
      "title": "Jet airliners",
      "year": "1950s",
      "picture": "A jet airliner taking off",
      "mood": "happy",
-     "line": "Then jet airliners carried hundreds of people across the world in hours.",
+     "line": "Jet airliners fly high, above most storms.",
      "howHard": "Hours, not weeks",
-     "sound": "Jet roar"
+     "sound": "Jet roar",
+     "action": "Climb high",
+     "result": "almost",
+     "verdict": "Above the storm! But to land, it must come down through it."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A plane on a weather map avoiding a storm",
      "mood": "love",
-     "line": "Now AI helps plan routes around storms, saves fuel, and spots engine parts that need checking. Pilots are always in charge!",
+     "line": "AI studies the weather radar and helps pilots and controllers find the smoothest way down.",
      "howHard": "Safer, greener flights",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Scan the storm",
+     "result": "yes",
+     "verdict": "A smooth landing. Aunty is home!",
+     "choice": {
+      "prompt": "The pilot asks you: which way?",
+      "options": [
+       "Wait a little and circle",
+       "Fly around the storm"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -991,13 +1205,15 @@
       "The passengers"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your aunt is flying home, and there's a big storm. Can her plane land safely?",
+   "goal": "Aunty lands safely"
   },
   {
    "number": 10,
    "book": 2,
    "title": "Delivering parcels",
-   "question": "How did a parcel get from one city to another?",
+   "question": "Can the gift reach your friend in 2 days?",
    "then": "Weeks on horseback",
    "now": "Tomorrow, tracked to your door",
    "museumObject": "An old parcel tag",
@@ -1007,45 +1223,67 @@
      "year": "1860",
      "picture": "Pony Express rider (old print)",
      "mood": "wow",
-     "line": "Long ago, riders on fast horses carried mail across wild land, swapping horses at every station.",
+     "line": "In 1860 Pony Express riders galloped across America with the mail. Giddy up!",
      "howHard": "About 10 days across a country",
-     "sound": "Galloping hooves"
+     "sound": "Galloping hooves",
+     "action": "Gallop away",
+     "result": "no",
+     "verdict": "About 10 days! Too slow."
     },
     {
      "title": "Trains and trucks",
      "year": "1900s",
      "picture": "have:mail_train",
      "mood": "happy",
-     "line": "Then trains and trucks carried mountains of parcels. People sorted every one by hand.",
+     "line": "Trains and trucks carry big loads a long way.",
      "howHard": "Days · lots of sorting",
-     "sound": "Truck engine"
+     "sound": "Truck engine",
+     "action": "Load the truck",
+     "result": "no",
+     "verdict": "Faster, but it still takes a week."
     },
     {
      "title": "Barcodes and tracking",
      "year": "1990s",
      "picture": "A parcel with a barcode label",
      "mood": "excited",
-     "line": "Then every parcel got a barcode. Beep! Computers knew where it was at every step.",
+     "line": "A barcode lets you track your parcel. Scan it!",
      "howHard": "You could track it",
-     "sound": "Scanner beep"
+     "sound": "Scanner beep",
+     "action": "Scan the barcode",
+     "result": "almost",
+     "verdict": "You can see where it is! But it's stuck in a busy warehouse."
     },
     {
      "title": "Online orders",
      "year": "2000s",
      "picture": "A delivery van at a door",
      "mood": "think",
-     "line": "Then people ordered online, and parcels came to the door. Warehouses got very busy!",
+     "line": "Order online, and a warehouse packs it for you.",
      "howHard": "A few days",
-     "sound": "Doorbell"
+     "sound": "Doorbell",
+     "action": "Place the order",
+     "result": "almost",
+     "verdict": "Ordered! But millions of parcels are going out today."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "Warehouse robots carrying shelves",
      "mood": "love",
-     "line": "Now robots carry shelves to packers, AI plans the fastest delivery route, and in some places drones fly small parcels!",
+     "line": "AI plans the best route for every van, so parcels don't get stuck.",
      "howHard": "Next day · tracked live",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Plan the routes",
+     "result": "yes",
+     "verdict": "It arrives in 2 days, with your note!",
+     "choice": {
+      "prompt": "Add a note to the gift?",
+      "options": [
+       "Happy birthday, best friend!",
+       "Open me first!"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -1101,13 +1339,15 @@
       "Its colour"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your best friend's birthday gift must reach her across the country in 2 days. Can it?",
+   "goal": "Gift in 2 days"
   },
   {
    "number": 11,
    "book": 3,
    "title": "Shopping and paying",
-   "question": "How did people get the things they needed?",
+   "question": "Can you buy mangoes for everyone at the market?",
    "then": "Searching for someone to swap with",
    "now": "Pay with a phone in 2 seconds",
    "museumObject": "An old coin",
@@ -1117,45 +1357,67 @@
      "year": "Long ago",
      "picture": "A village market with grain and pots (painting)",
      "mood": "think",
-     "line": "Long ago there was no money. If you had rice and wanted a pot, you had to find someone with a pot who wanted rice!",
+     "line": "Long ago, people swapped things. Offer your pencil for mangoes!",
      "howHard": "Could take days · find the right person",
-     "sound": "Market chatter"
+     "sound": "Market chatter",
+     "action": "Offer a swap",
+     "result": "no",
+     "verdict": "The mango seller doesn't need a pencil!"
     },
     {
      "title": "Coins",
      "year": "About 2,600 years ago",
      "picture": "Old punch-marked coins from India",
      "mood": "wow",
-     "line": "Then people made coins. Now anyone could buy anything! In India, early coins were stamped with little pictures.",
+     "line": "Coins! Everyone agrees what they're worth.",
      "howHard": "Count coins by hand",
-     "sound": "Coins jingling"
+     "sound": "Coins jingling",
+     "action": "Pay with coins",
+     "result": "almost",
+     "verdict": "It works! But counting the change takes ages."
     },
     {
      "title": "Cash registers",
      "year": "1879",
      "picture": "An old brass cash register",
      "mood": "happy",
-     "line": "Then shops got cash registers. They added up prices and kept money safe. Ka-ching!",
+     "line": "A cash register adds up the price and keeps the money safe.",
      "howHard": "Shopkeeper types every price",
-     "sound": "Ka-ching!"
+     "sound": "Ka-ching!",
+     "action": "Ring it up",
+     "result": "almost",
+     "verdict": "The right price! But the queue is so long."
     },
     {
      "title": "Barcodes and cards",
      "year": "1974",
      "picture": "A barcode scanner at a shop counter",
      "mood": "excited",
-     "line": "Then barcodes came. Beep! The scanner reads the price by itself. And people could pay with a card.",
+     "line": "Beep! A barcode tells the price, and a card pays.",
      "howHard": "A few minutes in line",
-     "sound": "Scanner beep"
+     "sound": "Scanner beep",
+     "action": "Scan and pay",
+     "result": "almost",
+     "verdict": "Fast! But the mango seller has no barcodes."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "Paying by phone with a QR code",
      "mood": "love",
-     "line": "Now you pay with a phone in two seconds. AI watches for strange payments and blocks them by itself, and reminds you what you usually buy!",
+     "line": "AI on the seller's phone counts the mangoes in a photo and adds up the price. AI also spots tricks, to keep payments safe.",
      "howHard": "2 seconds · safer money",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Snap the mangoes",
+     "result": "yes",
+     "verdict": "Paid in a second, at the right price. A mango for everyone!",
+     "choice": {
+      "prompt": "How many mangoes for your family?",
+      "options": [
+       "6 mangoes",
+       "8 mangoes"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -1211,13 +1473,15 @@
      "prompt": "Match the sound",
      "answer": "barcode ↔ beep · cash register ↔ ka-ching · coins ↔ jingle"
     }
-   ]
+   ],
+   "mission": "{Name}, you're at the busy market with your pocket money. Can you buy mangoes for the whole family, at the right price?",
+   "goal": "Mangoes for everyone"
   },
   {
    "number": 12,
    "book": 3,
    "title": "Cleaning the house",
-   "question": "How did people wash clothes and clean floors?",
+   "question": "Can you clean the house before the guests arrive?",
    "then": "A whole day at the river",
    "now": "Press one button, the robot does the floor",
    "museumObject": "A washboard",
@@ -1227,45 +1491,67 @@
      "year": "Long ago",
      "picture": "Washing clothes at a river ghat (old photo)",
      "mood": "think",
-     "line": "Long ago, people carried clothes to the river, beat them on stones and dried them in the sun. Floors were swept with a broom.",
+     "line": "Long ago, everything was scrubbed by hand. Scrub, scrub!",
      "howHard": "A whole day · tired arms",
-     "sound": "River splash"
+     "sound": "River splash",
+     "action": "Scrub",
+     "result": "no",
+     "verdict": "Hours of work. The guests are here already!"
     },
     {
      "title": "Washboards and hand machines",
      "year": "1800s",
      "picture": "A washboard and a hand-cranked washer",
      "mood": "happy",
-     "line": "Then washboards and hand-turned machines helped scrub. Still hard work!",
+     "line": "Washboards and machines with a handle to turn!",
      "howHard": "Hours of turning a handle",
-     "sound": "Squeaky handle"
+     "sound": "Squeaky handle",
+     "action": "Turn the handle",
+     "result": "no",
+     "verdict": "Still slow, and your arms are tired."
     },
     {
      "title": "The vacuum cleaner",
      "year": "1901",
      "picture": "An early horse-drawn vacuum cleaner (old photo)",
      "mood": "wow",
-     "line": "In 1901, Hubert Booth built a giant vacuum cleaner. It was so big that horses pulled it to houses!",
+     "line": "The vacuum cleaner sucks up dust!",
      "howHard": "One big machine for a whole street",
-     "sound": "Loud roar"
+     "sound": "Loud roar",
+     "action": "Switch it on",
+     "result": "almost",
+     "verdict": "Dust gone! But someone must push it everywhere."
     },
     {
      "title": "Electric washing machines",
      "year": "1900s",
      "picture": "A washing machine in a home",
      "mood": "excited",
-     "line": "Then electric washing machines came home. Put clothes in, and the machine spins them clean.",
+     "line": "Electric washing machines wash clothes by themselves.",
      "howHard": "An hour · press start",
-     "sound": "Washing machine whirr"
+     "sound": "Washing machine whirr",
+     "action": "Start the wash",
+     "result": "almost",
+     "verdict": "Clothes done! But the floors are still messy."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A robot vacuum cleaner on a floor",
      "mood": "love",
-     "line": "Now robot cleaners make a map of your home and clean by themselves. They steer around socks and toys! Smart washers choose the right water and time.",
+     "line": "A robot vacuum with AI maps every room, and goes around toys and socks.",
      "howHard": "Automatic · while you play",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Map the house",
+     "result": "yes",
+     "verdict": "Clean in time, and you chose where to start!",
+     "choice": {
+      "prompt": "Which room first?",
+      "options": [
+       "The living room",
+       "My room"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -1321,13 +1607,15 @@
       "Someone pushes it"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, guests arrive in one hour, and the house is messy! Can you get it clean in time?",
+   "goal": "Guests in 1 hour"
   },
   {
    "number": 13,
    "book": 3,
    "title": "Cooking and keeping food fresh",
-   "question": "How did people cook food and keep it from going bad?",
+   "question": "Can the party food stay fresh in the summer heat?",
    "then": "Food spoiled in a day",
    "now": "Fresh for days, and nothing wasted",
    "museumObject": "A clay water pot",
@@ -1337,45 +1625,67 @@
      "year": "Long ago",
      "picture": "Cooking on a wood fire in clay pots",
      "mood": "happy",
-     "line": "Long ago, people cooked on wood fires. Clay pots kept water cool, and food was dried in the sun or pickled with salt.",
+     "line": "Long ago, clay pots kept water cool. Fill the pot!",
      "howHard": "Cook every day · food spoils fast",
-     "sound": "Crackling fire"
+     "sound": "Crackling fire",
+     "action": "Fill the pot",
+     "result": "no",
+     "verdict": "Cool water, but the milk goes sour in a day."
     },
     {
      "title": "Ice boxes",
      "year": "1800s",
      "picture": "An old wooden ice box",
      "mood": "wow",
-     "line": "Then people kept food in ice boxes. A man delivered big blocks of ice to the house!",
+     "line": "Ice boxes! Big blocks of ice kept food cold.",
      "howHard": "Ice melts in a day or two",
-     "sound": "Ice block thud"
+     "sound": "Ice block thud",
+     "action": "Add the ice",
+     "result": "almost",
+     "verdict": "Cold! But the ice melts."
     },
     {
      "title": "Refrigerators",
      "year": "Early 1900s",
      "picture": "An old refrigerator",
      "mood": "excited",
-     "line": "Then electric refrigerators kept food cold all the time. Milk stayed fresh for days!",
+     "line": "The refrigerator keeps food cold all the time.",
      "howHard": "Fresh for days",
-     "sound": "Fridge hum"
+     "sound": "Fridge hum",
+     "action": "Open the fridge",
+     "result": "almost",
+     "verdict": "Fresh! But you forget what's at the back."
     },
     {
      "title": "Microwave ovens",
      "year": "1947",
      "picture": "An early microwave oven",
      "mood": "think",
-     "line": "Then microwave ovens heated food in minutes. Ding!",
+     "line": "The microwave heats food in minutes.",
      "howHard": "Minutes to heat",
-     "sound": "Microwave ding"
+     "sound": "Microwave ding",
+     "action": "Heat it up",
+     "result": "no",
+     "verdict": "Hot, fast! But heating doesn't keep food fresh."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A phone suggesting a recipe from foods in the fridge",
      "mood": "love",
-     "line": "Now AI can suggest a recipe from what's in your kitchen, smart ovens can recognise the food and cook it just right, and shops use AI to waste less food.",
+     "line": "A smart fridge camera sees what's inside. AI reminds you before food goes bad, and suggests what to make.",
      "howHard": "Smart cooking · less waste",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Look inside",
+     "result": "yes",
+     "verdict": "Nothing wasted, and everything is fresh for the party!",
+     "choice": {
+      "prompt": "AI suggests two ideas. What shall we make?",
+      "options": [
+       "Mango milkshake",
+       "Mango ice lollies"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -1431,13 +1741,15 @@
       "It orders more food"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, it's a hot summer, and the milk and mangoes are for a party in 3 days. Can they stay fresh?",
+   "goal": "Fresh for 3 days"
   },
   {
    "number": 14,
    "book": 3,
    "title": "Light and power at home",
-   "question": "How did people light their homes at night?",
+   "question": "Can you finish your drawing tonight, without wasting power?",
    "then": "A flickering oil lamp",
    "now": "Lights that switch off by themselves to save power",
    "museumObject": "An oil lamp (vilakku)",
@@ -1447,45 +1759,67 @@
      "year": "Long ago",
      "picture": "A brass oil lamp (vilakku) glowing",
      "mood": "happy",
-     "line": "Long ago, homes were lit by fire and oil lamps. After dark, it was hard to read or work.",
+     "line": "Long ago, people used fire and oil lamps. Light one!",
      "howHard": "Dim light · smoke",
-     "sound": "Crackle"
+     "sound": "Crackle",
+     "action": "Light the lamp",
+     "result": "no",
+     "verdict": "Too dim and smoky to draw."
     },
     {
      "title": "The light bulb",
      "year": "1879",
      "picture": "Edison's early light bulb",
      "mood": "wow",
-     "line": "Then Thomas Edison made a light bulb that glowed for many hours. Bright light at the press of a switch!",
+     "line": "In 1879 Edison made a light bulb that lasted a long time!",
      "howHard": "Bright · needs wires",
-     "sound": "Click"
+     "sound": "Click",
+     "action": "Flip the switch",
+     "result": "no",
+     "verdict": "Bright! But no power lines reach homes yet."
     },
     {
      "title": "Power stations",
      "year": "1882",
      "picture": "An early power station (old photo)",
      "mood": "excited",
-     "line": "Then power stations sent electricity along wires to whole streets. Fans and radios came home too!",
+     "line": "Power stations send electricity to homes through wires.",
      "howHard": "Power for whole towns",
-     "sound": "Electric hum"
+     "sound": "Electric hum",
+     "action": "Switch on",
+     "result": "almost",
+     "verdict": "Light! But burning coal makes smoke."
     },
     {
      "title": "Solar panels",
      "year": "1954",
      "picture": "Solar panels on a roof",
      "mood": "think",
-     "line": "Then scientists made solar panels that turn sunlight into electricity. Clean power from the Sun!",
+     "line": "Solar panels make power from sunshine.",
      "howHard": "Only when the Sun shines",
-     "sound": "Birds and sunshine"
+     "sound": "Birds and sunshine",
+     "action": "Catch the sun",
+     "result": "almost",
+     "verdict": "Clean power! But the sun has set."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A smart home app and a city at night",
      "mood": "love",
-     "line": "Now AI helps power companies guess how much electricity people will need, and mix sun and wind power just right. Smart homes switch off lights and fans when nobody is in the room.",
+     "line": "AI saves the day's sunshine in a battery, and turns off lights in empty rooms.",
      "howHard": "Less waste · cleaner power",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Save the power",
+     "result": "yes",
+     "verdict": "Drawing finished, and no power wasted!",
+     "choice": {
+      "prompt": "Where should the light go?",
+      "options": [
+       "Bright on my desk",
+       "Soft, for the whole room"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -1541,13 +1875,15 @@
       "Moonlight"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, you have a big drawing to finish tonight, but it's getting dark. Can you get good light, without wasting power?",
+   "goal": "Finish tonight"
   },
   {
    "number": 15,
    "book": 3,
    "title": "Keeping safe in emergencies",
-   "question": "How did people get help when there was a fire or a flood?",
+   "question": "Can everyone be warned before the storm?",
    "then": "Shouting for help",
    "now": "A warning on your phone before the flood",
    "museumObject": "A fire bell",
@@ -1557,45 +1893,67 @@
      "year": "Long ago",
      "picture": "People passing buckets of water (old print)",
      "mood": "think",
-     "line": "Long ago, when a house caught fire, neighbours made a line and passed buckets of water hand to hand.",
+     "line": "Long ago, people shouted warnings and passed buckets to fight fires.",
      "howHard": "Slow · everyone helps",
-     "sound": "Shouts and splashes"
+     "sound": "Shouts and splashes",
+     "action": "Shout the warning",
+     "result": "no",
+     "verdict": "Only the next street hears you."
     },
     {
      "title": "Fire engines",
      "year": "1800s",
      "picture": "A horse-drawn steam fire engine",
      "mood": "wow",
-     "line": "Then horse-drawn fire engines pumped water with steam. Clang clang, out of the way!",
+     "line": "Fire engines rush to help!",
      "howHard": "Horses must be ready",
-     "sound": "Fire bell clang"
+     "sound": "Fire bell clang",
+     "action": "Ring the bell",
+     "result": "no",
+     "verdict": "They help after the trouble, not before."
     },
     {
      "title": "Emergency phone numbers",
      "year": "1937",
      "picture": "An old telephone with a dial",
      "mood": "excited",
-     "line": "In 1937 London started 999, the first emergency phone number. Call, and help comes fast! In India today, it's 112.",
+     "line": "In 1937 London started 999, the first emergency phone number.",
      "howHard": "Minutes for help",
-     "sound": "Phone dial"
+     "sound": "Phone dial",
+     "action": "Call for help",
+     "result": "almost",
+     "verdict": "Help comes! But nobody knew the storm was coming."
     },
     {
      "title": "Weather warnings",
      "year": "1960s",
      "picture": "A weather radar screen",
      "mood": "happy",
-     "line": "Then radar and satellites spotted big storms coming, so people could get ready.",
+     "line": "Weather satellites watch storms from space.",
      "howHard": "Warnings, hours ahead",
-     "sound": "Radar sweep"
+     "sound": "Radar sweep",
+     "action": "Watch the storm",
+     "result": "almost",
+     "verdict": "We can see it coming! But not exactly where it will hit."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A phone showing a flood alert map",
      "mood": "love",
-     "line": "Now AI can predict where a river will flood and send warnings to phones days ahead. Cameras with AI spot forest fire smoke early!",
+     "line": "AI studies the storm and warns each street on people's phones, in each family's own language.",
      "howHard": "Warning before danger",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Send the warnings",
+     "result": "yes",
+     "verdict": "Both are smart! Everyone is safe and ready.",
+     "choice": {
+      "prompt": "What should your family do?",
+      "options": [
+       "Stay inside, away from windows",
+       "Charge the torches and phones"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -1651,13 +2009,15 @@
       "Build a dam"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, a big storm is coming to your town tonight. Can everyone be warned in time?",
+   "goal": "Warn everyone"
   },
   {
    "number": 16,
    "book": 4,
    "title": "Making things",
-   "question": "How were clothes, toys and cars made?",
+   "question": "Can you make 100 toy cars for the school fair?",
    "then": "One thing at a time, by hand",
    "now": "Thousands, checked perfectly by cameras",
    "museumObject": "A punched loom card",
@@ -1667,45 +2027,67 @@
      "year": "Long ago",
      "picture": "A weaver at a handloom (old photo)",
      "mood": "happy",
-     "line": "Long ago, everything was made by hand: cloth on handlooms, pots on wheels, tools by blacksmiths.",
+     "line": "Long ago, everything was made by hand. Carve a car!",
      "howHard": "Days for one thing",
-     "sound": "Loom clack"
+     "sound": "Loom clack",
+     "action": "Carve a car",
+     "result": "no",
+     "verdict": "One car a day. Far too slow!"
     },
     {
      "title": "Machines and factories",
      "year": "1800s",
      "picture": "A factory with steam machines (old print)",
      "mood": "wow",
-     "line": "Then steam machines in factories made cloth fast. A loom could even follow patterns on punched cards!",
+     "line": "Machines in factories cut the parts fast.",
      "howHard": "Many things a day",
-     "sound": "Steam hiss"
+     "sound": "Steam hiss",
+     "action": "Start the machine",
+     "result": "almost",
+     "verdict": "Faster! But each car is still put together by hand."
     },
     {
      "title": "Assembly lines",
      "year": "1913",
      "picture": "A car assembly line (old photo)",
      "mood": "excited",
-     "line": "Then moving lines carried things from worker to worker. Each person did one job, again and again.",
+     "line": "In 1913 Henry Ford's moving assembly line passed each car along.",
      "howHard": "Much faster · tiring jobs",
-     "sound": "Conveyor rumble"
+     "sound": "Conveyor rumble",
+     "action": "Start the line",
+     "result": "almost",
+     "verdict": "Lots of cars! But some have broken wheels."
     },
     {
      "title": "Robot arms",
      "year": "1961",
      "picture": "A robot arm in a factory",
      "mood": "think",
-     "line": "Then robot arms did the heavy, hot and dangerous jobs, like lifting metal and welding.",
+     "line": "Robot arms paint and fit parts, again and again.",
      "howHard": "Strong · same move every time",
-     "sound": "Robot whirr"
+     "sound": "Robot whirr",
+     "action": "Switch on the robot",
+     "result": "almost",
+     "verdict": "Neat and quick! But nobody spots the cracked ones."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A camera checking parts on a factory line",
      "mood": "love",
-     "line": "Now AI cameras check every part and spot tiny faults people might miss. Robots with AI can see and grab different things, and machines warn before they break!",
+     "line": "AI cameras check every car and catch broken parts before they're packed.",
      "howHard": "Fast · near-perfect",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Check for faults",
+     "result": "yes",
+     "verdict": "100 cars, none broken, in your colour!",
+     "choice": {
+      "prompt": "Pick the colour for your class's cars",
+      "options": [
+       "Sunny yellow",
+       "Rocket red"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -1761,13 +2143,15 @@
       "Deciding what to build"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your school needs 100 toy cars for the fair on Saturday. Can you make them in time?",
+   "goal": "100 cars by Saturday"
   },
   {
    "number": 17,
    "book": 4,
    "title": "Growing food",
-   "question": "How did farmers grow enough food for everyone?",
+   "question": "Can Uncle's thirsty tomato plants be saved?",
    "then": "Bullocks and rain-guessing",
    "now": "Drones and AI find exactly which plant needs help",
    "museumObject": "A wooden plough",
@@ -1777,45 +2161,67 @@
      "year": "Long ago",
      "picture": "A farmer ploughing with bullocks",
      "mood": "happy",
-     "line": "Long ago, farmers ploughed with bullocks and watched the sky to guess the rain.",
+     "line": "Long ago, farmers carried water with buckets and bullocks.",
      "howHard": "Weeks of ploughing",
-     "sound": "Bullock bells"
+     "sound": "Bullock bells",
+     "action": "Carry the water",
+     "result": "no",
+     "verdict": "Too many plants, too little water."
     },
     {
      "title": "Tractors",
      "year": "1892",
      "picture": "have:tractor",
      "mood": "wow",
-     "line": "Then tractors with engines ploughed big fields fast.",
+     "line": "Tractors plough big fields fast!",
      "howHard": "Days, not weeks",
-     "sound": "Tractor engine"
+     "sound": "Tractor engine",
+     "action": "Drive the tractor",
+     "result": "no",
+     "verdict": "Fast ploughing. But the plants still need water."
     },
     {
      "title": "Better seeds and water",
      "year": "1960s",
      "picture": "Green rice fields with water channels",
      "mood": "excited",
-     "line": "Then scientists made better seeds, and pumps brought water. India grew much more food! This was called the Green Revolution.",
+     "line": "Canals and better seeds brought more water and food.",
      "howHard": "Much more food",
-     "sound": "Water pump gurgle"
+     "sound": "Water pump gurgle",
+     "action": "Open the canal",
+     "result": "almost",
+     "verdict": "Water! But some plants get too much, and some too little."
     },
     {
      "title": "Weather on phones",
      "year": "2000s",
      "picture": "A farmer reading a phone message",
      "mood": "think",
-     "line": "Then farmers got weather and price messages on mobile phones.",
+     "line": "Farmers get the weather on their phones.",
      "howHard": "Better plans",
-     "sound": "Message ping"
+     "sound": "Message ping",
+     "action": "Check the weather",
+     "result": "almost",
+     "verdict": "No rain for a week. Now what?"
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A drone flying over a field",
      "mood": "love",
-     "line": "Now drones and AI spot thirsty or sick plants. A farmer can photograph a leaf, and AI suggests what's wrong. Water goes only where it's needed!",
+     "line": "AI looks at photos of each plant and shows which ones are thirsty, and which leaves are sick.",
      "howHard": "Less water · more food",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Scan the plants",
+     "result": "yes",
+     "verdict": "Every drop goes where it's needed. The tomatoes turn red!",
+     "choice": {
+      "prompt": "Uncle asks you: what first?",
+      "options": [
+       "Water the thirstiest plants",
+       "Cover the soil to keep it damp"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -1871,13 +2277,15 @@
       "The AI"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, it hasn't rained for weeks, and your uncle's tomato plants are thirsty. Can we save them?",
+   "goal": "Save the tomatoes"
   },
   {
    "number": 18,
    "book": 4,
    "title": "Taking pictures",
-   "question": "How did people make pictures of the world?",
+   "question": "Can you catch your sister's first cartwheel?",
    "then": "Hours to paint one picture",
    "now": "A perfect photo in a blink",
    "museumObject": "An old film camera",
@@ -1887,45 +2295,67 @@
      "year": "Long ago",
      "picture": "A royal painting (Tanjore style)",
      "mood": "happy",
-     "line": "Long ago, to remember a face or a place, an artist painted it. It took days!",
+     "line": "Long ago, a painter painted the moment by hand.",
      "howHard": "Days · one painter",
-     "sound": "Brush strokes"
+     "sound": "Brush strokes",
+     "action": "Start painting",
+     "result": "no",
+     "verdict": "Days to paint, and she can't hold still!"
     },
     {
      "title": "The first photo",
      "year": "About 1826",
      "picture": "Niépce's view from a window (oldest photo)",
      "mood": "wow",
-     "line": "Then Nicéphore Niépce made the first photo that lasted. The camera had to stay still for hours!",
+     "line": "Around 1826 the first photo was taken. It took hours!",
      "howHard": "Hours · one blurry picture",
-     "sound": "Slow tick tock"
+     "sound": "Slow tick tock",
+     "action": "Open the camera",
+     "result": "no",
+     "verdict": "Hours! She'd be just a blur."
     },
     {
      "title": "Film cameras",
      "year": "1888",
      "picture": "An early Kodak box camera",
      "mood": "excited",
-     "line": "Then small film cameras let anyone take photos. Click! But you waited days for the film to be printed.",
+     "line": "Film cameras: click! Then wait for the photos to be printed.",
      "howHard": "Days to see it",
-     "sound": "Shutter click"
+     "sound": "Shutter click",
+     "action": "Click",
+     "result": "almost",
+     "verdict": "Got it! But it's blurry, and you wait days to see."
     },
     {
      "title": "Digital cameras",
      "year": "1975",
      "picture": "An early digital camera",
      "mood": "think",
-     "line": "Then digital cameras saved pictures as numbers. The first one took 23 seconds to save one photo!",
+     "line": "Digital cameras show the photo at once.",
      "howHard": "See it right away",
-     "sound": "Beep"
+     "sound": "Beep",
+     "action": "Snap it",
+     "result": "almost",
+     "verdict": "You see it now! But her eyes are closed."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A phone taking a clear photo at night",
      "mood": "love",
-     "line": "Now AI in phones makes night photos bright, keeps faces sharp, and can find all your beach photos in a second. AI can even make pictures from words, and they should be labelled as AI-made.",
+     "line": "The AI in a phone camera takes many shots in a burst, and finds the sharpest one.",
      "howHard": "A blink · great photos",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Take a burst",
+     "result": "yes",
+     "verdict": "Sharp and happy, and you picked it. Grandma loves it!",
+     "choice": {
+      "prompt": "Which photo for Grandma?",
+      "options": [
+       "Upside down, mid-cartwheel!",
+       "The big smile at the end"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -1985,13 +2415,15 @@
       "Nothing at all"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your little sister just did her first cartwheel! Can you catch the moment for Grandma?",
+   "goal": "Catch the cartwheel"
   },
   {
    "number": 19,
    "book": 4,
    "title": "Making music",
-   "question": "How did people listen to music, and how does AI help make it?",
+   "question": "Can every family hear your class song tonight?",
    "then": "Only when musicians played",
    "now": "Any song, anytime, and you can make your own",
    "museumObject": "A phonograph",
@@ -2001,45 +2433,67 @@
      "year": "Long ago",
      "picture": "Musicians with veena and mridangam (painting)",
      "mood": "happy",
-     "line": "Long ago, you heard music only when musicians played it in front of you.",
+     "line": "Long ago, music was only live. Sing it!",
      "howHard": "Only live · no replay",
-     "sound": "Veena notes"
+     "sound": "Veena notes",
+     "action": "Sing",
+     "result": "no",
+     "verdict": "Only the people in the room can hear."
     },
     {
      "title": "Recorded sound",
      "year": "1877",
      "picture": "have:phonograph",
      "mood": "wow",
-     "line": "Then Thomas Edison recorded his voice on a phonograph: “Mary had a little lamb.” Sound could be saved!",
+     "line": "In 1877 Edison's phonograph recorded sound for the first time!",
      "howHard": "Replay any time",
-     "sound": "Scratchy record"
+     "sound": "Scratchy record",
+     "action": "Record it",
+     "result": "almost",
+     "verdict": "Recorded! But on one cylinder, for one home."
     },
     {
      "title": "Radio",
      "year": "1920s",
      "picture": "An old radio set",
      "mood": "excited",
-     "line": "Then radio sent music through the air to homes all over the country.",
+     "line": "Radio sends music through the air.",
      "howHard": "Listen at home",
-     "sound": "Radio tuning"
+     "sound": "Radio tuning",
+     "action": "Tune in",
+     "result": "no",
+     "verdict": "Only big radio stations can play songs."
     },
     {
      "title": "Music on phones",
      "year": "2000s",
      "picture": "Earphones and a phone with songs",
      "mood": "think",
-     "line": "Then songs went into phones. Thousands of songs in your pocket!",
+     "line": "Music on phones! Share it with everyone.",
      "howHard": "Any song · anywhere",
-     "sound": "Song playing"
+     "sound": "Song playing",
+     "action": "Share the song",
+     "result": "almost",
+     "verdict": "Shared! But a noisy fan spoiled the recording."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A child making a beat on a tablet",
      "mood": "love",
-     "line": "Now AI can suggest songs you might like, separate the singing from the drums, and help anyone make a beat or a tune. Musicians use AI as a helper.",
+     "line": "AI can clean the sound: it takes away the fan noise and keeps every voice.",
      "howHard": "Anyone can create",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Clean the sound",
+     "result": "yes",
+     "verdict": "Every family hears your class sing tonight!",
+     "choice": {
+      "prompt": "Add something at the end?",
+      "options": [
+       "Claps and cheers",
+       "A drum roll"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -2095,13 +2549,15 @@
       "The speakers"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your class made a song for school day. Can every family hear it tonight?",
+   "goal": "Share the song tonight"
   },
   {
    "number": 20,
    "book": 4,
    "title": "Counting money at work",
-   "question": "How did shops and offices add up big numbers?",
+   "question": "Did your lemonade stall make money?",
    "then": "Hours of adding by hand",
    "now": "Seconds, with mistakes caught for you",
    "museumObject": "An abacus",
@@ -2111,45 +2567,67 @@
      "year": "Long ago",
      "picture": "have:abacus",
      "mood": "happy",
-     "line": "Long ago, people counted on fingers, pebbles and the abacus. Slide the beads!",
+     "line": "Long ago, people counted on their fingers and the abacus. Slide the beads!",
      "howHard": "Slow · easy to slip",
-     "sound": "Beads clicking"
+     "sound": "Beads clicking",
+     "action": "Slide the beads",
+     "result": "almost",
+     "verdict": "Right! But 200 cups is a lot of beads."
     },
     {
      "title": "Account books",
      "year": "1800s",
      "picture": "An old account book with handwriting",
      "mood": "think",
-     "line": "Then clerks wrote every number in big account books and added them by hand.",
+     "line": "Write every sale in an account book.",
      "howHard": "Hours of adding",
-     "sound": "Pen scratch"
+     "sound": "Pen scratch",
+     "action": "Write it down",
+     "result": "no",
+     "verdict": "Pages and pages. The bell rings!"
     },
     {
      "title": "Calculators",
      "year": "1642 and 1970s",
      "picture": "An old mechanical calculator; a pocket calculator",
      "mood": "wow",
-     "line": "Long ago, 19-year-old Blaise Pascal built an adding machine. Later, pocket calculators did sums in a second!",
+     "line": "Calculators add up in a blink.",
      "howHard": "Seconds per sum",
-     "sound": "Calculator beeps"
+     "sound": "Calculator beeps",
+     "action": "Add it up",
+     "result": "almost",
+     "verdict": "Fast! But you typed one number wrong."
     },
     {
      "title": "Spreadsheets",
      "year": "1979",
      "picture": "A computer spreadsheet",
      "mood": "excited",
-     "line": "Then computer spreadsheets added whole tables at once. Change one number and everything updates!",
+     "line": "A spreadsheet adds up the columns by itself.",
      "howHard": "Whole tables at once",
-     "sound": "Keyboard clicks"
+     "sound": "Keyboard clicks",
+     "action": "Fill the sheet",
+     "result": "almost",
+     "verdict": "Done! But which drink sold best? Hard to see."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A phone showing a spending chart",
      "mood": "love",
-     "line": "Now AI reads bills by itself, finds mistakes, warns about cheating, and answers questions like “How much did we spend on food?”",
+     "line": "AI reads the sheet and spots the pattern: mint lemonade sold best on hot days!",
      "howHard": "Seconds · mistakes caught",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Find the pattern",
+     "result": "yes",
+     "verdict": "You made money, and you chose the plan!",
+     "choice": {
+      "prompt": "What will you sell next week?",
+      "options": [
+       "More mint lemonade",
+       "Try a mango drink"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -2205,13 +2683,15 @@
       "Spelling mistakes in stories"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your class ran a lemonade stall. Did you make money, or lose it? Find out before the bell!",
+   "goal": "Before the bell"
   },
   {
    "number": 21,
    "book": 5,
    "title": "Visiting the doctor",
-   "question": "How did doctors find out what was wrong inside you?",
+   "question": "Can the doctor find out why Grandpa is coughing?",
    "then": "Guessing from the outside",
    "now": "Seeing inside, with AI spotting tiny signs",
    "museumObject": "An old wooden stethoscope",
@@ -2221,45 +2701,67 @@
      "year": "Long ago",
      "picture": "A healer checking a pulse (old painting)",
      "mood": "think",
-     "line": "Long ago, healers felt your pulse, looked at your tongue and listened carefully. They couldn't see inside!",
+     "line": "Long ago, doctors could only look and listen.",
      "howHard": "Only from the outside",
-     "sound": "Quiet room"
+     "sound": "Quiet room",
+     "action": "Look closely",
+     "result": "no",
+     "verdict": "It's hard to tell what's inside."
     },
     {
      "title": "The stethoscope",
      "year": "1816",
      "picture": "An early wooden stethoscope",
      "mood": "wow",
-     "line": "In 1816, Dr René Laennec rolled up paper to listen to a heartbeat. That became the stethoscope!",
+     "line": "In 1816 Laennec made the stethoscope, to hear the lungs.",
      "howHard": "Hear the heart · lub-dub",
-     "sound": "Heartbeat lub-dub"
+     "sound": "Heartbeat lub-dub",
+     "action": "Listen",
+     "result": "almost",
+     "verdict": "A crackle in the lungs! But where?"
     },
     {
      "title": "X-rays",
      "year": "1895",
      "picture": "The first X-ray of a hand (old photo)",
      "mood": "excited",
-     "line": "Then Wilhelm Röntgen found X-rays. Doctors could see bones inside the body!",
+     "line": "X-rays can see inside the body!",
      "howHard": "See bones",
-     "sound": "Machine buzz"
+     "sound": "Machine buzz",
+     "action": "Take an X-ray",
+     "result": "almost",
+     "verdict": "A picture of the lungs! But the spot is tiny."
     },
     {
      "title": "Scanners",
      "year": "1970s",
      "picture": "have:doctor",
      "mood": "happy",
-     "line": "Then computer scanners made detailed pictures of the whole body, slice by slice.",
+     "line": "Scanners take pictures of the body, slice by slice.",
      "howHard": "Detailed pictures · experts read them",
-     "sound": "Scanner hum"
+     "sound": "Scanner hum",
+     "action": "Scan",
+     "result": "almost",
+     "verdict": "So many pictures for the doctor to check!"
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "An eye scan on a screen with a doctor",
      "mood": "love",
-     "line": "Now AI can look at scans and point out tiny signs a busy doctor might miss. In India, AI helps check eye scans for diabetes damage early. The doctor always decides!",
+     "line": "AI helps the doctor look through the pictures and points to the spot to check. The doctor decides.",
      "howHard": "Early help · doctor decides",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Help the doctor look",
+     "result": "yes",
+     "verdict": "Both help! The doctor found it early, and Grandpa gets better.",
+     "choice": {
+      "prompt": "What can Grandpa do to get better?",
+      "options": [
+       "Take his medicine every day",
+       "Rest and drink warm water"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -2319,13 +2821,15 @@
       "The scanner"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, Grandpa has a cough that won't go away. Can the doctor find out why, quickly?",
+   "goal": "Help Grandpa"
   },
   {
    "number": 22,
    "book": 5,
    "title": "Discovering medicines",
-   "question": "How do scientists find new medicines?",
+   "question": "Can scientists find a medicine in time?",
    "then": "Years of trying plant after plant",
    "now": "AI predicts the shapes of almost all proteins",
    "museumObject": "A glass medicine bottle",
@@ -2335,45 +2839,67 @@
      "year": "Long ago",
      "picture": "Neem and tulsi leaves (botanical drawing)",
      "mood": "happy",
-     "line": "Long ago, people learned which plants helped, like neem and tulsi. Willow bark eased pain!",
+     "line": "Long ago, healers tried plants, one by one.",
      "howHard": "Try and learn · many years",
-     "sound": "Leaves rustle"
+     "sound": "Leaves rustle",
+     "action": "Try a plant",
+     "result": "no",
+     "verdict": "Some help a little. It takes years to know."
     },
     {
      "title": "A lucky mould",
      "year": "1928",
      "picture": "A dish of penicillin mould (old photo)",
      "mood": "wow",
-     "line": "In 1928, Alexander Fleming saw mould killing germs on a dish. That became penicillin, a medicine that saved millions!",
+     "line": "In 1928 Alexander Fleming spotted a mould that killed germs: penicillin!",
      "howHard": "A lucky find",
-     "sound": "Glass clink"
+     "sound": "Glass clink",
+     "action": "Look closer",
+     "result": "almost",
+     "verdict": "A germ fighter! But it doesn't work on this new germ."
     },
     {
      "title": "Big labs",
      "year": "1950s",
      "picture": "A science lab with test tubes",
      "mood": "think",
-     "line": "Then big labs tested thousands of chemicals, one by one, to find new medicines.",
+     "line": "Big labs test thousands of chemicals.",
      "howHard": "10 years or more",
-     "sound": "Lab bubbles"
+     "sound": "Lab bubbles",
+     "action": "Run the tests",
+     "result": "almost",
+     "verdict": "Thousands tested. Millions more to try!"
     },
     {
      "title": "Computers help",
      "year": "1990s",
      "picture": "A 3D molecule on a computer screen",
      "mood": "excited",
-     "line": "Then computers showed molecules in 3D, so scientists could see how a medicine fits.",
+     "line": "Computers help sort the test results.",
      "howHard": "Faster tests",
-     "sound": "Computer hum"
+     "sound": "Computer hum",
+     "action": "Sort the results",
+     "result": "almost",
+     "verdict": "Faster! But still years of guessing."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A colourful 3D protein shape",
      "mood": "love",
-     "line": "Now AI predicts the 3D shapes of proteins, the tiny machines inside us. AlphaFold predicted shapes for over 200 million proteins! Its makers won a Nobel Prize in 2024.",
+     "line": "AI predicts the shapes of the germ's parts and suggests which medicines might fit, so scientists test the best ideas first.",
      "howHard": "Seconds, not years",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Predict the shapes",
+     "result": "yes",
+     "verdict": "Scientists test it carefully, and it works! Doctors check it's safe.",
+     "choice": {
+      "prompt": "Scientists ask you: test which first?",
+      "options": [
+       "The one AI ranks top",
+       "The one from a plant"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -2433,13 +2959,15 @@
       "Nobody needs to"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, a new germ is making children sick in a faraway town. Can scientists find a medicine, fast?",
+   "goal": "Find a medicine"
   },
   {
    "number": 23,
    "book": 5,
    "title": "Knowing the weather",
-   "question": "How do we know if it will rain tomorrow?",
+   "question": "Will it rain on your school picnic?",
    "then": "Looking at the clouds",
    "now": "Forecasts for days ahead, made in minutes",
    "museumObject": "An old barometer",
@@ -2449,45 +2977,67 @@
      "year": "Long ago",
      "picture": "Dark monsoon clouds over fields",
      "mood": "think",
-     "line": "Long ago, farmers and sailors watched clouds, wind and birds to guess the weather.",
+     "line": "Long ago, people watched the clouds and the birds.",
      "howHard": "A good guess for today",
-     "sound": "Thunder rumble"
+     "sound": "Thunder rumble",
+     "action": "Look at the sky",
+     "result": "no",
+     "verdict": "A good guess for today. Not for Saturday."
     },
     {
      "title": "Weather instruments",
      "year": "1600s",
      "picture": "An old barometer and thermometer",
      "mood": "wow",
-     "line": "Then scientists made thermometers and barometers to measure heat and air pressure. Numbers, not guesses!",
+     "line": "In the 1600s people made thermometers and barometers to measure the air.",
      "howHard": "Measure today",
-     "sound": "Glass tap"
+     "sound": "Glass tap",
+     "action": "Read the barometer",
+     "result": "almost",
+     "verdict": "The air pressure is falling: maybe rain! But when?"
     },
     {
      "title": "Weather offices",
      "year": "1875",
      "picture": "An old weather station",
      "mood": "happy",
-     "line": "In 1875, India started the India Meteorological Department to collect weather readings from many places.",
+     "line": "In 1875 India started its weather office.",
      "howHard": "Forecasts for a day",
-     "sound": "Telegraph clicks"
+     "sound": "Telegraph clicks",
+     "action": "Ask the weather office",
+     "result": "almost",
+     "verdict": "A forecast! But for the whole region, not your park."
     },
     {
      "title": "Weather satellites",
      "year": "1960",
      "picture": "A satellite photo of a cyclone (NASA)",
      "mood": "excited",
-     "line": "Then satellites photographed clouds from space! Supercomputers did huge sums to forecast the weather.",
+     "line": "Weather satellites watch the clouds from space.",
      "howHard": "Days ahead · hours of computing",
-     "sound": "Satellite beep"
+     "sound": "Satellite beep",
+     "action": "Watch from space",
+     "result": "almost",
+     "verdict": "Clouds are coming! But will they reach your town?"
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A phone weather app with a rain map",
      "mood": "love",
-     "line": "Now AI learns from many years of weather and can make a forecast for days ahead in minutes. It helps warn about cyclones and heavy rain early!",
+     "line": "AI learns from years of weather and today's satellite pictures, and forecasts rain hour by hour.",
      "howHard": "Minutes · days ahead",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Forecast Saturday",
+     "result": "yes",
+     "verdict": "A sunny picnic, and home before the rain!",
+     "choice": {
+      "prompt": "Rain at 3 o'clock. What's the plan?",
+      "options": [
+       "Picnic in the morning",
+       "Bring a big tent"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -2543,13 +3093,15 @@
       "The satellite"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, your school picnic is on Saturday. Will it rain? You must decide by Friday!",
+   "goal": "Decide by Friday"
   },
   {
    "number": 24,
    "book": 5,
    "title": "Protecting animals",
-   "question": "How do people count and protect tigers in the forest?",
+   "question": "Can we count the tigers without scaring them?",
    "then": "Following footprints for months",
    "now": "AI knows each tiger by its stripes",
    "museumObject": "A plaster tiger pawprint",
@@ -2559,45 +3111,67 @@
      "year": "Long ago",
      "picture": "A tiger pawprint (pugmark) in mud",
      "mood": "think",
-     "line": "Long ago, forest guards followed footprints called pugmarks to guess how many tigers there were. Hard to tell tigers apart!",
+     "line": "Long ago, rangers tracked pugmarks: tiger footprints!",
      "howHard": "Months · many guesses",
-     "sound": "Jungle birds"
+     "sound": "Jungle birds",
+     "action": "Find a pugmark",
+     "result": "almost",
+     "verdict": "Tiger tracks! But one tiger, or two?"
     },
     {
      "title": "Camera traps",
      "year": "1990s",
      "picture": "A camera trap tied to a tree",
      "mood": "wow",
-     "line": "Then cameras were tied to trees. When a tiger walks past, click! It takes a photo by itself.",
+     "line": "Camera traps take a photo when an animal walks past.",
      "howHard": "Thousands of photos",
-     "sound": "Camera click"
+     "sound": "Camera click",
+     "action": "Set the camera",
+     "result": "almost",
+     "verdict": "Photos! But thousands of them, and lots of just leaves."
     },
     {
      "title": "Radio collars",
      "year": "1990s",
      "picture": "A scientist with a radio antenna",
      "mood": "happy",
-     "line": "Then some animals wore collars that sent signals, so scientists could see where they walked.",
+     "line": "Radio collars show where an animal goes.",
      "howHard": "Follow a few animals",
-     "sound": "Radio beeps"
+     "sound": "Radio beeps",
+     "action": "Fit a collar",
+     "result": "no",
+     "verdict": "You'd have to catch the tiger first. That would scare her!"
     },
     {
      "title": "Millions of photos",
      "year": "2000s",
      "picture": "Many camera-trap photos of animals",
      "mood": "oops",
-     "line": "Soon there were millions of photos! Leaves, deer, people... Sorting them by hand took years.",
+     "line": "Now there are millions of photos to look through.",
      "howHard": "Too many to check",
-     "sound": "Paper pile"
+     "sound": "Paper pile",
+     "action": "Look through them",
+     "result": "no",
+     "verdict": "Years of looking!"
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A tiger photo with its stripe pattern matched",
      "mood": "love",
-     "line": "Now AI sorts the photos and helps match stripes. Every tiger's stripes are different, like a fingerprint! India's 2022 count found at least 3,167 tigers.",
+     "line": "AI sorts the photos in minutes, and tells tigers apart by their stripes, like fingerprints.",
      "howHard": "Faster count · better protection",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Sort the photos",
+     "result": "yes",
+     "verdict": "One mother and three cubs, safe and counted!",
+     "choice": {
+      "prompt": "What shall we name the mother tiger?",
+      "options": [
+       "Rani",
+       "Sundari"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -2657,13 +3231,15 @@
       "About 30,000"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, rangers think a mother tiger and her cubs live in the forest. Can we count them without scaring them?",
+   "goal": "Count the tigers"
   },
   {
    "number": 25,
    "book": 5,
    "title": "Exploring space",
-   "question": "How did people learn about the Moon, planets and stars?",
+   "question": "Can the rover find a safe path on the Moon?",
    "then": "Looking up with our eyes",
    "now": "Rovers that drive themselves on Mars",
    "museumObject": "A model of Chandrayaan-3",
@@ -2673,45 +3249,67 @@
      "year": "Long ago",
      "picture": "A starry sky over an old observatory (Jantar Mantar)",
      "mood": "wow",
-     "line": "Long ago, people watched the stars. In India, Aryabhata said the Moon shines with the Sun's light!",
+     "line": "Long ago, people looked up at the Moon and wondered.",
      "howHard": "Eyes only",
-     "sound": "Crickets at night"
+     "sound": "Crickets at night",
+     "action": "Look up",
+     "result": "no",
+     "verdict": "So far away! We can only wonder."
     },
     {
      "title": "Telescopes",
      "year": "1609",
      "picture": "An old telescope",
      "mood": "excited",
-     "line": "Then Galileo pointed a telescope at the sky and saw moons around Jupiter!",
+     "line": "In 1609 Galileo saw craters on the Moon with a telescope!",
      "howHard": "See far · from Earth",
-     "sound": "Lens click"
+     "sound": "Lens click",
+     "action": "Look through it",
+     "result": "almost",
+     "verdict": "Craters! But we can't go there."
     },
     {
      "title": "People on the Moon",
      "year": "1969",
      "picture": "Astronaut on the Moon (NASA)",
      "mood": "love",
-     "line": "In 1969, astronauts walked on the Moon! Computers helped guide the rocket.",
+     "line": "In 1969 astronauts landed on the Moon!",
      "howHard": "Brave astronauts · years of work",
-     "sound": "Rocket rumble"
+     "sound": "Rocket rumble",
+     "action": "Land",
+     "result": "almost",
+     "verdict": "We made it! But far from the dark south pole."
     },
     {
      "title": "India on the Moon",
      "year": "2023",
      "picture": "Chandrayaan-3 lander (ISRO)",
      "mood": "excited",
-     "line": "In 2023, India's Chandrayaan-3 landed near the Moon's south pole, the first ever to land there!",
+     "line": "In 2023 India's Chandrayaan-3 landed near the Moon's south pole!",
      "howHard": "Careful landing",
-     "sound": "Countdown 3, 2, 1"
+     "sound": "Countdown 3, 2, 1",
+     "action": "Land Vikram",
+     "result": "almost",
+     "verdict": "Landed! But the ground is full of rocks and craters."
     },
     {
      "title": "Now, with AI",
      "year": "Today",
      "picture": "A rover on Mars (NASA)",
      "mood": "love",
-     "line": "Mars is so far that a message takes minutes to arrive. So rovers use AI to pick a safe path and drive by themselves, and AI helps scientists search space pictures for new planets!",
+     "line": "AI helps the rover spot rocks and craters in its pictures, and plan a safe path.",
      "howHard": "Drives itself · far away",
-     "sound": "Sparkle chime"
+     "sound": "Sparkle chime",
+     "action": "Plan a path",
+     "result": "yes",
+     "verdict": "A safe path! The rover rolls off to explore.",
+     "choice": {
+      "prompt": "Where should the rover go?",
+      "options": [
+       "To the shiny crater edge",
+       "To the big flat rock"
+      ]
+     }
     }
    ],
    "benefits": [
@@ -2775,7 +3373,9 @@
       "On Mars"
      ]
     }
-   ]
+   ],
+   "mission": "{Name}, a rover has landed near the Moon's south pole! Can it find a safe path to explore?",
+   "goal": "A safe path on the Moon"
   }
  ]
 }

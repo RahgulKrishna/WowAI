@@ -241,6 +241,14 @@
      "art": [
       "drum",
       "crying_face"
+     ],
+     "comic": [
+      "c2_1a",
+      "c2_1b"
+     ],
+     "bang": [
+      "DOOM DOOM!",
+      "SIGH..."
      ]
     },
     {
@@ -256,6 +264,14 @@
      "art": [
       "telephone",
       "hourglass_not_done"
+     ],
+     "comic": [
+      "c2_2a",
+      "c2_2b"
+     ],
+     "bang": [
+      "HELLO?",
+      "TICK TOCK..."
      ]
     },
     {
@@ -271,6 +287,14 @@
      "art": [
       "mobile_phone",
       "grinning_face_with_big_eyes"
+     ],
+     "comic": [
+      "c2_3a",
+      "c2_3b"
+     ],
+     "bang": [
+      "HA HA!",
+      "BEEP!"
      ]
     },
     {
@@ -286,6 +310,14 @@
      "art": [
       "globe_showing_americas",
       "confused_face"
+     ],
+     "comic": [
+      "c2_4a",
+      "c2_4b"
+     ],
+     "bang": [
+      "HI THERE!",
+      "HUH?"
      ]
     },
     {
@@ -301,6 +333,14 @@
      "art": [
       "robot",
       "speech_balloon"
+     ],
+     "comic": [
+      "c2_5a",
+      "c2_5b"
+     ],
+     "bang": [
+      "WOW!",
+      "YAY!"
      ]
     }
    ],
@@ -357,7 +397,8 @@
       "It hangs up the call"
      ]
     }
-   ]
+   ],
+   "comicCover": "c2_0"
   },
   {
    "number": 3,

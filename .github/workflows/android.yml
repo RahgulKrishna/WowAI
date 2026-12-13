@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'global.json'
       - '.github/workflows/android.yml'
       - 'scripts/android/**'
   workflow_dispatch:
@@ -27,6 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # global.json keeps the build on .NET 10: the runner also has .NET 11, and without it the build picked 11 and
+      # tried to download all of 11's Android tools (2026-12-14, it timed out).
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x

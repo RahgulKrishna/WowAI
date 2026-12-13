@@ -1,9 +1,9 @@
 @page "/story/{Number:int}"
 @layout BareLayout
-@using System.Text.RegularExpressions
 @inject AppState State
 @inject Voice Speech
 @inject NavigationManager Nav
+@inject IJSRuntime JS
 @implements IAsyncDisposable
 
 @if (_story is null)
@@ -23,12 +23,11 @@
             <div class="start-photo">@if (_story.Cover is { } cover) { <img src="@Theme.Asset(cover)" alt="" class="old" /> }</div>
             <div class="start-text">
                 <span class="chip" style="background:@Theme.BookTint(_story.Book);color:@Theme.BookDeep(_story.Book);box-shadow:none;height:28px;font-size:12.5px">Story @_story.Number · @State.Catalog.BookTitle(_story.Book)</span>
-                @if (_story.Goal is { } goal) { <div class="goal" style="margin-top:12px"><Icon Name="flag" Size="15" /> Mission: @goal</div> }
                 <h1 style="font-size:32px;font-weight:900;line-height:1.08;margin-top:10px">@_story.Title</h1>
             </div>
             <div class="talk-row" style="position:relative;margin-top:16px">
-                <Sunny @ref="_sunny" Size="58" Mood="think" />
-                <div class="say">@Named(_story.Mission ?? _story.Question)</div>
+                <Sunny @ref="_sunny" Size="62" Mood="excited" />
+                <div class="say"><b class="hello">@Named(_greeting.Text)</b>@_story.Question</div>
             </div>
             @if (!little)
             {
@@ -42,7 +41,7 @@
             }
             <div class="foot" style="position:relative">
                 <button class="btn bglass" style="width:56px" @onclick="Close" aria-label="Close"><Icon Name="x" Size="22" /></button>
-                <button class="btn by grow" @onclick="Next"><Icon Name="play" Size="16" /> @(_i == 0 && _resumeAt > 0 ? "Carry on" : _story.Mission is null ? "Start the story" : "Start the mission")</button>
+                <button class="btn by grow" @onclick="Next"><Icon Name="play" Size="16" /> @(_i == 0 && _resumeAt > 0 ? "Carry on" : "Let's travel!")</button>
             </div>
         </div>
         break;
@@ -50,50 +49,40 @@
     case StepKind.Stage:
         var stage = _story.Stages[step.Index];
         var ai = StoryPlan.IsAiStage(_story, step.Index);
-        @* One layout for every age: a big picture of the time (a photo, or the era's own art while photos are found),
-           then the words. Little explorers get bigger words and fewer details; Sunny reads it all aloud. *@
+        var second = _beat == 1 && stage.Line2 is not null;
+        var lastBeat = stage.Line2 is null || _beat == 1;
+        @* Each step is told in two beats, each with its own picture: first a photo of the time, then a 3D picture of
+           how it felt (hard times look sad, better times happy). Next goes picture 1 → picture 2 → the next time. *@
         <div class="screen stage @(ai ? "ai" : null) @(little ? "little" : null)">
-            <div class="stage-hero">
-                <Photo Stage="stage" Old="!ai" Note="false" />
+            <div class="stage-hero @(_arrived ? "arrive" : null)" @key="@($"{step.Index}-{_beat}")">
+                @if (second)
+                {
+                    <div class="scene" style="--tint:@Theme.BookTint(_story.Book)">
+                        @if (stage.Art is { Count: > 0 } art)
+                        {
+                            <img class="a1" src="@Theme.Asset($"art/fx/{art[0]}.png")" alt="" />
+                            @if (art.Count > 1) { <img class="a2" src="@Theme.Asset($"art/fx/{art[1]}.png")" alt="" /> }
+                        }
+                        <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+                    </div>
+                }
+                else
+                {
+                    <Photo Stage="stage" Old="!ai" Note="false" />
+                }
                 <div class="stage-top">@Bar()</div>
                 <span class="era-chip">@if (ai) { <Icon Name="spark" Size="14" /> <text>Today, with AI</text> } else { @stage.Year }</span>
+                @if (stage.Line2 is not null)
+                {
+                    <span class="beat-dots"><i class="@(_beat == 0 ? "on" : null)"></i><i class="@(_beat == 1 ? "on" : null)"></i></span>
+                }
             </div>
             <div class="stage-body">
-                @if (_story.Goal is { } aim) { <div class="goal" style="margin:0 18px 10px"><Icon Name="flag" Size="14" /> @aim</div> }
                 <h2 class="stage-title">@stage.Title</h2>
-                <div class="talk-row"><Sunny @ref="_sunny" Size="@(little ? 64 : 52)" Mood="@(_mood ?? stage.Mood)" /><div class="say">@Named(stage.Line)</div></div>
-                @if (stage.Action is { } action)
+                <div class="talk-row" @key="@($"t{step.Index}-{_beat}")"><Sunny @ref="_sunny" Size="@(little ? 64 : 52)" Mood="@(second ? stage.Mood2 ?? stage.Mood : stage.Mood)" /><div class="say">@Named(second ? stage.Line2! : stage.Line)</div></div>
+                @if (lastBeat && ai && !little)
                 {
-                    if (!_tried)
-                    {
-                        <button class="try @(ai ? "ai" : null)" @onclick="() => Try(stage)"><span class="tap"><Icon Name="hand" Size="22" /></span>@action</button>
-                    }
-                    else if (stage.Choice is { } choice && _choice is null)
-                    {
-                        <div class="decide">
-                            <div class="cap"><Icon Name="spark" Size="13" /> You decide</div>
-                            <b>@Named(choice.Prompt)</b>
-                            @foreach (var option in choice.Options)
-                            {
-                                <button class="opt" @onclick="() => Pick(stage, option)">@Named(option)</button>
-                            }
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="verdict @stage.Result">
-                            <span class="mark"><Icon Name="@(stage.Result switch { "yes" => "check", "almost" => "alert", _ => "x" })" Size="20" Weight="2.6" /></span>
-                            <div>
-                                <span class="cap">@(stage.Result switch { "yes" => "Mission done!", "almost" => "Almost!", _ => "Not this time" })</span>
-                                @if (_choice is not null) { <small>You chose: @Named(_choice)</small> }
-                                <p>@Named(stage.Verdict ?? "")</p>
-                            </div>
-                        </div>
-                    }
-                }
-                @if (ai && !little && _story.Mission is null)
-                {
-                    <div class="cap section-cap">Why it's better now</div>
+                    <div class="cap section-cap">How AI helps now</div>
                     <div class="benefits">
                         @foreach (var b in _story.Benefits)
                         {
@@ -101,7 +90,7 @@
                         }
                     </div>
                 }
-                else if (!ai)
+                else if (!ai && !second)
                 {
                     <div class="facts-row">
                         <div class="pill"><Icon Name="clock" Size="16" /><div><span class="cap">How long</span><b>@stage.Time</b></div></div>
@@ -114,7 +103,7 @@
             </div>
             <div class="foot">
                 <button class="btn bglass" style="width:56px" @onclick="SayAgain" aria-label="Hear it again"><Icon Name="spk" Size="22" /></button>
-                <button class="btn @(ai ? "bv" : "by") grow" disabled="@(!TriedAll(stage))" @onclick="Next">@(TriedAll(stage) ? "Next" : "Try it first") <Icon Name="arrow" Size="20" /></button>
+                <button class="btn @(ai ? "bv" : "by") grow" @onclick="Next">@(lastBeat ? (ai ? "See how far we came" : "Travel on") : "Next") <Icon Name="arrow" Size="20" /></button>
             </div>
         </div>
         break;
@@ -276,23 +265,15 @@
 
 @if (_travel is { } t)
 {
-    <div class="travel">
-        @for (var k = 0; k < 12; k++)
-        {
-            <i class="streak" style="left:@((k * 37) % 100)%;top:@((k * 53) % 100)%;width:@(60 + k % 4 * 30)px;animation-delay:@(k * 70)ms"></i>
-        }
-        <div class="cap" style="color:#B9A8FF">Travelling forward</div>
-        @if (Regex.Match(t.To, @"\d{4}") is { Success: true } y)
-        {
-            <div class="digits @(_spinning ? "spin" : null)">@foreach (var d in y.Value) { <span>@d</span> }</div>
-        }
-        else
-        {
-            <div class="digits"><span style="width:auto;padding:0 22px;font-size:34px">@t.To</span></div>
-        }
-        <div style="color:#D8CEFF;font-weight:600;margin-top:14px">@Short(t.From) → @Short(t.To)</div>
-        <div style="margin-top:44px"><Sunny Size="110" Mood="excited" Rays="true" /></div>
-        <h2>Whoosh!</h2>
+    @* Time travel: the old picture zooms in and blurs into a tunnel of rings, the new year flies in, then the next
+       picture zooms out into place (.stage-hero.arrive). A whoosh and bells play with it (tw.sfx). *@
+    <div class="warp">
+        @if (t.Picture is { } pic) { <img class="warp-pic" src="@Theme.Asset(pic)" alt="" /> }
+        <div class="warp-rings">@for (var k = 0; k < 5; k++) { <i style="animation-delay:@(k * 160)ms"></i> }</div>
+        <div class="warp-text">
+            <span class="warp-cap">Time travelling to</span>
+            <b class="warp-year">@Short(t.To)</b>
+        </div>
     </div>
 }
 
@@ -300,7 +281,7 @@
     [Parameter] public int Number { get; set; }
 
     private enum Sheet { Good, Bad }
-    private sealed record Travel(string From, string To);
+    private sealed record Travel(string To, string? Picture);
 
     private static readonly string[] Praise = ["You got it!", "Brilliant!", "Super!", "Well done!", "Yes, that's right!"];
 
@@ -308,11 +289,13 @@
     private IReadOnlyList<Step> _plan = [];
     private int _i, _resumeAt, _mistakes, _stars;
     private Sunny? _sunny;
-    private bool _speak, _spinning, _finished;
+    private bool _speak, _finished, _arrived;
     private Travel? _travel;
-    // the stage's try: tapped, the option the child chose, and Sunny's face for the result
-    private bool _tried;
-    private string? _choice, _mood;
+    // which beat of the step is showing (0 = first line and photo, 1 = second line and 3D picture)
+    private int _beat;
+    private Greeting _greeting = new("Hi {Name}! Ready for a trip through time?", "Hi! Ready for a trip through time?");
+    // counts lines started, so a line that was waiting to follow another is dropped when the child moves on
+    private int _talkId;
     private readonly Random _random = new();
 
     // the current question
@@ -338,7 +321,19 @@
         _finished = false;
         _resumeAt = p.ResumeStory == Number ? Math.Clamp(p.ResumeStep, 0, _plan.Count - 2) : 0;
         _i = 0;
+        _greeting = PickGreeting();
         Enter();
+    }
+
+    /// <summary>A different hello each time; the very first story gets Sunny's introduction.</summary>
+    private Greeting PickGreeting()
+    {
+        var all = State.Catalog.Greetings ?? [];
+        var first = all.FirstOrDefault(g => g.First);
+        if (State.Progress.DoneCount == 0 && State.Progress.ResumeStory != Number && first is not null)
+            return first;
+        var others = all.Where(g => !g.First).ToList();
+        return others.Count > 0 ? others[_random.Next(others.Count)] : _greeting;
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -351,8 +346,17 @@
         var line = Line();
         if (string.IsNullOrEmpty(line))
             return;
+        var id = ++_talkId;
         try
         {
+            // the start: Sunny says hello, then asks the story's question
+            if (_plan[_i].Kind == StepKind.Start)
+            {
+                var hello = await Speech.SayAsync(_greeting.Say);
+                if (_sunny is not null) await _sunny.Talk(hello);
+                await Task.Delay(hello + 250);
+                if (id != _talkId) return;
+            }
             var ms = await Speech.SayAsync(line);
             if (_sunny is not null) await _sunny.Talk(ms);
         }
@@ -361,8 +365,8 @@
 
     private string? Line() => _plan[_i] switch
     {
-        { Kind: StepKind.Start } => _story!.Mission ?? _story.Question,
-        { Kind: StepKind.Stage, Index: var s } => _story!.Stages[s].Line,
+        { Kind: StepKind.Start } => _story!.Question,
+        { Kind: StepKind.Stage, Index: var s } => _beat == 1 && _story!.Stages[s].Line2 is { } two ? two : _story!.Stages[s].Line,
         { Kind: StepKind.ThenNow } => $"Then: {_story!.Then}. Now: {_story.Now}. {_story.LastLine}",
         { Kind: StepKind.Question } => _question?.Prompt,
         { Kind: StepKind.Complete } => $"Story complete! A new object for your museum: {_story!.MuseumObject}.",
@@ -377,7 +381,7 @@
         _left = _shake = _rightPick = null;
         _picked.Clear(); _wrongPicks.Clear(); _matched.Clear(); _placed.Clear();
         _question = null;
-        _tried = false; _choice = null; _mood = null;
+        _beat = 0;
         if (step.Kind == StepKind.Question)
         {
             _question = Question.From(_story!.Quiz[step.Index], _random);
@@ -403,26 +407,43 @@
 
     private async Task Next()
     {
+        if (_travel is not null) return;
+        _talkId++;
         await Speech.StopAsync();
         var from = _plan[_i];
+
+        // the first beat of a step goes on to its second picture
+        if (from.Kind == StepKind.Stage && _beat == 0 && _story!.Stages[from.Index].Line2 is not null)
+        {
+            _beat = 1;
+            _arrived = false;
+            Sfx("pop");
+            _speak = true;
+            return;
+        }
+
         if (_i == 0 && _resumeAt > 0) { _i = _resumeAt; _resumeAt = 0; }
         else _i = Math.Min(_i + 1, _plan.Count - 1);
         var to = _plan[_i];
 
-        // the years spin forward between two stages
-        if (from.Kind == StepKind.Stage && to.Kind == StepKind.Stage)
+        // time travel into the next step's years
+        _arrived = false;
+        if (to.Kind == StepKind.Stage && (from.Kind == StepKind.Stage || from.Kind == StepKind.Start))
         {
-            _travel = new Travel(_story!.Stages[from.Index].Year, _story.Stages[to.Index].Year);
-            _spinning = true;
+            var next = _story!.Stages[to.Index];
+            var pic = from.Kind == StepKind.Stage
+                ? _story.Stages[from.Index] is { Art: { Count: > 0 } art } ? $"art/fx/{art[0]}.png" : _story.Stages[from.Index].Photo
+                : _story.Cover;
+            _travel = new Travel(StoryPlan.IsAiStage(_story, to.Index) ? "Today" : next.Year, pic);
+            Sfx("warp");
             StateHasChanged();
-            await Task.Delay(700);
-            _spinning = false;
-            StateHasChanged();
-            await Task.Delay(600);
+            await Task.Delay(1500);
             _travel = null;
+            _arrived = true;
         }
 
         Enter();
+        if (to.Kind == StepKind.Complete) Sfx("chime");
         if (to.Kind == StepKind.Complete)
             await Finish();
         else
@@ -446,34 +467,6 @@
     private string Named(string text) =>
         text.Replace("{Name}", string.IsNullOrWhiteSpace(State.Progress.Name) ? "Explorer" : State.Progress.Name);
 
-    /// <summary>The stage's try (and its choice, if any) is done, so the story can go on.</summary>
-    private bool TriedAll(Stage stage) => stage.Action is null || (_tried && (stage.Choice is null || _choice is not null));
-
-    private async Task Try(Stage stage)
-    {
-        _tried = true;
-        if (stage.Choice is { } choice)
-        {
-            _mood = "think";
-            await SayNow(choice.Prompt);
-        }
-        else
-            await ShowVerdict(stage);
-    }
-
-    private async Task Pick(Stage stage, string option)
-    {
-        _choice = option;
-        await ShowVerdict(stage);
-    }
-
-    private async Task ShowVerdict(Stage stage)
-    {
-        _mood = stage.Result switch { "yes" => "excited", "almost" => "think", _ => "sad" };
-        StateHasChanged();
-        await SayNow(stage.Verdict ?? "");
-    }
-
     private async Task SayNow(string line)
     {
         if (!State.Progress.ReadAloud || line.Length == 0)
@@ -487,8 +480,14 @@
         catch (JSDisconnectedException) { }
     }
 
+    private void Sfx(string kind)
+    {
+        if (State.Progress.Sounds) _ = JS.InvokeVoidAsync("tw.sfx", kind).AsTask();
+    }
+
     private async Task SayAgain()
     {
+        _talkId++;
         _speak = true;
         await OnAfterRenderAsync(false);
     }
@@ -511,6 +510,7 @@
     {
         _praise = Praise[_random.Next(Praise.Length)];
         _sheet = Sheet.Good;
+        Sfx("chime");
         _ = Speech.SayAsync(_praise);
     }
 

@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace TimeWindow.Core;
 
 /// <summary>All the app's content: the books and their stories, read from stories.json.</summary>
-public sealed record Catalog(IReadOnlyList<string> Books, IReadOnlyList<Story> Stories)
+public sealed record Catalog(IReadOnlyList<string> Books, IReadOnlyList<Story> Stories, IReadOnlyList<Greeting>? Greetings = null)
 {
     public static Catalog Parse(string json) =>
         JsonSerializer.Deserialize(json, CoreJson.Default.Catalog) ?? throw new InvalidDataException("stories.json is empty");
@@ -36,7 +36,8 @@ public sealed record Story(
 /// <param name="Choice">For the AI try: the decision the child makes (any option is a good one).</param>
 public sealed record Stage(
     string Title, string Year, string Picture, string Mood, string Line, string HowHard, string Sound,
-    string? Action = null, string? Result = null, string? Verdict = null, StageChoice? Choice = null)
+    string? Action = null, string? Result = null, string? Verdict = null, StageChoice? Choice = null,
+    string? Line2 = null, string? Mood2 = null, IReadOnlyList<string>? Art = null)
 {
     public string? Photo => Picture.StartsWith("have:", StringComparison.Ordinal) ? $"img/{Picture[5..]}.jpg" : null;
 
@@ -47,6 +48,10 @@ public sealed record Stage(
 
 /// <summary>A choice the child makes in the AI try: the AI offers, the child decides.</summary>
 public sealed record StageChoice(string Prompt, IReadOnlyList<string> Options);
+
+/// <summary>How Sunny says hello at the start of a story: Text shows the child's name ("{Name}"); Say is what the
+/// recorded voice says (no name, so it can be recorded once). First is for a child's very first story.</summary>
+public sealed record Greeting(string Text, string Say, bool First = false);
 
 public sealed record Benefit(string Name, string Text);
 

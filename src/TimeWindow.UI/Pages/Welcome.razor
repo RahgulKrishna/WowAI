@@ -17,7 +17,7 @@
         </div>
         <div class="splash-text">
             <span class="kicker">WOW AI · World of Wonders</span>
-            <h1>Travel through time, solve <span>missions</span></h1>
+            <h1>Travel through time, see <span>AI grow</span></h1>
             <p>See how people did things long ago, and how AI helps today.</p>
             <button class="btn bv" @onclick="Next">Start learning</button>
         </div>
@@ -27,56 +27,30 @@ else
 {
     <div class="screen welcome">
         <div class="talk-row" style="margin-top:18px">
-            <Sunny @ref="_sunny" Size="76" Mood="wink" />
-            <div class="say">@(_step == 1 ? "Hi, I'm Sunny! How old is our explorer?" : "Lovely! What's your name?")</div>
+            <Sunny @ref="_sunny" Size="76" Mood="excited" />
+            <div class="say">Hi, I'm Sunny, your time travel buddy! What's your name?</div>
         </div>
-        @if (_step == 1)
-        {
-            <div style="display:flex;flex-direction:column;gap:12px;margin:24px 18px 0">
-                @foreach (var (age, label, years, note, colour) in Ages)
-                {
-                    <button class="age @(_age == age ? "on" : null)" @onclick="() => _age = age">
-                        <span class="tag" style="background:@colour">@years</span>
-                        <span class="grow"><b style="display:block;font-size:17px">@label</b><span style="color:var(--soft);font-size:13.5px">@note</span></span>
-                        <span class="tick">@if (_age == age) { <Icon Name="check" Color="#fff" Size="16" Weight="3" /> }</span>
-                    </button>
-                }
-            </div>
-            <p style="text-align:center;color:var(--soft);font-size:13px;margin-top:16px">Grown-ups can change this later</p>
-            <div class="foot"><button class="btn bv grow" @onclick="Next">Next</button></div>
-        }
-        else
-        {
-            <div style="margin:24px 18px 0">
-                <input class="name-in" @bind="_name" @bind:event="oninput" maxlength="16" placeholder="Name" autocomplete="off" />
-            </div>
-            <div class="foot">
-                <button class="btn bw" style="width:96px" @onclick="() => Finish(skipName: true)">Skip</button>
-                <button class="btn bv grow" @onclick="() => Finish(skipName: false)">Let's go!</button>
-            </div>
-        }
+        <div style="margin:24px 18px 0">
+            <input class="name-in" @bind="_name" @bind:event="oninput" maxlength="16" placeholder="Name" autocomplete="off" />
+        </div>
+        <div class="foot">
+            <button class="btn bw" style="width:96px" @onclick="() => Finish(skipName: true)">Skip</button>
+            <button class="btn bv grow" @onclick="() => Finish(skipName: false)">Let's go!</button>
+        </div>
     </div>
 }
 
 @code {
     private int _step;
-    private AgeMode _age = AgeMode.Explorer;
     private string _name = "";
     private Sunny? _sunny;
-
-    private static readonly (AgeMode, string, string, string, string)[] Ages =
-    [
-        (AgeMode.Little, "Little Explorer", "3–5", "Pictures and Sunny's voice", "#FFB547"),
-        (AgeMode.Explorer, "Explorer", "6–9", "Short words and games", "#3CC48A"),
-        (AgeMode.Innovator, "Innovator", "10–13", "Facts, names and quizzes", "#7B6CF6"),
-    ];
 
     protected override async Task OnInitializedAsync() => await State.EnsureLoadedAsync();
 
     private async Task Next()
     {
         _step++;
-        var line = _step == 1 ? "Hi, I'm Sunny! How old is our explorer?" : "Lovely! What's your name?";
+        var line = "Hi, I'm Sunny, your time travel buddy! What's your name?";
         if (State.Progress.ReadAloud)
         {
             var ms = await Speech.SayAsync(line);
@@ -87,7 +61,7 @@ else
     private async Task Finish(bool skipName)
     {
         var p = State.Progress;
-        p.Age = _age;
+        p.Age = AgeMode.Explorer;
         p.Name = skipName ? "" : _name.Trim();
         p.Started = true;
         await State.SaveAsync();

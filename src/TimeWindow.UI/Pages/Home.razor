@@ -11,13 +11,13 @@
 }
 <header class="hi">
     <span class="face"><img src="@Theme.Art("child")" alt="" /></span>
-    <div class="grow"><b>Hi, @name</b><small>@Theme.Greeting(DateTime.Now)! Ready for a mission?</small></div>
+    <div class="grow"><b>Hi, @name</b><small>@Theme.Greeting(DateTime.Now)! Ready for a new story?</small></div>
     <span class="pill-chip"><img src="@Theme.Art("star")" alt="" />@p.TotalStars</span>
 </header>
 
 <a class="hero" href="story/@next.Number">
     <div class="hero-text">
-        <span class="kicker">Today's mission</span>
+        <span class="kicker">Today's story</span>
         <h2>@next.Title</h2>
         <p>@next.Question</p>
         <div class="hero-bar"><span class="bar2"><i style="width:@(Math.Max(4, p.DoneCount * 100 / c.Stories.Count))%"></i></span><small>@p.DoneCount/@c.Stories.Count</small></div>
@@ -32,7 +32,7 @@
 
 <div class="stat-row">
     <div class="mini" style="background:#FFF2C7"><img src="@Theme.Art("fire")" alt="" /><span><b>@p.Week(AppState.Today).Count(d => d)</b>days this week</span></div>
-    <div class="mini" style="background:#DDF6E8"><img src="@Theme.Art("trophy")" alt="" /><span><b>@p.DoneCount</b>missions done</span></div>
+    <div class="mini" style="background:#DDF6E8"><img src="@Theme.Art("trophy")" alt="" /><span><b>@p.DoneCount</b>stories done</span></div>
 </div>
 
 <div class="sec-h"><b>My books</b><span>@p.DoneCount of @c.Stories.Count stories</span></div>

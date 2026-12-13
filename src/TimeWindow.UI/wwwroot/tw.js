@@ -104,6 +104,44 @@ window.tw = {
     a.play().catch(() => { });
   },
   stopAudio() { if (tw._audio) { tw._audio.pause(); tw._audio = null; } },
+  // Little sound effects, made on the spot with Web Audio (no files): 'warp' for time travel, 'pop' for a page turn,
+  // 'chime' for a right answer or the end of a story.
+  sfx(kind) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      const ctx = tw._ctx || (tw._ctx = new C());
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = 0.5; out.connect(ctx.destination);
+      const tone = (f1, f2, at, len, type, vol) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type || 'sine';
+        o.frequency.setValueAtTime(f1, t + at);
+        o.frequency.exponentialRampToValueAtTime(f2, t + at + len);
+        g.gain.setValueAtTime(0.0001, t + at);
+        g.gain.exponentialRampToValueAtTime(vol || 0.3, t + at + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + at + len);
+        o.connect(g); g.connect(out); o.start(t + at); o.stop(t + at + len + 0.05);
+      };
+      if (kind === 'warp') {
+        // a rushing wind that sweeps up, then sparkly bells as we land
+        const n = ctx.sampleRate * 1.4, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = buf; bp.type = 'bandpass'; bp.Q.value = 1.2;
+        bp.frequency.setValueAtTime(250, t); bp.frequency.exponentialRampToValueAtTime(3200, t + 0.9); bp.frequency.exponentialRampToValueAtTime(600, t + 1.4);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+        src.connect(bp); bp.connect(g); g.connect(out); src.start(t); src.stop(t + 1.45);
+        tone(180, 900, 0, 0.9, 'triangle', 0.12);
+        [1318, 1568, 2093].forEach((f, i) => tone(f, f, 1.0 + i * 0.09, 0.5, 'sine', 0.18));
+      } else if (kind === 'pop') {
+        tone(500, 900, 0, 0.12, 'sine', 0.25);
+      } else if (kind === 'chime') {
+        [784, 988, 1175, 1568].forEach((f, i) => tone(f, f, i * 0.1, 0.6, 'sine', 0.2));
+      }
+    } catch { }
+  },
   load(key) { try { return localStorage.getItem(key); } catch { return null; } },
   save(key, value) { try { localStorage.setItem(key, value); } catch { } },
   top() { const m = document.querySelector('.screen'); if (m) m.scrollTop = 0; window.scrollTo(0, 0); },

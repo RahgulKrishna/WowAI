@@ -6,10 +6,9 @@
 <div class="me-head">
     <span class="me-face"><img src="@Theme.Art("child")" alt="" /></span>
     <h1>@(string.IsNullOrEmpty(p.Name) ? "Explorer" : p.Name)</h1>
-    <span class="pill-chip" style="margin-top:6px">@Theme.AgeLabel(p.Age)</span>
 </div>
 <div class="stats">
-    <div style="--t:#ECE8FF"><img src="@Theme.Art("trophy")" alt="" /><b>@p.DoneCount</b><span>missions</span></div>
+    <div style="--t:#ECE8FF"><img src="@Theme.Art("trophy")" alt="" /><b>@p.DoneCount</b><span>stories</span></div>
     <div style="--t:#FFF2C7"><img src="@Theme.Art("star")" alt="" /><b>@p.TotalStars</b><span>stars</span></div>
     <div style="--t:#DDF6E8"><img src="@Theme.Art("museum")" alt="" /><b>@p.DoneCount</b><span>objects</span></div>
 </div>

@@ -29,22 +29,25 @@ public class CatalogTests
     }
 
     [Fact]
-    public void Every_story_is_a_mission_that_the_child_finishes_with_AI()
+    public void Every_story_is_a_walkthrough_with_two_pictures_a_step_and_ends_with_how_AI_has_grown()
     {
+        string[] moods = ["happy", "laugh", "wow", "think", "wink", "love", "sleepy", "oops", "sad", "excited"];
         Assert.All(Catalog.Stories, s =>
         {
-            Assert.Contains("{Name}", s.Mission);
-            Assert.False(string.IsNullOrWhiteSpace(s.Goal));
+            Assert.StartsWith("Have you ever wondered", s.Question);
+            Assert.Contains("AI has grown", s.LastLine);
+            Assert.DoesNotContain("Grandma", s.Question + s.LastLine + string.Concat(s.Stages.Select(st => st.Line + st.Line2)));
             Assert.All(s.Stages, st =>
             {
-                Assert.False(string.IsNullOrWhiteSpace(st.Action));
-                Assert.False(string.IsNullOrWhiteSpace(st.Verdict));
+                Assert.False(string.IsNullOrWhiteSpace(st.Line2));
+                Assert.Contains(st.Mood2, moods);
+                Assert.Equal(2, st.Art!.Count);
             });
-            // the older ways never finish the mission; the AI try does, after the child decides
-            Assert.All(s.Stages.Take(4), st => Assert.Contains(st.Result, new[] { "no", "almost" }));
-            Assert.Equal("yes", s.Stages[^1].Result);
-            Assert.Equal(2, s.Stages[^1].Choice!.Options.Count);
+            // the story ends happy, with AI helping
+            Assert.Equal("love", s.Stages[^1].Mood2);
         });
+        Assert.Contains(Catalog.Greetings!, g => g.First);
+        Assert.All(Catalog.Greetings!, g => Assert.DoesNotContain("{Name}", g.Say));
     }
 
     [Fact]

@@ -20,10 +20,10 @@ VOICE = "af_heart"  # Kokoro's warmest, clearest voice
 SPEED = 0.95        # a touch slower, for children
 
 # names and words the model would say wrongly: written as they sound
-SAY = {"{Name}, ": "Hey, explorer! ", "{Name}": "explorer", "Paati": "Paahtee", "Chandrayaan": "Chundra-yaan",
+SAY = {"{Name}, ": "", "{Name}": "", "Jantar Mantar": "Jun-tur Mun-tur", "thinnai": "thin-nai", "mridangam": "mri-dung-um", "Paati": "Paahtee", "Chandrayaan": "Chundra-yaan",
        "Laennec": "Lay-neck", "Thane": "Thaa-nay", "Sundari": "Soon-dharee", "Meena": "Meenah"}
 PRAISE = ["You got it!", "Brilliant!", "Super!", "Well done!", "Yes, that's right!"]
-WELCOME = ["Hi, I'm Sunny! How old is our explorer?", "Lovely! What's your name?"]
+WELCOME = ["Hi, I'm Sunny, your time travel buddy! What's your name?"]
 
 
 def key(text: str) -> str:
@@ -37,15 +37,13 @@ def key(text: str) -> str:
 def lines() -> list[str]:
     """Everything StoryPlayer.razor and Welcome.razor say, as they pass it to Voice.SayAsync."""
     data = json.loads((ROOT / "src/TimeWindow.UI/wwwroot/stories.json").read_text(encoding="utf-8"))
-    out = PRAISE + WELCOME
+    out = PRAISE + WELCOME + [g["say"] for g in data.get("greetings", [])]
     for s in data["stories"]:
-        out.append(s.get("mission") or s["question"])
+        out.append(s["question"])
         for st in s["stages"]:
             out.append(st["line"])
-            if st.get("verdict"):
-                out.append(st["verdict"])
-            if st.get("choice"):
-                out.append(st["choice"]["prompt"])
+            if st.get("line2"):
+                out.append(st["line2"])
         out.append(f"Then: {s['then']}. Now: {s['now']}. {s['lastLine']}")
         for q in s["quiz"]:
             if q["kind"] == "sort":

@@ -21,10 +21,11 @@ public sealed record Catalog(IReadOnlyList<string> Books, IReadOnlyList<Story> S
 public sealed record Story(
     int Number, int Book, string Title, string Question, string Then, string Now, string MuseumObject,
     IReadOnlyList<Stage> Stages, IReadOnlyList<Benefit> Benefits, string LastLine,
-    IReadOnlyList<Fact> Facts, IReadOnlyList<QuizItem> Quiz, string? Mission = null, string? Goal = null)
+    IReadOnlyList<Fact> Facts, IReadOnlyList<QuizItem> Quiz, string? Mission = null, string? Goal = null,
+    string? ComicCover = null)
 {
-    /// <summary>The story's cover photo: the first stage that has one.</summary>
-    public string? Cover => Stages.Select(s => s.Photo).FirstOrDefault(p => p is not null);
+    /// <summary>The story's cover: its comic cover if it has one, otherwise the first stage photo.</summary>
+    public string? Cover => ComicCover is { } c ? $"img/{c}.jpg" : Stages.Select(s => s.Photo).FirstOrDefault(p => p is not null);
 }
 
 /// <param name="Picture">"have:name" for a photo in wwwroot/img, otherwise a description of the photo still to find.</param>
@@ -37,8 +38,15 @@ public sealed record Story(
 public sealed record Stage(
     string Title, string Year, string Picture, string Mood, string Line, string HowHard, string Sound,
     string? Action = null, string? Result = null, string? Verdict = null, StageChoice? Choice = null,
-    string? Line2 = null, string? Mood2 = null, IReadOnlyList<string>? Art = null)
+    string? Line2 = null, string? Mood2 = null, IReadOnlyList<string>? Art = null,
+    IReadOnlyList<string>? Comic = null, IReadOnlyList<string>? Bang = null)
 {
+    /// <summary>The comic picture for a beat (0 or 1), from wwwroot/img, when the story has comic pictures.</summary>
+    public string? ComicFor(int beat) => Comic is { Count: > 0 } c ? $"img/{c[Math.Min(beat, c.Count - 1)]}.jpg" : null;
+
+    /// <summary>The comic sound word that pops up on a beat ("BEEP BEEP!").</summary>
+    public string? BangFor(int beat) => Bang is { Count: > 0 } b ? b[Math.Min(beat, b.Count - 1)] : null;
+
     public string? Photo => Picture.StartsWith("have:", StringComparison.Ordinal) ? $"img/{Picture[5..]}.jpg" : null;
 
     public string Time => HowHard.Split('·')[0].Trim();

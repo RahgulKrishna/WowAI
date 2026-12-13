@@ -135,6 +135,17 @@ window.tw = {
         src.connect(bp); bp.connect(g); g.connect(out); src.start(t); src.stop(t + 1.45);
         tone(180, 900, 0, 0.9, 'triangle', 0.12);
         [1318, 1568, 2093].forEach((f, i) => tone(f, f, 1.0 + i * 0.09, 0.5, 'sine', 0.18));
+      } else if (kind === 'chak') {
+        // a comic page snapping in: a quick swish, then a sharp "chak"
+        const n = Math.floor(ctx.sampleRate * 0.22), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+        const src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = buf; hp.type = 'highpass';
+        hp.frequency.setValueAtTime(900, t); hp.frequency.exponentialRampToValueAtTime(4000, t + 0.18);
+        g.gain.value = 0.8; src.connect(hp); hp.connect(g); g.connect(out); src.start(t);
+        tone(2200, 300, 0.17, 0.06, 'square', 0.22);
+        tone(140, 60, 0.17, 0.12, 'sine', 0.5);
+        tone(700, 1400, 0.42, 0.1, 'sine', 0.18);
       } else if (kind === 'pop') {
         tone(500, 900, 0, 0.12, 'sine', 0.25);
       } else if (kind === 'chime') {

@@ -626,3 +626,24 @@ h1, h2, h3 { letter-spacing: -.01em; }
 @keyframes warpText { 0% { transform: scale(.2); opacity: 0; letter-spacing: .6em; } 35% { transform: scale(1.12); opacity: 1; letter-spacing: .02em; }
   75% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .warp, .warp *, .scene *, .stage-hero { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
+
+/* ---- comic pictures (story 1 first; owner's Gemini comics, 2026-12-13) ---- */
+.stage-hero.comic-hero { animation: chakIn .42s cubic-bezier(.2, 1.3, .4, 1) both; border: 3px solid #1F1B3D; }
+@keyframes chakIn { from { transform: translateX(105%) rotate(5deg); } 70% { transform: translateX(-3%) rotate(-1deg); } to { transform: none; } }
+.comic { position: absolute; inset: 0; overflow: hidden; background: #F6EBD6; }
+.comic img.kb { width: 100%; height: 100%; object-fit: cover; transform-origin: 40% 45%; animation: kenBurns 10s ease-out both; }
+.comic img.kb2 { transform-origin: 65% 55%; }
+@keyframes kenBurns { from { transform: scale(1.04); } to { transform: scale(1.18) translate(-1.5%, -1%); } }
+.comic::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
+  background: radial-gradient(circle, #1F1B3D 1px, transparent 1.6px) 0 0 / 7px 7px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 55%, #000 100%); mask-image: radial-gradient(circle at 50% 50%, transparent 55%, #000 100%); }
+.bang { position: absolute; z-index: 3; left: 14px; top: 62px; padding: 9px 16px 10px; border-radius: 16px;
+  background: #FFD23F; color: #1F1B3D; border: 3px solid #1F1B3D; box-shadow: 4px 4px 0 #1F1B3D;
+  font-size: 25px; font-weight: 900; letter-spacing: .02em; line-height: 1; transform: rotate(-7deg);
+  animation: bangPop .55s cubic-bezier(.2, 1.6, .4, 1) .38s both, bangWobble 2.4s ease-in-out 1s infinite; }
+.bang.b2 { left: auto; right: 14px; background: #FF7AA8; transform: rotate(6deg); animation-name: bangPop2, bangWobble2; }
+@keyframes bangPop { from { transform: scale(0) rotate(-30deg); opacity: 0; } to { transform: scale(1) rotate(-7deg); opacity: 1; } }
+@keyframes bangPop2 { from { transform: scale(0) rotate(30deg); opacity: 0; } to { transform: scale(1) rotate(6deg); opacity: 1; } }
+@keyframes bangWobble { 0%, 100% { transform: rotate(-7deg) scale(1); } 50% { transform: rotate(-4deg) scale(1.06); } }
+@keyframes bangWobble2 { 0%, 100% { transform: rotate(6deg) scale(1); } 50% { transform: rotate(3deg) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .comic *, .bang, .stage-hero.comic-hero { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }

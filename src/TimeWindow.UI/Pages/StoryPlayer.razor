@@ -54,8 +54,16 @@
         @* Each step is told in two beats, each with its own picture: first a photo of the time, then a 3D picture of
            how it felt (hard times look sad, better times happy). Next goes picture 1 → picture 2 → the next time. *@
         <div class="screen stage @(ai ? "ai" : null) @(little ? "little" : null)">
-            <div class="stage-hero @(_arrived ? "arrive" : null)" @key="@($"{step.Index}-{_beat}")">
-                @if (second)
+            <div class="stage-hero @(_arrived ? "arrive" : null) @(stage.Comic is not null ? "comic-hero" : null)" @key="@($"{step.Index}-{_beat}")">
+                @if (stage.ComicFor(_beat) is { } comic)
+                {
+                    @* a comic panel: it slides in with a "chak", slowly zooms like a camera, and a sound word pops up *@
+                    <div class="comic">
+                        <img class="kb @(_beat == 1 ? "kb2" : null)" src="@Theme.Asset(comic)" alt="" />
+                        @if (stage.BangFor(_beat) is { } bang) { <span class="bang @(_beat == 1 ? "b2" : null)">@bang</span> }
+                    </div>
+                }
+                else if (second)
                 {
                     <div class="scene" style="--tint:@Theme.BookTint(_story.Book)">
                         @if (stage.Art is { Count: > 0 } art)
@@ -417,7 +425,7 @@
         {
             _beat = 1;
             _arrived = false;
-            Sfx("pop");
+            Sfx(_story.Stages[from.Index].Comic is not null ? "chak" : "pop");
             _speak = true;
             return;
         }
@@ -432,7 +440,8 @@
         {
             var next = _story!.Stages[to.Index];
             var pic = from.Kind == StepKind.Stage
-                ? _story.Stages[from.Index] is { Art: { Count: > 0 } art } ? $"art/fx/{art[0]}.png" : _story.Stages[from.Index].Photo
+                ? _story.Stages[from.Index].ComicFor(_beat)
+                  ?? (_story.Stages[from.Index] is { Art: { Count: > 0 } art } ? $"art/fx/{art[0]}.png" : _story.Stages[from.Index].Photo)
                 : _story.Cover;
             _travel = new Travel(StoryPlan.IsAiStage(_story, to.Index) ? "Today" : next.Year, pic);
             Sfx("warp");

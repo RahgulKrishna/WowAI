@@ -60,6 +60,14 @@
      "art": [
       "crying_face",
       "hourglass_not_done"
+     ],
+     "comic": [
+      "c1_1a",
+      "c1_1b"
+     ],
+     "bang": [
+      "TRING TRING!",
+      "SIGH..."
      ]
     },
     {
@@ -75,6 +83,14 @@
      "art": [
       "envelope",
       "postbox"
+     ],
+     "comic": [
+      "c1_2a",
+      "c1_2b"
+     ],
+     "bang": [
+      "RING RING!",
+      "WHOOSH!"
      ]
     },
     {
@@ -90,6 +106,14 @@
      "art": [
       "high_voltage",
       "money_with_wings"
+     ],
+     "comic": [
+      "c1_3a",
+      "c1_3b"
+     ],
+     "bang": [
+      "BEEP BEEP!",
+      "CLINK!"
      ]
     },
     {
@@ -105,6 +129,14 @@
      "art": [
       "laptop",
       "thinking_face"
+     ],
+     "comic": [
+      "c1_4a",
+      "c1_4b"
+     ],
+     "bang": [
+      "ZOOM!",
+      "YAWN..."
      ]
     },
     {
@@ -120,6 +152,14 @@
      "art": [
       "robot",
       "sparkles"
+     ],
+     "comic": [
+      "c1_5a",
+      "c1_5b"
+     ],
+     "bang": [
+      "TA-DA!",
+      "YAY!"
      ]
     }
    ],
@@ -176,7 +216,8 @@
      "prompt": "Match each way to its time",
      "answer": "runner ↔ weeks · letter ↔ days · email ↔ 1 second"
     }
-   ]
+   ],
+   "comicCover": "c1_0"
   },
   {
    "number": 2,

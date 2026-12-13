@@ -576,15 +576,6 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .hero-kids .k2 { right: -14px; width: 124px; animation: float 3.6s 1.2s ease-in-out infinite; }
 
 /* each tab has its own colour: a soft tint when resting, a bright pill when open */
-.tabs a:nth-child(1) { --tc: #7B6CF6; --tl: #ECE8FF; }
-.tabs a:nth-child(2) { --tc: #2F9BEA; --tl: #DFF0FF; }
-.tabs a:nth-child(3) { --tc: #F59E0B; --tl: #FFF2C7; }
-.tabs a:nth-child(4) { --tc: #EC4899; --tl: #FFE4F0; }
-.tabs a { color: var(--tc); }
-.tabs a:not(.active) .ti { width: 44px !important; height: 44px !important; border-radius: 50% !important; display: grid; place-items: center; background: var(--tl) !important; }
-.tabs a:not(.active) { padding: 0 3px; }
-.tabs a.active { background: var(--tc); box-shadow: 0 10px 20px -8px var(--tc); }
-.tabs a.active .tl { max-width: 120px; }
 
 /* ---- story walkthrough (owner, 2026-12-13): two pictures per step, a happy hello, a zoom time travel ---- */
 .say .hello { display: block; color: var(--v); font-weight: 900; margin-bottom: 4px; }
@@ -770,8 +761,22 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .tab-search { position: absolute; right: 16px; bottom: calc(14px + var(--safe-bottom)); z-index: 10; width: 64px; height: 68px; border-radius: 50%;
   display: grid; place-items: center; color: var(--ink); background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 18px 40px -14px rgba(60, 45, 140, .35), 0 0 0 1px rgba(123, 108, 246, .08); }
-.tabs a { padding: 0 12px; }
-.tabs a.active .tl { max-width: 80px; }
 .tiles, .s-grid, .stat-row, .hi, .sec-h, .page-head, .empty, .story-list { flex: none; }
 .about-hero { height: 44vh; min-height: 260px; }
 .about-foot { position: sticky; bottom: 0; z-index: 2; margin: auto -20px calc(-18px - var(--safe-bottom)); padding: 14px 20px calc(16px + var(--safe-bottom)); background: linear-gradient(rgba(255,255,255,0), var(--surface) 28%); }
+
+/* ---- tab bar, round 3 (owner, 2026-12-13: "make it modern"): one frosted capsule like iOS 26, four equal tabs with
+   small names under the icons, a soft lavender highlight behind the open one; search is its own glass circle ---- */
+.tabs { left: 16px; right: 92px; height: 66px; padding: 5px; gap: 2px; justify-content: stretch; border-radius: 999px;
+  background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 14px 34px -14px rgba(31, 27, 61, .32), inset 0 1px 0 #fff; }
+.tabs a, .tabs a:not(.active) { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 3px; height: 100%; padding: 0; border-radius: 999px;
+  color: #8E8AA8; background: none; box-shadow: none; transition: background .25s, color .25s, transform .15s; }
+.tabs a .ti, .tabs a:not(.active) .ti { width: auto !important; height: auto !important; background: none !important; border-radius: 0 !important; }
+.tabs a .tl, .tabs a.active .tl { max-width: none; margin: 0; font-size: 10.5px; font-weight: 800; letter-spacing: .01em; }
+.tabs a.active { background: rgba(123, 108, 246, .13); color: var(--v); box-shadow: none; padding: 0; }
+.tabs a.active span, .tabs a.active span svg { color: var(--v); stroke: var(--v); }
+.tabs a:active, .tab-search:active { transform: scale(.94); }
+.tab-search { width: 66px; height: 66px; color: var(--ink); background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 14px 34px -14px rgba(31, 27, 61, .32), inset 0 1px 0 #fff; transition: transform .15s; }

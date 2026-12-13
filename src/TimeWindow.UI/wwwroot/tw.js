@@ -96,6 +96,14 @@ window.tw = {
     speechSynthesis.speak(u);
   },
   stopSpeaking() { if ('speechSynthesis' in window) speechSynthesis.cancel(); },
+  // Sunny's recorded voice (wwwroot/voice): one clip at a time
+  play(url) {
+    tw.stopAudio();
+    const a = new Audio(url);
+    tw._audio = a;
+    a.play().catch(() => { });
+  },
+  stopAudio() { if (tw._audio) { tw._audio.pause(); tw._audio = null; } },
   load(key) { try { return localStorage.getItem(key); } catch { return null; } },
   save(key, value) { try { localStorage.setItem(key, value); } catch { } },
   top() { const m = document.querySelector('.screen'); if (m) m.scrollTop = 0; window.scrollTo(0, 0); },

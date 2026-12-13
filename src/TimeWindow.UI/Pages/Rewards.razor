@@ -5,28 +5,38 @@
     var p = State.Progress;
     var week = p.Week(AppState.Today);
     string[] days = ["M", "T", "W", "T", "F", "S", "S"];
-    var colours = new Dictionary<string, string> { ["book"] = "#C8652F", ["clock"] = "#2E6F95", ["mag"] = "#2FBF71", ["spark"] = "#7B5CFF", ["medal"] = "#D9822B", ["museum"] = "#9B4F96" };
+    var art = new Dictionary<string, (string Art, string Tint)>
+    {
+        ["book"] = ("books", "#ECE8FF"), ["clock"] = ("hourglass", "#DFF0FF"), ["mag"] = ("telescope", "#DDF6E8"),
+        ["spark"] = ("sparkles", "#FFE4F0"), ["medal"] = ("medal", "#FFF2C7"), ["museum"] = ("museum", "#FFE9DA"),
+    };
+    var badges = p.Badges(State.Catalog).ToList();
 }
-<div class="hero-stars row">
-    <Sunny Size="64" Mood="excited" />
-    <div class="grow"><b><Star Size="30" Color="#fff" />@p.TotalStars</b><span style="font-weight:600;color:#6E4A10;font-size:13.5px">stars collected</span></div>
+<div class="page-title"><h1>Rewards</h1></div>
+<div class="star-card">
+    <img src="@Theme.Art("star")" alt="" />
+    <div class="grow">
+        <b>@p.TotalStars</b>
+        <span>stars collected</span>
+        <div class="hero-bar"><span class="bar2"><i style="width:@(Math.Max(4, p.TotalStars * 100 / 75))%"></i></span><small>of 75</small></div>
+    </div>
 </div>
-<div class="card" style="margin:12px 16px 0;padding:12px 14px">
-    <div class="row" style="justify-content:space-between"><b style="font-size:15px">This week</b><span style="color:#D9822B;font-weight:700;font-size:13px">@week.Count(d => d) sunny days</span></div>
+<div class="card soft-card">
+    <div class="row" style="justify-content:space-between"><b style="font-size:16px">This week</b><span class="row" style="gap:4px;color:#C2410C;font-weight:800;font-size:13px"><img src="@Theme.Art("fire")" alt="" style="width:18px" />@week.Count(d => d) @(week.Count(d => d) == 1 ? "day" : "days")</span></div>
     <div class="week">
         @for (var i = 0; i < 7; i++)
         {
-            <div class="@(week[i] ? "on" : null)"><span><Icon Name="sun" Color="@(week[i] ? "#D9822B" : "#CDBFA9")" Size="18" /></span>@days[i]</div>
+            <div class="@(week[i] ? "on" : null)"><span>@if (week[i]) { <img src="@Theme.Art("sun")" alt="" /> }</span>@days[i]</div>
         }
     </div>
 </div>
-<div class="sec-h"><b>Badges</b><span>@p.Badges(State.Catalog).Count(b => b.Earned) of 6</span></div>
+<div class="sec-h"><b>Badges</b><span>@badges.Count(b => b.Earned) of @badges.Count</span></div>
 <div class="badges">
-    @foreach (var b in p.Badges(State.Catalog))
+    @foreach (var b in badges)
     {
-        var colour = colours[b.Icon];
-        <div class="badge card @(b.Earned ? "on" : null)">
-            <i style="@(b.Earned ? $"background:{colour};box-shadow:0 0 0 4px {colour}33" : null)"><Icon Name="@b.Icon" Color="@(b.Earned ? "#fff" : "#BCAE99")" Size="24" /></i>
+        var (img, tint) = art[b.Icon];
+        <div class="badge @(b.Earned ? "on" : null)" style="--t:@tint">
+            <img src="@Theme.Art(img)" alt="" />
             <p>@b.Name</p>
         </div>
     }

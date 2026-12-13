@@ -116,6 +116,8 @@ Not yet: music and sound effects, photos for most stages (they need permission t
 
 **Stories are missions (owner approved 2026-12-13).** Every story in `stories.json` starts with a mission for the child ("{Name}, Grandma's birthday is tomorrow!") and a goal shown on every screen. Each of the 5 stages is a try: the child taps the action, and the try ends ❌ (no) or ⚠️ (almost) with a short verdict. The last stage is AI: the child makes a choice, and the mission ends ✅. The sample design is `content/stories-v2/01-grandmas-birthday.md`. Years, photos, facts and quizzes stayed as they were.
 
+**Light look, real voice, real photos (owner asked 2026-12-13).** The design follows the owner's six Dribbble picks: soft lavender pages, white rounded cards, pastel tiles per book, 3D pictures (`wwwroot/art`, Fluent Emoji by Microsoft, MIT), the rounded Nunito font (`wwwroot/fonts`, OFL) and a floating tab bar. Story screens are light too. Sunny's voice is recorded: every line the app says is an MP3 in `wwwroot/voice`, made with the Kokoro voice model by `scripts/voice/record.py` (run it again after changing any line in `stories.json`; lines not recorded fall back to the phone's voice). 104 of 125 stages have a free photo from Wikimedia Commons (`scripts/photos/find.py` searches, `use.py` puts chosen ones in and writes credits); the Grown-ups screen lists every credit.
+
 ## 4. Pending, in order
 
 1. **Teacher fox:** the owner picks a route (section 2). If they choose the prompts route, they generate the images and save them in `prototype/img/teacher/fox/`. Then:

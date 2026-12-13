@@ -7,42 +7,51 @@
     var c = State.Catalog;
     var next = c.Story(p.Next(c));
     var resumed = p.ResumeStory == next.Number;
+    var name = string.IsNullOrEmpty(p.Name) ? "Explorer" : p.Name;
 }
-<div class="hello row">
-    <Sunny Size="46" Mood="happy" />
-    <div class="grow"><small>@Theme.Greeting(DateTime.Now)</small><b>@(string.IsNullOrEmpty(p.Name) ? "Explorer" : p.Name)</b></div>
-    <span class="chip"><Star Size="17" /> @p.TotalStars</span>
-    <span class="chip" style="color:#D9822B"><Icon Name="sun" Color="#D9822B" Size="17" /> @p.Week(AppState.Today).Count(d => d)</span>
-</div>
+<header class="hi">
+    <span class="face"><img src="@Theme.Art("child")" alt="" /></span>
+    <div class="grow"><b>Hi, @name</b><small>@Theme.Greeting(DateTime.Now)! Ready for a mission?</small></div>
+    <span class="pill-chip"><img src="@Theme.Art("star")" alt="" />@p.TotalStars</span>
+</header>
 
-<a class="continue duo" style="--c:@Theme.BookColour(next.Book)" href="story/@next.Number">
-    @if (next.Cover is { } cover) { <img src="@Theme.Asset(cover)" alt="" /> }
-    <span><span class="chip" style="height:26px;font-size:12px;color:var(--ink)">Book @next.Book · Story @next.Number</span></span>
-    <div>
+<a class="hero" href="story/@next.Number">
+    <div class="hero-text">
+        <span class="kicker">Today's mission</span>
         <h2>@next.Title</h2>
         <p>@next.Question</p>
-        <div class="row">
-            <span class="btn by grow" style="min-height:46px;font-size:16px"><Icon Name="play" Size="15" /> @(resumed ? "Continue" : p.IsDone(next.Number) ? "Play again" : "Start")</span>
-            <span style="width:92px;font-size:12px;font-weight:600">@p.DoneCount of @c.Stories.Count stories<span class="bar" style="display:block;margin-top:4px"><i style="width:@(p.DoneCount * 100 / c.Stories.Count)%"></i></span></span>
-        </div>
+        <div class="hero-bar"><span class="bar2"><i style="width:@(Math.Max(4, p.DoneCount * 100 / c.Stories.Count))%"></i></span><small>@p.DoneCount/@c.Stories.Count</small></div>
+        <span class="btn bk hero-go"><Icon Name="play" Size="14" /> @(resumed ? "Continue" : p.IsDone(next.Number) ? "Play again" : "Let's go")</span>
     </div>
+    <img class="hero-kid" src="@Theme.Art("student")" alt="" />
+    <img class="hero-spark" src="@Theme.Art("sparkles")" alt="" />
 </a>
 
+<div class="stat-row">
+    <div class="mini" style="background:#FFF2C7"><img src="@Theme.Art("fire")" alt="" /><span><b>@p.Week(AppState.Today).Count(d => d)</b>days this week</span></div>
+    <div class="mini" style="background:#DDF6E8"><img src="@Theme.Art("trophy")" alt="" /><span><b>@p.DoneCount</b>missions done</span></div>
+</div>
+
 <div class="sec-h"><b>My books</b><span>@p.DoneCount of @c.Stories.Count stories</span></div>
-<div class="shelf">
+<div class="tiles">
     @for (var b = 1; b <= c.Books.Count; b++)
     {
         var book = b;
         var first = c.InBook(book).First();
         var open = p.IsUnlocked(first.Number);
         var done = p.BookDone(c, book);
-        <a class="book @(open ? null : "locked")" href="@(open ? $"book/{book}" : null)">
-            <div class="duo" style="--c:@Theme.BookColour(book)">
-                @if (first.Cover is { } img) { <img src="@Theme.Asset(img)" alt="" /> }
-                <div class="row" style="justify-content:space-between"><span class="n">@book</span>@if (!open) { <Icon Name="lock" Color="#8E7F6C" Size="16" /> }</div>
-                @if (open) { <span class="bar"><i style="width:@(done * 20)%"></i></span> }
-            </div>
-            <div class="t">@c.BookTitle(book)</div>
+        <a class="tile @(open ? null : "locked") @(book == c.Books.Count && c.Books.Count % 2 == 1 ? "wide" : null)" href="@(open ? $"book/{book}" : null)" style="--t:@Theme.BookTint(book);--d:@Theme.BookDeep(book)">
+            <img src="@Theme.BookArt(book)" alt="" />
+            <b>@c.BookTitle(book)</b>
+            @if (open)
+            {
+                <small>@done of 5 stories</small>
+                <span class="bar2"><i style="width:@(Math.Max(4, done * 20))%"></i></span>
+            }
+            else
+            {
+                <small class="row" style="gap:4px"><Icon Name="lock" Size="13" /> Opens after Book @(book - 1)</small>
+            }
         </a>
     }
 </div>

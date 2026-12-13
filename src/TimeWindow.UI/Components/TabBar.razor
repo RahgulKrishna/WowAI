@@ -1,8 +1,9 @@
-<nav class="tabs">
+@* The floating tab bar: a white pill above the bottom edge; the open tab is a violet circle with its name. *@
+<nav class="tabs" aria-label="Main">
     @foreach (var (href, label, icon) in Tabs)
     {
-        <NavLink href="@href" Match="@(href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)" ActiveClass="active">
-            <span><Icon Name="@icon" Size="22" /></span>@label
+        <NavLink href="@href" Match="@(href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)" ActiveClass="active" aria-label="@label">
+            <span class="ti"><Icon Name="@icon" Size="22" /></span><span class="tl">@label</span>
         </NavLink>
     }
 </nav>

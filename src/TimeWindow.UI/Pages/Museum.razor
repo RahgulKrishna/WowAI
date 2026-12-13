@@ -6,9 +6,9 @@
     var p = State.Progress;
     var shown = _book == 0 ? c.Stories : c.InBook(_book).ToList();
 }
-<div class="title-row">
-    <Sunny Size="58" Mood="love" />
-    <div><h1>My museum</h1><p>@p.DoneCount of @c.Stories.Count objects</p></div>
+<div class="page-title row">
+    <div class="grow"><h1>My museum</h1><p>@p.DoneCount of @c.Stories.Count objects found</p></div>
+    <img src="@Theme.Art("museum")" alt="" style="width:64px" />
 </div>
 <div class="filter">
     <button class="chip @(_book == 0 ? "on" : null)" @onclick="() => _book = 0">All</button>
@@ -23,11 +23,10 @@
     {
         var have = p.IsDone(s.Number);
         <div class="exhibit @(have ? null : "locked")">
-            <div class="duo clean" style="--c:@Theme.BookColour(s.Book)">
+            <div class="duo clean" style="--c:@Theme.BookTint(s.Book)">
                 @if (s.Cover is { } img) { <img src="@Theme.Asset(img)" alt="" /> }
                 @if (!have) { <span class="lock"><Icon Name="lock" Color="#9A8A76" Size="20" /></span> }
             </div>
-            <div class="stand"></div>
             <p>@(have ? s.MuseumObject : "?")</p>
         </div>
     }

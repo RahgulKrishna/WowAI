@@ -19,7 +19,7 @@
     {
      "title": "Runners and riders",
      "year": "Long ago",
-     "picture": "A dak runner with a spear and bells (old print)",
+     "picture": "have:s1_0",
      "mood": "wow",
      "line": "We open the Time Window to long ago. Runners carried letters from village to village, ringing bells as they ran. Send him off!",
      "howHard": "Weeks · many runners",
@@ -153,7 +153,7 @@
     {
      "title": "Drums and smoke",
      "year": "Long ago",
-     "picture": "Talking drums or a hilltop signal fire (old print)",
+     "picture": "have:s2_0",
      "mood": "wow",
      "line": "Long ago, people beat drums and lit smoke fires on hills to send signals. Send one!",
      "howHard": "Simple signals only",
@@ -165,7 +165,7 @@
     {
      "title": "The telephone",
      "year": "1876",
-     "picture": "An old wall telephone with a handle",
+     "picture": "have:s2_1",
      "mood": "excited",
      "line": "The telephone carries your voice down a wire! Turn the handle and ask the operator to connect you.",
      "howHard": "Minutes to connect · an operator",
@@ -177,7 +177,7 @@
     {
      "title": "Mobile phones",
      "year": "1973",
-     "picture": "An early brick-shaped mobile phone",
+     "picture": "have:s2_2",
      "mood": "happy",
      "line": "Mobile phones! You can call from anywhere, even outside.",
      "howHard": "Seconds · just you",
@@ -201,7 +201,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A phone showing two languages side by side",
+     "picture": "have:s2_4",
      "mood": "love",
      "line": "AI can help! It turns their French into English words on the screen as they talk, and your words into French.",
      "howHard": "Instant · any language",
@@ -287,7 +287,7 @@
     {
      "title": "Asking elders",
      "year": "Long ago",
-     "picture": "Elders telling stories under a tree (painting)",
+     "picture": "have:s3_0",
      "mood": "happy",
      "line": "Long ago, you asked the wisest person in the village. Knock on her door!",
      "howHard": "Only what people remembered",
@@ -311,7 +311,7 @@
     {
      "title": "Encyclopedias",
      "year": "1768",
-     "picture": "A row of old encyclopedia books",
+     "picture": "have:s3_2",
      "mood": "think",
      "line": "An encyclopedia puts answers in one set of books, from A to Z. Turn to S, for sky!",
      "howHard": "Minutes · look up the letter",
@@ -335,7 +335,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A phone explaining the Moon with a picture",
+     "picture": "have:s3_4",
      "mood": "love",
      "line": "AI can explain it simply, and show where each fact comes from, so you can check it yourself.",
      "howHard": "Seconds · ask, then check",
@@ -445,7 +445,7 @@
     {
      "title": "Machines check tests",
      "year": "1937",
-     "picture": "A bubble answer sheet and pencil",
+     "picture": "have:s4_2",
      "mood": "excited",
      "line": "A machine checks test answers, fast! Feed in Meena's answer sheet.",
      "howHard": "Minutes to check a pile",
@@ -555,7 +555,7 @@
     {
      "title": "Someone reads to you",
      "year": "Long ago",
-     "picture": "A person reading aloud (painting)",
+     "picture": "have:s5_0",
      "mood": "think",
      "line": "Long ago, someone had to read the book aloud to you. Ask a friend!",
      "howHard": "Always need a helper",
@@ -567,7 +567,7 @@
     {
      "title": "Braille",
      "year": "1824",
-     "picture": "Braille dots on paper (close-up)",
+     "picture": "have:s5_1",
      "mood": "wow",
      "line": "Louis Braille made raised dots you read with your fingertips. Feel the dots!",
      "howHard": "Read alone · special books",
@@ -579,7 +579,7 @@
     {
      "title": "Talking books",
      "year": "1930s",
-     "picture": "An old record player playing a talking book",
+     "picture": "have:s5_2",
      "mood": "happy",
      "line": "Talking books! An actor reads a whole book onto a record.",
      "howHard": "Only recorded books",
@@ -689,7 +689,7 @@
     {
      "title": "The stars",
      "year": "Long ago",
-     "picture": "A starry night sky (NASA)",
+     "picture": "have:s6_0",
      "mood": "wow",
      "line": "Long ago, travellers found their way by the stars. Find the bright Pole Star!",
      "howHard": "Only on clear nights",
@@ -701,7 +701,7 @@
     {
      "title": "The compass",
      "year": "Over 900 years ago",
-     "picture": "An old magnetic compass",
+     "picture": "have:s6_1",
      "mood": "happy",
      "line": "A compass needle always points north. Turn and follow it!",
      "howHard": "Any weather · still need a map",
@@ -713,7 +713,7 @@
     {
      "title": "Paper maps",
      "year": "1500s",
-     "picture": "An old paper map",
+     "picture": "have:s6_2",
      "mood": "think",
      "line": "Paper maps show every road. Unfold it!",
      "howHard": "Easy to get lost",
@@ -725,7 +725,7 @@
     {
      "title": "GPS",
      "year": "1995",
-     "picture": "A satellite above Earth (NASA)",
+     "picture": "have:s6_3",
      "mood": "excited",
      "line": "GPS! Satellites tell you exactly where you are.",
      "howHard": "A dot on the map",
@@ -823,7 +823,7 @@
     {
      "title": "Walking and carts",
      "year": "Long ago",
-     "picture": "A bullock cart on a village road",
+     "picture": "have:s7_0",
      "mood": "happy",
      "line": "Long ago, people walked, or rode in carts. Climb on the bullock cart!",
      "howHard": "A whole day to the next town",
@@ -835,7 +835,7 @@
     {
      "title": "The first cars",
      "year": "1886",
-     "picture": "Carl Benz's first motor car",
+     "picture": "have:s7_1",
      "mood": "wow",
      "line": "The first car! In 1888 Bertha Benz drove one on a long trip, the first ever.",
      "howHard": "As fast as a bicycle · very few cars",
@@ -847,7 +847,7 @@
     {
      "title": "Cars for everyone",
      "year": "1908",
-     "picture": "A Ford Model T and a factory line",
+     "picture": "have:s7_2",
      "mood": "excited",
      "line": "The Model T made cars cheap enough for many families.",
      "howHard": "Much faster · millions of cars",
@@ -859,7 +859,7 @@
     {
      "title": "Computers in cars",
      "year": "1990s",
-     "picture": "A car dashboard with a map screen",
+     "picture": "have:s7_3",
      "mood": "think",
      "line": "Computers help the brakes stop safely, even on wet roads.",
      "howHard": "Driver does everything, with helpers",
@@ -871,7 +871,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A car with cameras and sensors",
+     "picture": "have:s7_4",
      "mood": "love",
      "line": "AI cameras watch the road and warn the driver: cyclist ahead!",
      "howHard": "Driver helped by AI",
@@ -953,7 +953,7 @@
     {
      "title": "The first trains",
      "year": "1853",
-     "picture": "An early steam train (old print)",
+     "picture": "have:s8_0",
      "mood": "wow",
      "line": "In 1853 India's first passenger train ran from Bombay to Thane! Wave it off.",
      "howHard": "A new adventure",
@@ -965,7 +965,7 @@
     {
      "title": "Flags and signals",
      "year": "1800s",
-     "picture": "A station master with a flag and lamp",
+     "picture": "have:s8_1",
      "mood": "happy",
      "line": "Signalmen waved flags and moved signals so trains didn't crash.",
      "howHard": "People watched every train",
@@ -977,7 +977,7 @@
     {
      "title": "Paper tickets and queues",
      "year": "1900s",
-     "picture": "A busy ticket counter (old photo)",
+     "picture": "have:s8_2",
      "mood": "think",
      "line": "Paper tickets! Join the queue at the ticket window.",
      "howHard": "Hours in the queue",
@@ -989,7 +989,7 @@
     {
      "title": "Computer tickets",
      "year": "1986",
-     "picture": "A printed computer train ticket",
+     "picture": "have:s8_3",
      "mood": "excited",
      "line": "Computers book seats in seconds, from many stations.",
      "howHard": "Minutes · from home",
@@ -1001,7 +1001,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A phone app showing a live train position",
+     "picture": "have:s8_4",
      "mood": "love",
      "line": "AI predicts when the train will really come, and how full each train will be.",
      "howHard": "Live times · safer trains",
@@ -1087,7 +1087,7 @@
     {
      "title": "Dreams and kites",
      "year": "Long ago",
-     "picture": "Kites in the sky; a bird in flight",
+     "picture": "have:s9_0",
      "mood": "think",
      "line": "Long ago, people only dreamed of flying, and flew kites. Fly one!",
      "howHard": "Only dreams",
@@ -1099,7 +1099,7 @@
     {
      "title": "The first plane",
      "year": "1903",
-     "picture": "The Wright brothers' first flight (old photo)",
+     "picture": "have:s9_1",
      "mood": "wow",
      "line": "In 1903 the Wright brothers flew the first plane, for 12 seconds!",
      "howHard": "12 seconds · 1 pilot",
@@ -1111,7 +1111,7 @@
     {
      "title": "Autopilot",
      "year": "1914",
-     "picture": "An old aeroplane cockpit",
+     "picture": "have:s9_2",
      "mood": "excited",
      "line": "An autopilot holds the plane steady, so the pilots can rest.",
      "howHard": "Pilots watch everything",
@@ -1123,7 +1123,7 @@
     {
      "title": "Jet airliners",
      "year": "1950s",
-     "picture": "A jet airliner taking off",
+     "picture": "have:s9_3",
      "mood": "happy",
      "line": "Jet airliners fly high, above most storms.",
      "howHard": "Hours, not weeks",
@@ -1135,7 +1135,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A plane on a weather map avoiding a storm",
+     "picture": "have:s9_4",
      "mood": "love",
      "line": "AI studies the weather radar and helps pilots and controllers find the smoothest way down.",
      "howHard": "Safer, greener flights",
@@ -1221,7 +1221,7 @@
     {
      "title": "Horses and riders",
      "year": "1860",
-     "picture": "Pony Express rider (old print)",
+     "picture": "have:s10_0",
      "mood": "wow",
      "line": "In 1860 Pony Express riders galloped across America with the mail. Giddy up!",
      "howHard": "About 10 days across a country",
@@ -1245,7 +1245,7 @@
     {
      "title": "Barcodes and tracking",
      "year": "1990s",
-     "picture": "A parcel with a barcode label",
+     "picture": "have:s10_2",
      "mood": "excited",
      "line": "A barcode lets you track your parcel. Scan it!",
      "howHard": "You could track it",
@@ -1355,7 +1355,7 @@
     {
      "title": "Swapping",
      "year": "Long ago",
-     "picture": "A village market with grain and pots (painting)",
+     "picture": "have:s11_0",
      "mood": "think",
      "line": "Long ago, people swapped things. Offer your pencil for mangoes!",
      "howHard": "Could take days · find the right person",
@@ -1367,7 +1367,7 @@
     {
      "title": "Coins",
      "year": "About 2,600 years ago",
-     "picture": "Old punch-marked coins from India",
+     "picture": "have:s11_1",
      "mood": "wow",
      "line": "Coins! Everyone agrees what they're worth.",
      "howHard": "Count coins by hand",
@@ -1379,7 +1379,7 @@
     {
      "title": "Cash registers",
      "year": "1879",
-     "picture": "An old brass cash register",
+     "picture": "have:s11_2",
      "mood": "happy",
      "line": "A cash register adds up the price and keeps the money safe.",
      "howHard": "Shopkeeper types every price",
@@ -1391,7 +1391,7 @@
     {
      "title": "Barcodes and cards",
      "year": "1974",
-     "picture": "A barcode scanner at a shop counter",
+     "picture": "have:s11_3",
      "mood": "excited",
      "line": "Beep! A barcode tells the price, and a card pays.",
      "howHard": "A few minutes in line",
@@ -1489,7 +1489,7 @@
     {
      "title": "Washing by hand",
      "year": "Long ago",
-     "picture": "Washing clothes at a river ghat (old photo)",
+     "picture": "have:s12_0",
      "mood": "think",
      "line": "Long ago, everything was scrubbed by hand. Scrub, scrub!",
      "howHard": "A whole day · tired arms",
@@ -1501,7 +1501,7 @@
     {
      "title": "Washboards and hand machines",
      "year": "1800s",
-     "picture": "A washboard and a hand-cranked washer",
+     "picture": "have:s12_1",
      "mood": "happy",
      "line": "Washboards and machines with a handle to turn!",
      "howHard": "Hours of turning a handle",
@@ -1513,7 +1513,7 @@
     {
      "title": "The vacuum cleaner",
      "year": "1901",
-     "picture": "An early horse-drawn vacuum cleaner (old photo)",
+     "picture": "have:s12_2",
      "mood": "wow",
      "line": "The vacuum cleaner sucks up dust!",
      "howHard": "One big machine for a whole street",
@@ -1525,7 +1525,7 @@
     {
      "title": "Electric washing machines",
      "year": "1900s",
-     "picture": "A washing machine in a home",
+     "picture": "have:s12_3",
      "mood": "excited",
      "line": "Electric washing machines wash clothes by themselves.",
      "howHard": "An hour · press start",
@@ -1537,7 +1537,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A robot vacuum cleaner on a floor",
+     "picture": "have:s12_4",
      "mood": "love",
      "line": "A robot vacuum with AI maps every room, and goes around toys and socks.",
      "howHard": "Automatic · while you play",
@@ -1647,7 +1647,7 @@
     {
      "title": "Refrigerators",
      "year": "Early 1900s",
-     "picture": "An old refrigerator",
+     "picture": "have:s13_2",
      "mood": "excited",
      "line": "The refrigerator keeps food cold all the time.",
      "howHard": "Fresh for days",
@@ -1659,7 +1659,7 @@
     {
      "title": "Microwave ovens",
      "year": "1947",
-     "picture": "An early microwave oven",
+     "picture": "have:s13_3",
      "mood": "think",
      "line": "The microwave heats food in minutes.",
      "howHard": "Minutes to heat",
@@ -1671,7 +1671,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A phone suggesting a recipe from foods in the fridge",
+     "picture": "have:s13_4",
      "mood": "love",
      "line": "A smart fridge camera sees what's inside. AI reminds you before food goes bad, and suggests what to make.",
      "howHard": "Smart cooking · less waste",
@@ -1757,7 +1757,7 @@
     {
      "title": "Fire and oil lamps",
      "year": "Long ago",
-     "picture": "A brass oil lamp (vilakku) glowing",
+     "picture": "have:s14_0",
      "mood": "happy",
      "line": "Long ago, people used fire and oil lamps. Light one!",
      "howHard": "Dim light · smoke",
@@ -1769,7 +1769,7 @@
     {
      "title": "The light bulb",
      "year": "1879",
-     "picture": "Edison's early light bulb",
+     "picture": "have:s14_1",
      "mood": "wow",
      "line": "In 1879 Edison made a light bulb that lasted a long time!",
      "howHard": "Bright · needs wires",
@@ -1781,7 +1781,7 @@
     {
      "title": "Power stations",
      "year": "1882",
-     "picture": "An early power station (old photo)",
+     "picture": "have:s14_2",
      "mood": "excited",
      "line": "Power stations send electricity to homes through wires.",
      "howHard": "Power for whole towns",
@@ -1793,7 +1793,7 @@
     {
      "title": "Solar panels",
      "year": "1954",
-     "picture": "Solar panels on a roof",
+     "picture": "have:s14_3",
      "mood": "think",
      "line": "Solar panels make power from sunshine.",
      "howHard": "Only when the Sun shines",
@@ -1805,7 +1805,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A smart home app and a city at night",
+     "picture": "have:s14_4",
      "mood": "love",
      "line": "AI saves the day's sunshine in a battery, and turns off lights in empty rooms.",
      "howHard": "Less waste · cleaner power",
@@ -1891,7 +1891,7 @@
     {
      "title": "Bucket chains",
      "year": "Long ago",
-     "picture": "People passing buckets of water (old print)",
+     "picture": "have:s15_0",
      "mood": "think",
      "line": "Long ago, people shouted warnings and passed buckets to fight fires.",
      "howHard": "Slow · everyone helps",
@@ -1903,7 +1903,7 @@
     {
      "title": "Fire engines",
      "year": "1800s",
-     "picture": "A horse-drawn steam fire engine",
+     "picture": "have:s15_1",
      "mood": "wow",
      "line": "Fire engines rush to help!",
      "howHard": "Horses must be ready",
@@ -1915,7 +1915,7 @@
     {
      "title": "Emergency phone numbers",
      "year": "1937",
-     "picture": "An old telephone with a dial",
+     "picture": "have:s15_2",
      "mood": "excited",
      "line": "In 1937 London started 999, the first emergency phone number.",
      "howHard": "Minutes for help",
@@ -1939,7 +1939,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A phone showing a flood alert map",
+     "picture": "have:s15_4",
      "mood": "love",
      "line": "AI studies the storm and warns each street on people's phones, in each family's own language.",
      "howHard": "Warning before danger",
@@ -2025,7 +2025,7 @@
     {
      "title": "Handmade",
      "year": "Long ago",
-     "picture": "A weaver at a handloom (old photo)",
+     "picture": "have:s16_0",
      "mood": "happy",
      "line": "Long ago, everything was made by hand. Carve a car!",
      "howHard": "Days for one thing",
@@ -2037,7 +2037,7 @@
     {
      "title": "Machines and factories",
      "year": "1800s",
-     "picture": "A factory with steam machines (old print)",
+     "picture": "have:s16_1",
      "mood": "wow",
      "line": "Machines in factories cut the parts fast.",
      "howHard": "Many things a day",
@@ -2049,7 +2049,7 @@
     {
      "title": "Assembly lines",
      "year": "1913",
-     "picture": "A car assembly line (old photo)",
+     "picture": "have:s16_2",
      "mood": "excited",
      "line": "In 1913 Henry Ford's moving assembly line passed each car along.",
      "howHard": "Much faster · tiring jobs",
@@ -2061,7 +2061,7 @@
     {
      "title": "Robot arms",
      "year": "1961",
-     "picture": "A robot arm in a factory",
+     "picture": "have:s16_3",
      "mood": "think",
      "line": "Robot arms paint and fit parts, again and again.",
      "howHard": "Strong · same move every time",
@@ -2073,7 +2073,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A camera checking parts on a factory line",
+     "picture": "have:s16_4",
      "mood": "love",
      "line": "AI cameras check every car and catch broken parts before they're packed.",
      "howHard": "Fast · near-perfect",
@@ -2159,7 +2159,7 @@
     {
      "title": "Hands and bullocks",
      "year": "Long ago",
-     "picture": "A farmer ploughing with bullocks",
+     "picture": "have:s17_0",
      "mood": "happy",
      "line": "Long ago, farmers carried water with buckets and bullocks.",
      "howHard": "Weeks of ploughing",
@@ -2183,7 +2183,7 @@
     {
      "title": "Better seeds and water",
      "year": "1960s",
-     "picture": "Green rice fields with water channels",
+     "picture": "have:s17_2",
      "mood": "excited",
      "line": "Canals and better seeds brought more water and food.",
      "howHard": "Much more food",
@@ -2207,7 +2207,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A drone flying over a field",
+     "picture": "have:s17_4",
      "mood": "love",
      "line": "AI looks at photos of each plant and shows which ones are thirsty, and which leaves are sick.",
      "howHard": "Less water · more food",
@@ -2317,7 +2317,7 @@
     {
      "title": "Film cameras",
      "year": "1888",
-     "picture": "An early Kodak box camera",
+     "picture": "have:s18_2",
      "mood": "excited",
      "line": "Film cameras: click! Then wait for the photos to be printed.",
      "howHard": "Days to see it",
@@ -2329,7 +2329,7 @@
     {
      "title": "Digital cameras",
      "year": "1975",
-     "picture": "An early digital camera",
+     "picture": "have:s18_3",
      "mood": "think",
      "line": "Digital cameras show the photo at once.",
      "howHard": "See it right away",
@@ -2341,7 +2341,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A phone taking a clear photo at night",
+     "picture": "have:s18_4",
      "mood": "love",
      "line": "The AI in a phone camera takes many shots in a burst, and finds the sharpest one.",
      "howHard": "A blink · great photos",
@@ -2431,7 +2431,7 @@
     {
      "title": "Live music only",
      "year": "Long ago",
-     "picture": "Musicians with veena and mridangam (painting)",
+     "picture": "have:s19_0",
      "mood": "happy",
      "line": "Long ago, music was only live. Sing it!",
      "howHard": "Only live · no replay",
@@ -2455,7 +2455,7 @@
     {
      "title": "Radio",
      "year": "1920s",
-     "picture": "An old radio set",
+     "picture": "have:s19_2",
      "mood": "excited",
      "line": "Radio sends music through the air.",
      "howHard": "Listen at home",
@@ -2577,7 +2577,7 @@
     {
      "title": "Account books",
      "year": "1800s",
-     "picture": "An old account book with handwriting",
+     "picture": "have:s20_1",
      "mood": "think",
      "line": "Write every sale in an account book.",
      "howHard": "Hours of adding",
@@ -2589,7 +2589,7 @@
     {
      "title": "Calculators",
      "year": "1642 and 1970s",
-     "picture": "An old mechanical calculator; a pocket calculator",
+     "picture": "have:s20_2",
      "mood": "wow",
      "line": "Calculators add up in a blink.",
      "howHard": "Seconds per sum",
@@ -2601,7 +2601,7 @@
     {
      "title": "Spreadsheets",
      "year": "1979",
-     "picture": "A computer spreadsheet",
+     "picture": "have:s20_3",
      "mood": "excited",
      "line": "A spreadsheet adds up the columns by itself.",
      "howHard": "Whole tables at once",
@@ -2613,7 +2613,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A phone showing a spending chart",
+     "picture": "have:s20_4",
      "mood": "love",
      "line": "AI reads the sheet and spots the pattern: mint lemonade sold best on hot days!",
      "howHard": "Seconds · mistakes caught",
@@ -2711,7 +2711,7 @@
     {
      "title": "The stethoscope",
      "year": "1816",
-     "picture": "An early wooden stethoscope",
+     "picture": "have:s21_1",
      "mood": "wow",
      "line": "In 1816 Laennec made the stethoscope, to hear the lungs.",
      "howHard": "Hear the heart · lub-dub",
@@ -2723,7 +2723,7 @@
     {
      "title": "X-rays",
      "year": "1895",
-     "picture": "The first X-ray of a hand (old photo)",
+     "picture": "have:s21_2",
      "mood": "excited",
      "line": "X-rays can see inside the body!",
      "howHard": "See bones",
@@ -2747,7 +2747,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "An eye scan on a screen with a doctor",
+     "picture": "have:s21_4",
      "mood": "love",
      "line": "AI helps the doctor look through the pictures and points to the spot to check. The doctor decides.",
      "howHard": "Early help · doctor decides",
@@ -2837,7 +2837,7 @@
     {
      "title": "Medicine from plants",
      "year": "Long ago",
-     "picture": "Neem and tulsi leaves (botanical drawing)",
+     "picture": "have:s22_0",
      "mood": "happy",
      "line": "Long ago, healers tried plants, one by one.",
      "howHard": "Try and learn · many years",
@@ -2861,7 +2861,7 @@
     {
      "title": "Big labs",
      "year": "1950s",
-     "picture": "A science lab with test tubes",
+     "picture": "have:s22_2",
      "mood": "think",
      "line": "Big labs test thousands of chemicals.",
      "howHard": "10 years or more",
@@ -2873,7 +2873,7 @@
     {
      "title": "Computers help",
      "year": "1990s",
-     "picture": "A 3D molecule on a computer screen",
+     "picture": "have:s22_3",
      "mood": "excited",
      "line": "Computers help sort the test results.",
      "howHard": "Faster tests",
@@ -2885,7 +2885,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A colourful 3D protein shape",
+     "picture": "have:s22_4",
      "mood": "love",
      "line": "AI predicts the shapes of the germ's parts and suggests which medicines might fit, so scientists test the best ideas first.",
      "howHard": "Seconds, not years",
@@ -2975,7 +2975,7 @@
     {
      "title": "Watching the sky",
      "year": "Long ago",
-     "picture": "Dark monsoon clouds over fields",
+     "picture": "have:s23_0",
      "mood": "think",
      "line": "Long ago, people watched the clouds and the birds.",
      "howHard": "A good guess for today",
@@ -2987,7 +2987,7 @@
     {
      "title": "Weather instruments",
      "year": "1600s",
-     "picture": "An old barometer and thermometer",
+     "picture": "have:s23_1",
      "mood": "wow",
      "line": "In the 1600s people made thermometers and barometers to measure the air.",
      "howHard": "Measure today",
@@ -2999,7 +2999,7 @@
     {
      "title": "Weather offices",
      "year": "1875",
-     "picture": "An old weather station",
+     "picture": "have:s23_2",
      "mood": "happy",
      "line": "In 1875 India started its weather office.",
      "howHard": "Forecasts for a day",
@@ -3023,7 +3023,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A phone weather app with a rain map",
+     "picture": "have:s23_4",
      "mood": "love",
      "line": "AI learns from years of weather and today's satellite pictures, and forecasts rain hour by hour.",
      "howHard": "Minutes · days ahead",
@@ -3109,7 +3109,7 @@
     {
      "title": "Tracking footprints",
      "year": "Long ago",
-     "picture": "A tiger pawprint (pugmark) in mud",
+     "picture": "have:s24_0",
      "mood": "think",
      "line": "Long ago, rangers tracked pugmarks: tiger footprints!",
      "howHard": "Months · many guesses",
@@ -3121,7 +3121,7 @@
     {
      "title": "Camera traps",
      "year": "1990s",
-     "picture": "A camera trap tied to a tree",
+     "picture": "have:s24_1",
      "mood": "wow",
      "line": "Camera traps take a photo when an animal walks past.",
      "howHard": "Thousands of photos",
@@ -3133,7 +3133,7 @@
     {
      "title": "Radio collars",
      "year": "1990s",
-     "picture": "A scientist with a radio antenna",
+     "picture": "have:s24_2",
      "mood": "happy",
      "line": "Radio collars show where an animal goes.",
      "howHard": "Follow a few animals",
@@ -3145,7 +3145,7 @@
     {
      "title": "Millions of photos",
      "year": "2000s",
-     "picture": "Many camera-trap photos of animals",
+     "picture": "have:s24_3",
      "mood": "oops",
      "line": "Now there are millions of photos to look through.",
      "howHard": "Too many to check",
@@ -3157,7 +3157,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A tiger photo with its stripe pattern matched",
+     "picture": "have:s24_4",
      "mood": "love",
      "line": "AI sorts the photos in minutes, and tells tigers apart by their stripes, like fingerprints.",
      "howHard": "Faster count · better protection",
@@ -3247,7 +3247,7 @@
     {
      "title": "Watching the sky",
      "year": "Long ago",
-     "picture": "A starry sky over an old observatory (Jantar Mantar)",
+     "picture": "have:s25_0",
      "mood": "wow",
      "line": "Long ago, people looked up at the Moon and wondered.",
      "howHard": "Eyes only",
@@ -3259,7 +3259,7 @@
     {
      "title": "Telescopes",
      "year": "1609",
-     "picture": "An old telescope",
+     "picture": "have:s25_1",
      "mood": "excited",
      "line": "In 1609 Galileo saw craters on the Moon with a telescope!",
      "howHard": "See far · from Earth",
@@ -3271,7 +3271,7 @@
     {
      "title": "People on the Moon",
      "year": "1969",
-     "picture": "Astronaut on the Moon (NASA)",
+     "picture": "have:s25_2",
      "mood": "love",
      "line": "In 1969 astronauts landed on the Moon!",
      "howHard": "Brave astronauts · years of work",
@@ -3295,7 +3295,7 @@
     {
      "title": "Now, with AI",
      "year": "Today",
-     "picture": "A rover on Mars (NASA)",
+     "picture": "have:s25_4",
      "mood": "love",
      "line": "AI helps the rover spot rocks and craters in its pictures, and plan a safe path.",
      "howHard": "Drives itself · far away",

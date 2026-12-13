@@ -3,21 +3,21 @@
 @inject NavigationManager Nav
 
 @{ var p = State.Progress; }
-<div style="text-align:center;padding-top:20px">
-    <div class="avatar">@(string.IsNullOrEmpty(p.Name) ? "?" : p.Name[..1].ToUpperInvariant())</div>
-    <h1 style="font-size:24px;font-weight:800;margin-top:12px">@(string.IsNullOrEmpty(p.Name) ? "Explorer" : p.Name)</h1>
-    <span class="chip" style="margin-top:6px;background:#E3F6EA;color:#167A45;box-shadow:none">@Theme.AgeLabel(p.Age)</span>
+<div class="me-head">
+    <span class="me-face"><img src="@Theme.Art("child")" alt="" /></span>
+    <h1>@(string.IsNullOrEmpty(p.Name) ? "Explorer" : p.Name)</h1>
+    <span class="pill-chip" style="margin-top:6px">@Theme.AgeLabel(p.Age)</span>
 </div>
 <div class="stats">
-    <div class="card"><b>@p.DoneCount</b><span>stories</span></div>
-    <div class="card"><b>@p.TotalStars</b><span>stars</span></div>
-    <div class="card"><b>@p.DoneCount</b><span>objects</span></div>
+    <div style="--t:#ECE8FF"><img src="@Theme.Art("trophy")" alt="" /><b>@p.DoneCount</b><span>missions</span></div>
+    <div style="--t:#FFF2C7"><img src="@Theme.Art("star")" alt="" /><b>@p.TotalStars</b><span>stars</span></div>
+    <div style="--t:#DDF6E8"><img src="@Theme.Art("museum")" alt="" /><b>@p.DoneCount</b><span>objects</span></div>
 </div>
 <div class="card list">
-    <button @onclick="() => Toggle(read: true)"><Icon Name="spk" Color="#8A6022" Size="21" /><span class="grow">Sunny reads aloud</span><span class="toggle @(p.ReadAloud ? null : "off")"></span></button>
-    <button @onclick="() => Toggle(read: false)"><Icon Name="note" Color="#8A6022" Size="21" /><span class="grow">Music and sounds</span><span class="toggle @(p.Sounds ? null : "off")"></span></button>
+    <button @onclick="() => Toggle(read: true)"><span class="li-ic" style="background:#ECE8FF"><Icon Name="spk" Color="#5B4BD9" Size="19" /></span><span class="grow">Sunny reads aloud</span><span class="toggle @(p.ReadAloud ? null : "off")"></span></button>
+    <button @onclick="() => Toggle(read: false)"><span class="li-ic" style="background:#FFE4F0"><Icon Name="note" Color="#C2417F" Size="19" /></span><span class="grow">Music and sounds</span><span class="toggle @(p.Sounds ? null : "off")"></span></button>
+    <button @onclick="@(() => Nav.NavigateTo("grownups"))"><span class="li-ic" style="background:#DFF0FF"><Icon Name="lock" Color="#2B6CB0" Size="19" /></span><span class="grow">Grown-ups</span><Icon Name="arrow" Color="var(--faint)" Size="16" /></button>
 </div>
-<button class="btn bw" style="margin:14px 16px 20px;min-height:50px;font-size:15px;color:var(--soft)" @onclick="@(() => Nav.NavigateTo("grownups"))"><Icon Name="lock" Size="18" /> Grown-ups</button>
 
 @code {
     private async Task Toggle(bool read)

@@ -18,6 +18,8 @@
   <ItemGroup>
     <!-- the stories, read straight from the assembly so the app needs no network or file access -->
     <EmbeddedResource Include="wwwroot\stories.json" LogicalName="stories.json" />
+    <EmbeddedResource Include="wwwroot\img\credits.json" LogicalName="credits.json" Condition="Exists('wwwroot\img\credits.json')" />
+    <EmbeddedResource Include="wwwroot\voice\index.json" LogicalName="voice.json" Condition="Exists('wwwroot\voice\index.json')" />
   </ItemGroup>
 
   <ItemGroup>

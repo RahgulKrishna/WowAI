@@ -9,5 +9,6 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 
 builder.Services.AddSingleton<AppState>();
 builder.Services.AddSingleton<ISpeech, BrowserSpeech>();
+builder.Services.AddSingleton<Voice>();
 
 await builder.Build().RunAsync();

@@ -1,16 +1,26 @@
 @page "/welcome"
 @layout BareLayout
 @inject AppState State
-@inject ISpeech Speech
+@inject Voice Speech
 @inject NavigationManager Nav
 
 @if (_step == 0)
 {
-    <div class="screen splash" @onclick="Next">
-        <Sunny Size="170" Mood="happy" Auto />
-        <h1>WOW <span style="color:var(--v)">AI</span></h1>
-        <div style="color:#6E5226;font-weight:500;margin-top:6px">World of Wonders</div>
-        <div class="btn bk" style="margin-top:56px;padding:0 34px">Start</div>
+    <div class="screen splash">
+        <div class="splash-art">
+            <span class="blob"></span>
+            <img class="kid" src="@Theme.Art("student")" alt="" />
+            <img class="f1" src="@Theme.Art("rocket")" alt="" />
+            <img class="f2" src="@Theme.Art("star")" alt="" />
+            <img class="f3" src="@Theme.Art("globe")" alt="" />
+            <img class="f4" src="@Theme.Art("bulb")" alt="" />
+        </div>
+        <div class="splash-text">
+            <span class="kicker">WOW AI · World of Wonders</span>
+            <h1>Travel through time, solve <span>missions</span></h1>
+            <p>See how people did things long ago, and how AI helps today.</p>
+            <button class="btn bv" @onclick="Next">Start learning</button>
+        </div>
     </div>
 }
 else
@@ -33,7 +43,7 @@ else
                 }
             </div>
             <p style="text-align:center;color:var(--soft);font-size:13px;margin-top:16px">Grown-ups can change this later</p>
-            <div class="foot"><button class="btn bk grow" @onclick="Next">Next</button></div>
+            <div class="foot"><button class="btn bv grow" @onclick="Next">Next</button></div>
         }
         else
         {
@@ -42,7 +52,7 @@ else
             </div>
             <div class="foot">
                 <button class="btn bw" style="width:96px" @onclick="() => Finish(skipName: true)">Skip</button>
-                <button class="btn bk grow" @onclick="() => Finish(skipName: false)">Let's go!</button>
+                <button class="btn bv grow" @onclick="() => Finish(skipName: false)">Let's go!</button>
             </div>
         }
     </div>
@@ -57,8 +67,8 @@ else
     private static readonly (AgeMode, string, string, string, string)[] Ages =
     [
         (AgeMode.Little, "Little Explorer", "3–5", "Pictures and Sunny's voice", "#FFB547"),
-        (AgeMode.Explorer, "Explorer", "6–9", "Short words and games", "#2FBF71"),
-        (AgeMode.Innovator, "Innovator", "10–13", "Facts, names and quizzes", "#7B5CFF"),
+        (AgeMode.Explorer, "Explorer", "6–9", "Short words and games", "#3CC48A"),
+        (AgeMode.Innovator, "Innovator", "10–13", "Facts, names and quizzes", "#7B6CF6"),
     ];
 
     protected override async Task OnInitializedAsync() => await State.EnsureLoadedAsync();

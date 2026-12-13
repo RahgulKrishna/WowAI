@@ -79,6 +79,12 @@ jobs:
           TW_KEYSTORE_PASSWORD: ${{ secrets.TW_KEYSTORE_PASSWORD }}
         run: |
           set -o pipefail
+          if [ -z "$SIGNING" ]; then
+            # Without the WOW AI key this build is debug-signed. Play Protect blocks a debug-signed app that may install
+            # other apps as "harmful", so leave the update permission out of it (it can't update in place anyway).
+            sed -i '/REQUEST_INSTALL_PACKAGES/d' src/TimeWindow.Mobile/Platforms/Android/AndroidManifest.xml
+            echo "::warning title=Test build without updates::Debug-signed, so the in-app update permission is left out."
+          fi
           dotnet publish src/TimeWindow.Mobile -f net10.0-android -c Release -o apk -p:AndroidSdkDirectory="$ANDROID_HOME" \
             -p:ApplicationVersion=${{ steps.version.outputs.code }} -p:ApplicationDisplayVersion=${{ steps.version.outputs.name }} \
             $SIGNING 2>&1 | tee build.log || {

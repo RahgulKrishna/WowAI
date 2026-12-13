@@ -10,8 +10,8 @@ public static class Theme
     // the light look: each book has a soft pastel, a deeper ink for its text and a 3D picture (wwwroot/art, Fluent Emoji, MIT)
     private static readonly (string Tint, string Deep, string Art)[] Books =
     [
-        ("#F1E4D0", "#8C6443", "books"), ("#F6E1D6", "#A0583A", "rocket"), ("#E4EADB", "#5E7048", "house"),
-        ("#F3E1DC", "#9A5260", "palette"), ("#EBE5DA", "#6B5D52", "microscope"),
+        ("#FBE3EA", "#B4577A", "books"), ("#FDE6DE", "#B85C48", "rocket"), ("#E3F2EA", "#3F8A6C", "house"),
+        ("#F6E0EE", "#9A4F7E", "palette"), ("#F7ECE6", "#8A6457", "microscope"),
     ];
 
     public static string BookTint(int book) => Books[(book - 1) % Books.Length].Tint;

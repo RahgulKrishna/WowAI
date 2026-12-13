@@ -7,7 +7,7 @@ public sealed class MainPage : ContentPage
 {
     public MainPage()
     {
-        BackgroundColor = Color.FromArgb("#F2EBE0");
+        BackgroundColor = Color.FromArgb("#FDF2F5");
         var view = new BlazorWebView { HostPage = "wwwroot/index.html" };
         view.RootComponents.Add(new RootComponent { Selector = "#app", ComponentType = typeof(Components.Routes) });
         Content = view;

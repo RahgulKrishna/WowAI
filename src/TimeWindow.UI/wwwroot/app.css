@@ -647,3 +647,10 @@ h1, h2, h3 { letter-spacing: -.01em; }
 @keyframes bangWobble { 0%, 100% { transform: rotate(-7deg) scale(1); } 50% { transform: rotate(-4deg) scale(1.06); } }
 @keyframes bangWobble2 { 0%, 100% { transform: rotate(6deg) scale(1); } 50% { transform: rotate(3deg) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .comic *, .bang, .stage-hero.comic-hero { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
+/* the sound words, smaller (owner, 2026-12-13): a small white sticker in the app's own style, not a big comic burst */
+.bang { top: 60px; left: 12px; padding: 6px 11px; border-radius: 99px; border: 0; background: rgba(255, 255, 255, .94);
+  color: var(--v); font-size: 13px; font-weight: 900; letter-spacing: .04em; box-shadow: 0 4px 14px rgba(31, 27, 61, .18);
+  transform: rotate(-4deg); animation: bangPop .45s cubic-bezier(.2, 1.5, .4, 1) .35s both; }
+.bang.b2 { left: auto; right: 12px; background: rgba(255, 255, 255, .94); color: #EC4899; transform: rotate(4deg); animation-name: bangPop2; }
+@keyframes bangPop { from { transform: scale(0) rotate(-20deg); opacity: 0; } to { transform: scale(1) rotate(-4deg); opacity: 1; } }
+@keyframes bangPop2 { from { transform: scale(0) rotate(20deg); opacity: 0; } to { transform: scale(1) rotate(4deg); opacity: 1; } }

@@ -11,7 +11,7 @@ public enum AgeMode
     Innovator,
 }
 
-public enum StepKind { Start, Stage, ThenNow, Facts, Question, Complete }
+public enum StepKind { Start, Stage, How, ThenNow, Facts, Question, Complete }
 
 /// <param name="Index">For a stage or question: which one in the story.</param>
 public sealed record Step(StepKind Kind, int Index = 0);
@@ -26,6 +26,9 @@ public static class StoryPlan
             ? new[] { 0, last / 2, last }.Distinct()
             : Enumerable.Range(0, story.Stages.Count);
         steps.AddRange(stages.Select(i => new Step(StepKind.Stage, i)));
+        // the AI-first stories then show how their AI works (every age, simpler for Little explorers)
+        if (story.How is not null)
+            steps.Add(new Step(StepKind.How));
         steps.Add(new Step(StepKind.ThenNow));
         if (age == AgeMode.Innovator && story.Facts.Count > 0)
             steps.Add(new Step(StepKind.Facts));

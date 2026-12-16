@@ -70,10 +70,27 @@ public class CatalogTests
     [Fact]
     public void Photos_point_at_the_img_folder()
     {
-        var stage = Catalog.Story(1).Stages[1];
-        Assert.Equal("img/postman_bike.jpg", stage.Photo);
-        Assert.Equal("Days", stage.Time);
-        Assert.Equal("postman, sorter, train crew", stage.Helpers);
+        var withPhoto = Catalog.Stories.SelectMany(s => s.Stages).First(s => s.Picture.StartsWith("have:"));
+        Assert.Equal($"img/{withPhoto.Picture[5..]}.jpg", withPhoto.Photo);
+        var stage = Catalog.Story(1).Stages[0];
+        Assert.Equal("8 to 10 hours a day", stage.Time);
+        Assert.Equal("a taxi driver", stage.Helpers);
         Assert.All(Catalog.Stories.SelectMany(s => s.Stages).Where(s => !s.Picture.StartsWith("have:")), s => Assert.Null(s.Photo));
+    }
+
+    [Fact]
+    public void Book_1_stories_explain_how_their_AI_works()
+    {
+        Assert.Equal("Getting Around", Catalog.BookTitle(1));
+        Assert.All(Catalog.InBook(1), s =>
+        {
+            var how = s.How;
+            Assert.NotNull(how);
+            Assert.All([how.Senses, how.Thinks, how.Acts, how.Like, how.BigKids, how.Little, how.Team], t => Assert.False(string.IsNullOrWhiteSpace(t)));
+            Assert.True(how.Little.Split(' ').Length <= 6);
+            Assert.StartsWith("It's like", how.Like);
+            Assert.Contains(StoryPlan.For(s, AgeMode.Little), st => st.Kind == StepKind.How);
+            Assert.Contains(StoryPlan.For(s, AgeMode.Explorer), st => st.Kind == StepKind.How);
+        });
     }
 }

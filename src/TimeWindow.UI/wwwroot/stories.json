@@ -1,6 +1,6 @@
 {
  "books": [
-  "Talking and Learning",
+  "Getting Around",
   "On the Move",
   "Home and Town",
   "Making and Creating",
@@ -41,782 +41,787 @@
   {
    "number": 1,
    "book": 1,
-   "title": "Sending a message",
-   "question": "Have you ever wondered how people sent a message to someone far away, long, long ago? Let's travel back and see!",
-   "then": "Weeks",
-   "now": "1 second",
-   "museumObject": "An old letter with a stamp",
+   "title": "Cars With No Driver",
+   "question": "Have you ever wondered what it would be like if a car picked you up, with nobody in the driver's seat? Let's find out!",
+   "then": "A driver at the wheel",
+   "now": "A car that drives itself",
+   "museumObject": "A folded paper city map",
    "stages": [
     {
-     "title": "Runners and riders",
-     "year": "Long ago",
-     "picture": "have:s1_0",
-     "mood": "oops",
-     "line": "Long ago, there were no phones and no post. To tell a friend in another town something, a runner carried your message on foot, ringing bells as he ran.",
-     "howHard": "Weeks · many runners",
-     "sound": "Footsteps and bells",
-     "line2": "It took weeks! By the time the message arrived, the news was old. People waited and waited, and missed their families so much.",
-     "mood2": "sad",
+     "title": "Eyes on the Road",
+     "year": "2016",
+     "picture": "A yellow taxi at a busy crossroads, a tired driver holding the wheel, cars and bicycles all around",
+     "mood": "think",
+     "line": "Ten years ago, every taxi needed a human driver to steer, brake, and watch for red lights.",
+     "howHard": "8 to 10 hours a day · a taxi driver",
+     "sound": "Honk honk!",
+     "line2": "Driving in busy traffic for hours made drivers tired, and even careful people could miss a sudden bicycle.",
+     "mood2": "sleepy",
      "art": [
-      "crying_face",
-      "hourglass_not_done"
-     ],
-     "comic": [
-      "c1_1a",
-      "c1_1b"
-     ],
-     "bang": [
-      "TRING TRING!",
-      "SIGH..."
+      "sleepy_face",
+      "oncoming_automobile"
      ]
     },
     {
-     "title": "Letters and the post",
-     "year": "1840",
-     "picture": "have:postman_bike",
+     "title": "The First Robot Taxi App",
+     "year": "2018",
+     "picture": "A white minivan with a dome sensor on its roof pulling up to a sunny kerb while a family waves",
      "mood": "wow",
-     "line": "Then came the post office! You wrote a letter, stuck a stamp on it, and postmen carried it by train and bicycle.",
-     "howHard": "Days · postman, sorter, train crew",
-     "sound": "Stamp thump, train whistle",
-     "line2": "Much faster, but it still took days. And if a letter got lost, nobody knew where it went.",
-     "mood2": "think",
+     "line": "In 2018, the first self-driving taxi service opened in Phoenix, in America, with a trained driver sitting inside just in case.",
+     "howHard": "Every ride · the AI, with a driver watching",
+     "sound": "Whirrr-click!",
+     "line2": "People tapped a phone app, and a car with spinning sensors on its roof rolled up to their door.",
+     "mood2": "happy",
      "art": [
-      "envelope",
-      "postbox"
-     ],
-     "comic": [
-      "c1_2a",
-      "c1_2b"
-     ],
-     "bang": [
-      "RING RING!",
-      "WHOOSH!"
+      "mobile_phone",
+      "automobile"
      ]
     },
     {
-     "title": "The telegraph",
-     "year": "1844",
-     "picture": "A telegraph key",
-     "mood": "wow",
-     "line": "Then something amazing happened. The telegraph sent messages down a wire, as beeps called Morse code!",
-     "howHard": "Minutes · 2 operators",
-     "sound": "Telegraph clicks",
-     "line2": "Beep, beep-beep! Messages flew across the country in minutes. But you paid for every word, so people wrote very, very short notes.",
-     "mood2": "think",
-     "art": [
-      "high_voltage",
-      "money_with_wings"
-     ],
-     "comic": [
-      "c1_3a",
-      "c1_3b"
-     ],
-     "bang": [
-      "BEEP BEEP!",
-      "CLINK!"
-     ]
-    },
-    {
-     "title": "Email",
-     "year": "1971",
-     "picture": "have:computer_woman",
+     "title": "Nobody in the Front Seat",
+     "year": "2020",
+     "picture": "Inside a car, an empty driver's seat, the wheel turning on its own, two amazed kids smiling in the back",
      "mood": "excited",
-     "line": "Then computers learned to talk to each other, and email was born! Type a message, press send, and it arrives in one second.",
-     "howHard": "1 second · just you",
-     "sound": "Whoosh",
-     "line2": "But people still had to write every email themselves, think of the right words, and check every spelling. It took a long time.",
-     "mood2": "think",
-     "art": [
-      "laptop",
-      "thinking_face"
-     ],
-     "comic": [
-      "c1_4a",
-      "c1_4b"
-     ],
-     "bang": [
-      "ZOOM!",
-      "YAWN..."
-     ]
-    },
-    {
-     "title": "Now, with AI",
-     "year": "Today",
-     "picture": "have:phones",
-     "mood": "excited",
-     "line": "Today, AI can help! Just tell it in a few simple words what you want to say, like: invite my friend to my party.",
-     "howHard": "1 second · you, with an AI helper",
-     "sound": "Sparkle chime",
-     "line2": "AI writes a lovely email for you, with no spelling or grammar mistakes, in a few seconds. You read it, change what you like, and press send!",
-     "mood2": "love",
+     "line": "In 2020, the drivers stepped out, and anyone in Phoenix could ride a robot taxi with nobody in front.",
+     "howHard": "Every ride · just the AI",
+     "sound": "Whoosh!",
+     "line2": "The steering wheel turned all by itself, stopping for people crossing and waiting politely for trucks.",
+     "mood2": "wow",
      "art": [
       "robot",
+      "grinning_face_with_big_eyes"
+     ]
+    },
+    {
+     "title": "A Million Rides a Month",
+     "year": "2025",
+     "picture": "Several robot taxis gliding down a hilly city street lined with trees and colourful houses at sunset",
+     "mood": "wow",
+     "line": "By 2025, robot taxis were driving people around big cities like San Francisco and Los Angeles every day.",
+     "howHard": "Day and night · a team of robot taxis",
+     "sound": "Ding-dong!",
+     "line2": "They gave over one million rides every month, and more than fourteen million rides in that one year!",
+     "mood2": "laugh",
+     "art": [
+      "chart_increasing",
+      "party_popper"
+     ]
+    },
+    {
+     "title": "Riding Into New Cities",
+     "year": "Today",
+     "picture": "A sunny city avenue, a robot taxi gently stopping at a crossing while people walk across safely",
+     "mood": "excited",
+     "line": "Today, robot taxis are moving into more and more cities.",
+     "howHard": "Minutes · AI, with helpers far away",
+     "sound": "Zoom-zoom!",
+     "line2": "Next, engineers are teaching AI cars to handle even more kinds of roads and weather.",
+     "mood2": "love",
+     "art": [
+      "world_map",
       "sparkles"
-     ],
-     "comic": [
-      "c1_5a",
-      "c1_5b"
-     ],
-     "bang": [
-      "TA-DA!",
-      "YAY!"
      ]
     }
    ],
    "benefits": [
     {
      "name": "Automatic",
-     "text": "Nearly half of all emails are junk. AI spots them and moves them away for you."
+     "text": "The car steers, brakes and parks with nobody touching the wheel."
     },
     {
      "name": "Easier",
-     "text": "Can't type yet? Speak, and AI writes your words."
+     "text": "Riders can relax, read or chat instead of worrying about traffic."
     },
     {
      "name": "Smarter",
-     "text": "AI suggests a quick reply, like “See you soon!”"
+     "text": "Its sensors look in every direction at the same time."
     },
     {
      "name": "Faster",
-     "text": "AI translates your message in a second."
+     "text": "Robot taxis never need to sleep, so rides come day or night."
     }
    ],
-   "lastLine": "From runners who took weeks, to AI that helps you write in seconds. Wow, look how much AI has grown!",
+   "lastLine": "From tired drivers to robot taxis in just ten years. Wow, look how much AI has grown!",
    "facts": [
     {
-     "text": "About 2,500 years ago, Persian riders passed messages from station to station, with a fresh horse at each one.",
-     "source": "Encyclopaedia Britannica"
+     "text": "By the end of 2025, robot taxis had given about 20 million rides with nobody in the driver's seat.",
+     "source": "Waymo, 2025 year in review"
     },
     {
-     "text": "India's first telegraph line opened in 1851, near Kolkata.",
-     "source": "Department of Posts / BSNL history"
+     "text": "These robot taxis are all electric, which helps keep city air cleaner.",
+     "source": "Waymo, 2025 year in review"
     },
     {
-     "text": "In 1971 Ray Tomlinson sent the first email between computers and chose the @ sign.",
-     "source": "Computer History Museum"
+     "text": "In 2025, riders spent over 3.8 million hours relaxing, chatting or reading while the car drove.",
+     "source": "Waymo, 2025 year in review"
     }
    ],
    "quiz": [
     {
-     "kind": "order",
-     "prompt": "Put them in order, oldest first",
-     "answer": "runner → letter → telegraph → email"
-    },
-    {
      "kind": "choose",
-     "prompt": "How does AI help with email today?",
-     "answer": "It writes it from a few words",
+     "prompt": "In what year could anyone in Phoenix ride a robot taxi with nobody in the driver's seat?",
+     "answer": "2020",
      "wrong": [
-      "It runs to the post office",
-      "It rings a bell"
+      "2016",
+      "2025"
      ]
     },
     {
-     "kind": "match",
-     "prompt": "Match each way to its time",
-     "answer": "runner ↔ weeks · letter ↔ days · email ↔ 1 second"
+     "kind": "choose",
+     "prompt": "How does a robot taxi see the cars and bikes near it?",
+     "answer": "Invisible laser beams and cameras",
+     "wrong": [
+      "Honking and listening for echoes",
+      "Asking the passengers"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "What do human helpers do for robot taxis?",
+     "answer": "Train the AI and give advice on tricky roads",
+     "wrong": [
+      "Steer with a joystick from home",
+      "Walk in front with a flag"
+     ]
     }
-   ]
+   ],
+   "how": {
+    "senses": "Spinning roof sensors, radar and cameras look all around the car.",
+    "thinks": "The AI predicts where every car, bike and walker will move next.",
+    "acts": "It steers, speeds up or brakes, smoothly and safely.",
+    "like": "It's like a super-owl on the roof that looks every way at once and never blinks.",
+    "bigKids": "The car uses lidar, which bounces millions of invisible laser beams off nearby things to build a 3D map of the street. A neural network, trained on millions of miles of driving, uses that map to predict what everyone around it will do next.",
+    "little": "Magic sensors see all around!",
+    "team": "Engineers train the AI, and human helpers can give it advice when it meets a brand-new road puzzle."
+   }
   },
   {
    "number": 2,
    "book": 1,
-   "title": "Talking far away",
-   "question": "Have you ever wondered how people talked to someone in another country, long ago? Let's find out!",
-   "then": "Shouting and drums",
-   "now": "Talk in any language, face to face",
-   "museumObject": "An old telephone",
+   "title": "Smart Green Lights",
+   "question": "Have you ever wondered why cars stop at red light after red light, and how AI can make a smooth green wave?",
+   "then": "Days of counting cars",
+   "now": "5 minutes to switch on",
+   "museumObject": "A hand-held click counter for counting cars",
    "stages": [
     {
-     "title": "Drums and smoke",
-     "year": "Long ago",
-     "picture": "have:s2_0",
-     "mood": "oops",
-     "line": "Long ago, people could not talk to someone far away at all. They beat big drums and lit smoke fires on hills to send simple signals.",
-     "howHard": "Simple signals only",
-     "sound": "Drum beats",
-     "line2": "A drum could say come, or danger, but never I miss you. Families far apart could not hear each other's voices for years.",
-     "mood2": "sad",
+     "title": "The Red-Light Wait",
+     "year": "2016",
+     "picture": "A long line of cars at a red light while the crossing street is empty, an engineer with a clipboard on the pavement",
+     "mood": "think",
+     "line": "Ten years ago, most traffic lights ran on simple timers that stayed the same, even when streets were empty.",
+     "howHard": "Days · engineers counting cars",
+     "sound": "Tick-tock, sigh!",
+     "line2": "To fix a slow light, engineers had to count cars by hand or dig expensive sensors into the road.",
+     "mood2": "sleepy",
      "art": [
-      "drum",
-      "crying_face"
-     ],
-     "comic": [
-      "c2_1a",
-      "c2_1b"
-     ],
-     "bang": [
-      "DOOM DOOM!",
-      "SIGH..."
+      "hourglass_not_done",
+      "weary_face"
      ]
     },
     {
-     "title": "The telephone",
-     "year": "1876",
-     "picture": "have:s2_1",
+     "title": "Smart Signals in Kolkata",
+     "year": "2022",
+     "picture": "A lively Indian street with yellow taxis and buses gliding past a green light while a traffic officer smiles",
      "mood": "wow",
-     "line": "Then a wonderful machine arrived: the telephone! For the first time, you could hear a voice from far away.",
-     "howHard": "Minutes to connect · an operator",
-     "sound": "Old phone bell ringing",
-     "line2": "But phones were stuck to the wall with a wire, and very few homes had one. People queued at the post office to make a call.",
-     "mood2": "think",
-     "art": [
-      "telephone",
-      "hourglass_not_done"
-     ],
-     "comic": [
-      "c2_2a",
-      "c2_2b"
-     ],
-     "bang": [
-      "HELLO?",
-      "TICK TOCK..."
-     ]
-    },
-    {
-     "title": "Mobile phones",
-     "year": "1973",
-     "picture": "have:s2_2",
-     "mood": "laugh",
-     "line": "Then phones lost their wires! The first mobile phone was as big as a brick, but you could carry it anywhere.",
-     "howHard": "Seconds · just you",
-     "sound": "Ring-ring tone",
-     "line2": "Bit by bit, phones got smaller and cheaper, until almost everyone had one in their pocket.",
+     "line": "In November 2022, traffic police in Kolkata, India, started using an AI project called Green Light.",
+     "howHard": "No counting · the AI and the traffic police",
+     "sound": "Ping!",
+     "line2": "Instead of digging up roads, the AI studied driving patterns from maps to see where cars got stuck.",
      "mood2": "happy",
      "art": [
-      "mobile_phone",
-      "grinning_face_with_big_eyes"
-     ],
-     "comic": [
-      "c2_3a",
-      "c2_3b"
-     ],
-     "bang": [
-      "HA HA!",
-      "BEEP!"
+      "world_map",
+      "magnifying_glass_tilted_left"
      ]
     },
     {
-     "title": "Video calls",
-     "year": "2000s",
-     "picture": "have:phones",
-     "mood": "love",
-     "line": "Then phones got cameras. Now you could see your cousin's smile while you talked, even from across the world!",
-     "howHard": "Seconds · see and hear",
-     "sound": "Video call pop",
-     "line2": "But one big problem was left. Imagine you call a friend in America. They speak English very fast, and you speak Tamil. You can't understand each other!",
-     "mood2": "think",
+     "title": "Around the World",
+     "year": "2023",
+     "picture": "A city seen from above, a row of cars riding a glowing wave of green lights",
+     "mood": "excited",
+     "line": "In 2023, the AI traffic helper was working in 12 cities, including Bengaluru, Hyderabad, Kolkata and Manchester.",
+     "howHard": "5 minutes · the AI, checked by engineers",
+     "sound": "Vroom, smooth!",
+     "line2": "Early numbers showed it could cut stop-and-go braking by up to thirty percent at busy crossings.",
+     "mood2": "wow",
      "art": [
       "globe_showing_americas",
-      "confused_face"
-     ],
-     "comic": [
-      "c2_4a",
-      "c2_4b"
-     ],
-     "bang": [
-      "HI THERE!",
-      "HUH?"
+      "dashing_away"
      ]
     },
     {
-     "title": "Now, with AI",
+     "title": "Cleaner Rides",
+     "year": "2024",
+     "picture": "Cyclists and cars moving smoothly through a leafy crossing under a clear blue sky",
+     "mood": "happy",
+     "line": "By 2024, smarter traffic lights were helping tens of millions of car rides every month.",
+     "howHard": "All the time · the AI and city teams",
+     "sound": "Swish!",
+     "line2": "Fewer stops meant less wasted fuel and up to ten percent less smoke at crossings.",
+     "mood2": "laugh",
+     "art": [
+      "leaf_fluttering_in_wind",
+      "evergreen_tree"
+     ]
+    },
+    {
+     "title": "Over 100 Cities",
      "year": "Today",
-     "picture": "have:s2_4",
+     "picture": "A bright modern crossing where a bus glides through a green light while kids walk on a wide pavement",
      "mood": "excited",
-     "line": "This is where AI helps! Today, AI can translate while you talk. You speak in Tamil, and your friend hears it in English.",
-     "howHard": "Instant · any language",
-     "sound": "Sparkle chime",
-     "line2": "When your friend answers in English, AI turns it into Tamil for you, right away. Two people, two languages, one happy chat!",
+     "line": "Today, Green Light works in over 100 cities and helps up to 47 million car rides every month.",
+     "howHard": "5 minutes · AI and traffic planners",
+     "sound": "Green means go!",
+     "line2": "Next, even more cities are joining, so more families get smoother, cleaner rides.",
      "mood2": "love",
      "art": [
-      "robot",
-      "speech_balloon"
-     ],
-     "comic": [
-      "c2_5a",
-      "c2_5b"
-     ],
-     "bang": [
-      "WOW!",
-      "YAY!"
+      "chart_increasing",
+      "party_popper"
      ]
     }
    ],
    "benefits": [
     {
-     "name": "Smarter",
-     "text": "AI translates your words into another language as you speak."
+     "name": "Automatic",
+     "text": "The AI studies traffic patterns with nobody standing on the corner."
     },
     {
      "name": "Easier",
-     "text": "Say “Call Mum”, and the phone does it."
+     "text": "Cities don't need to dig up roads or buy expensive new sensors."
     },
     {
-     "name": "Automatic",
-     "text": "Live captions appear by themselves for people who cannot hear."
+     "name": "Smarter",
+     "text": "It links nearby lights so cars catch green waves instead of red walls."
     },
     {
      "name": "Faster",
-     "text": "No operator, no waiting: talk in a second."
+     "text": "Engineers can switch on a new timing in as little as five minutes."
     }
    ],
-   "lastLine": "From drums on hills to AI that translates your voice. AI has grown so much, it helps the whole world talk together!",
+   "lastLine": "From counting cars by hand to green waves in over 100 cities. Wow, look how much AI has grown!",
    "facts": [
     {
-     "text": "In 1876 Alexander Graham Bell made the first telephone call: “Mr. Watson, come here, I want to see you.”",
-     "source": "Library of Congress"
+     "text": "Green Light now helps up to 47 million car rides every month, and can cut pollution at crossings by up to 10 percent.",
+     "source": "Google Research, Green Light"
     },
     {
-     "text": "In 1973 Martin Cooper made the first call from a handheld mobile phone.",
-     "source": "Computer History Museum"
+     "text": "Kolkata's traffic police started using Green Light's ideas at 13 crossings in November 2022.",
+     "source": "Google Research, Green Light"
+    },
+    {
+     "text": "About half of the pollution at crossings comes from cars stopping and starting again.",
+     "source": "Google, 2023"
     }
    ],
    "quiz": [
     {
-     "kind": "order",
-     "prompt": "Oldest first",
-     "answer": "drums → telephone → mobile phone → AI translation"
-    },
-    {
      "kind": "choose",
-     "prompt": "Who connected early telephone calls?",
-     "answer": "An operator, by hand",
+     "prompt": "How fast can a city engineer switch on a Green Light timing idea?",
+     "answer": "In as little as five minutes",
      "wrong": [
-      "A robot",
-      "The postman"
+      "In five days",
+      "In five months"
      ]
     },
     {
      "kind": "choose",
-     "prompt": "How can AI help two friends who speak different languages?",
-     "answer": "It translates as they talk",
+     "prompt": "What does Green Light use to understand traffic?",
+     "answer": "Driving patterns from maps",
      "wrong": [
-      "It talks louder",
-      "It hangs up the call"
+      "Microphones listening for horns",
+      "Letters from drivers"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "What else is good about fewer stops at red lights?",
+     "answer": "Less fuel is wasted and the air stays cleaner",
+     "wrong": [
+      "Cars can fly",
+      "Lights stop needing electricity"
      ]
     }
-   ]
+   ],
+   "how": {
+    "senses": "It reads driving patterns from maps, showing how cars move through each crossing.",
+    "thinks": "It works out the best seconds for each light to turn green.",
+    "acts": "It sends timing ideas to city engineers to check and switch on.",
+    "like": "It's like a music conductor, helping every row of cars move in time instead of stopping and starting.",
+    "bigKids": "Machine learning models study driving trends from millions of trips, with no new street cameras. They plan how many seconds each direction gets, so neighbouring lights work together as a green wave.",
+    "little": "Smart lights keep cars moving!",
+    "team": "City traffic engineers always check the AI's ideas and decide which ones are safest before switching them on."
+   }
   },
   {
    "number": 3,
    "book": 1,
-   "title": "Finding an answer",
-   "question": "Have you ever wondered how people found answers to big questions, like why the sky is blue, long ago?",
-   "then": "A trip to the library",
-   "now": "An answer in seconds, then check it",
-   "museumObject": "An old encyclopedia volume",
+   "title": "Flying Medicine Boxes",
+   "question": "Have you ever wondered how a little self-flying plane can bring blood to a faraway hospital in about fifteen minutes?",
+   "then": "About 4 hours",
+   "now": "About 15 minutes",
+   "museumObject": "A big cooler box tied to the back of a motorbike",
    "stages": [
     {
-     "title": "Asking elders",
-     "year": "Long ago",
-     "picture": "have:s3_0",
-     "mood": "happy",
-     "line": "Long ago, if you had a question, you asked the wisest person in the village, and listened to their stories.",
-     "howHard": "Only what people remembered",
-     "sound": "Birds and wind",
-     "line2": "But if they didn't know, nobody knew! Many questions stayed a mystery for a very long time.",
+     "title": "The Long Road",
+     "year": "2016",
+     "picture": "A small truck driving up a winding muddy road among green hills and rain clouds",
+     "mood": "think",
+     "line": "Ten years ago, getting blood to hospitals in Rwanda's hills meant driving for hours on muddy, winding roads.",
+     "howHard": "Hours · delivery drivers",
+     "sound": "Bump-bump, splash!",
+     "line2": "In heavy rain, roads could wash away, and hospitals had to wait and wait.",
      "mood2": "sad",
      "art": [
-      "old_man",
-      "red_question_mark"
+      "cloud_with_rain",
+      "delivery_truck"
      ]
     },
     {
-     "title": "Libraries",
-     "year": "Over 2,000 years ago",
-     "picture": "have:library",
+     "title": "Lift-off in Rwanda",
+     "year": "2016",
+     "picture": "A small white drone over green terraced hills, a red box floating down under a paper parachute",
      "mood": "wow",
-     "line": "Then people built libraries: great halls full of scrolls and books. Answers were written down and kept safe!",
-     "howHard": "Hours · walk, search, read",
-     "sound": "Pages turning",
-     "line2": "But libraries were far away, and finding one answer could take a whole day of searching, shelf by shelf.",
-     "mood2": "sleepy",
+     "line": "In October 2016, Rwanda started the world's first national drone delivery service for blood.",
+     "howHard": "About 15 minutes · a self-flying drone",
+     "sound": "Fwoosh-pop!",
+     "line2": "Nurses sent a quick message, and a little electric plane flew off to drop a box by parachute.",
+     "mood2": "excited",
      "art": [
-      "books",
-      "snail"
+      "airplane_departure",
+      "package"
      ]
     },
     {
-     "title": "Encyclopedias",
-     "year": "1768",
-     "picture": "have:s3_2",
+     "title": "More Countries",
+     "year": "2019",
+     "picture": "A smiling nurse in a sunny courtyard catching a parachute box",
+     "mood": "happy",
+     "line": "In 2019, the flying deliveries reached Ghana too, carrying blood, vaccines and medicines.",
+     "howHard": "Minutes · drones and packing teams",
+     "sound": "Zip-zap!",
+     "line2": "Hospitals could order exactly what they needed, so much less blood went to waste.",
+     "mood2": "wow",
+     "art": [
+      "pill",
+      "grinning_face_with_big_eyes"
+     ]
+    },
+    {
+     "title": "The Quiet Hover Drone",
+     "year": "2023",
+     "picture": "A drone hovering high above a garden while a small pod comes down on a thin cable onto a patio",
      "mood": "wow",
-     "line": "Then came encyclopedias: big sets of books that tried to hold everything people knew, from A to Z.",
-     "howHard": "Minutes · look up the letter",
-     "sound": "Heavy book thud",
-     "line2": "They were heavy and costly, and new discoveries were missing until the next books came out, years later.",
-     "mood2": "think",
+     "line": "In 2023, a new drone was shown that hovers high up and lowers a little delivery robot on a rope.",
+     "howHard": "Minutes · the drone and its helper robot",
+     "sound": "Shhh-plop!",
+     "line2": "It sets a package down on a doorstep or a lawn, almost without a sound.",
+     "mood2": "happy",
      "art": [
-      "open_book",
-      "spiral_calendar"
+      "package",
+      "sparkles"
      ]
     },
     {
-     "title": "Web search",
-     "year": "1990s",
-     "picture": "have:typing",
-     "mood": "excited",
-     "line": "Then the internet arrived. Type a few words in a search box, and get millions of web pages in a second!",
-     "howHard": "Seconds to search · minutes to read",
-     "sound": "Keyboard clicks",
-     "line2": "But millions is a lot! You had to open page after page and read them all to find your answer.",
-     "mood2": "think",
-     "art": [
-      "magnifying_glass_tilted_left",
-      "laptop"
-     ]
-    },
-    {
-     "title": "Now, with AI",
+     "title": "Sky Roads",
      "year": "Today",
-     "picture": "have:s3_4",
+     "picture": "A morning sky with two small white drones gliding over green valleys towards a cosy town",
      "mood": "excited",
-     "line": "Today, you can ask AI a question, just like asking a friend: why is the sky blue?",
-     "howHard": "Seconds · ask, then check",
-     "sound": "Sparkle chime",
-     "line2": "AI explains it simply, with pictures, and you can ask why again and again. It's like a patient teacher in your pocket!",
+     "line": "Today, self-flying drones carry medicine in Africa and parcels to homes in America.",
+     "howHard": "Minutes · drones, with people packing",
+     "sound": "Wheee!",
+     "line2": "Next, more faraway towns will get what they need without waiting for traffic.",
      "mood2": "love",
      "art": [
-      "robot",
-      "light_bulb"
+      "airplane",
+      "world_map"
      ]
     }
    ],
    "benefits": [
     {
-     "name": "Faster",
-     "text": "One clear answer in seconds instead of hours of searching."
+     "name": "Automatic",
+     "text": "Once launched, the drone flies the whole trip with no pilot."
     },
     {
      "name": "Easier",
-     "text": "Ask in your own words, even by speaking."
+     "text": "Nurses just send a message to order what they need."
     },
     {
      "name": "Smarter",
-     "text": "AI explains step by step, at your level."
+     "text": "It allows for the wind so the parachute lands on target."
     },
     {
-     "name": "Automatic",
-     "text": "It can sum up a long page into three short lines."
+     "name": "Faster",
+     "text": "Flying straight over hills beats bumpy roads by hours."
     }
    ],
-   "lastLine": "From asking elders to asking AI. AI has grown into a helper that explains anything. Just remember to check with a grown-up!",
+   "lastLine": "From hours on muddy roads to minutes through the sky. Wow, look how much AI has grown!",
    "facts": [
     {
-     "text": "The Encyclopaedia Britannica was first published in Edinburgh in 1768.",
-     "source": "Encyclopaedia Britannica"
+     "text": "Hospitals that waited about four hours for blood by road could get it in about 15 minutes.",
+     "source": "MIT Technology Review"
     },
     {
-     "text": "The Sun always lights half of the Moon; as the Moon goes around Earth we see different amounts of the sunny half.",
-     "source": "NASA"
+     "text": "One drone carries about 1.5 kilograms: about three bags of blood.",
+     "source": "Al Jazeera, 2016"
+    },
+    {
+     "text": "The very first delivery went to Kabgayi hospital, just two kilometres away.",
+     "source": "Al Jazeera, 2016"
     }
    ],
    "quiz": [
     {
-     "kind": "order",
-     "prompt": "Oldest first",
-     "answer": "elders → library → encyclopedia → web search → AI"
-    },
-    {
      "kind": "choose",
-     "prompt": "What lights up the Moon?",
-     "answer": "The Sun",
+     "prompt": "How does the drone deliver its box?",
+     "answer": "It drops it with a paper parachute",
      "wrong": [
-      "Street lights",
-      "The stars"
+      "It lands on the roof",
+      "It gives it to a truck"
      ]
     },
     {
      "kind": "choose",
-     "prompt": "After AI answers, what do good finders do?",
-     "answer": "Check it",
+     "prompt": "In what year did Rwanda start the world's first national drone delivery service?",
+     "answer": "2016",
      "wrong": [
-      "Believe every word",
-      "Forget it"
+      "2019",
+      "2023"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "How much blood can one drone carry?",
+     "answer": "About three bags",
+     "wrong": [
+      "A whole truckload",
+      "Just one drop"
      ]
     }
-   ]
+   ],
+   "how": {
+    "senses": "GPS and wind sensors tell it where it is and how the wind blows.",
+    "thinks": "It plans the safest path and the exact moment to drop the parachute.",
+    "acts": "It steers its wings, drops the box on target, and flies home.",
+    "like": "It's like a super-smart carrier pigeon that reads the wind and drops a tiny umbrella package right on the X.",
+    "bigKids": "An autopilot flies the whole trip by itself. It measures the wind as it flies and works out where to let go, so the parachute lands inside a small target area.",
+    "little": "Little planes drop medicine by parachute!",
+    "team": "Doctors decide what is needed, workers pack the boxes, and the drone does the flying."
+   }
   },
   {
    "number": 4,
    "book": 1,
-   "title": "Going to school",
-   "question": "Have you ever wondered what school was like for children long ago?",
-   "then": "One teacher for everyone",
-   "now": "Practice made just for you",
-   "museumObject": "A school slate",
+   "title": "Self-Steering Ocean Ships",
+   "question": "Have you ever wondered if a real ship could cross a whole ocean with no sailors on board?",
+   "then": "A big crew for weeks",
+   "now": "No crew on board",
+   "museumObject": "A brass ship's compass",
    "stages": [
     {
-     "title": "Verandah schools",
-     "year": "Long ago",
-     "picture": "A village verandah (thinnai) school (old print)",
-     "mood": "happy",
-     "line": "Long ago, children sat on a verandah, called a thinnai, and learned from one teacher. They wrote letters in sand with their fingers!",
-     "howHard": "One teacher · many children",
-     "sound": "Children reciting",
-     "line2": "The teacher had many children and very little time. If you didn't understand, you just had to wait.",
-     "mood2": "sad",
+     "title": "Studying the Big Blue Sea",
+     "year": "2016",
+     "picture": "A research ship rocking on deep blue waves, scientists in yellow raincoats testing the water",
+     "mood": "think",
+     "line": "Ten years ago, studying the ocean far from shore meant sending a big ship with a full crew.",
+     "howHard": "Weeks · 20 or more sailors and scientists",
+     "sound": "Splash, creak!",
+     "line2": "Those trips cost a lot, and sailors had to stay awake through huge waves and long weeks at sea.",
+     "mood2": "sleepy",
      "art": [
-      "teacher",
-      "hourglass_not_done"
+      "water_wave",
+      "sleepy_face"
      ]
     },
     {
-     "title": "Slates and chalk",
-     "year": "1800s",
-     "picture": "have:classroom",
-     "mood": "laugh",
-     "line": "Then children got slates and chalk. Write your sums, show the teacher, wipe it clean, and write again!",
-     "howHard": "Hours of checking",
-     "sound": "Chalk squeak",
-     "line2": "But every child learned the same thing at the same speed, whether it was too easy or too hard.",
+     "title": "Building a Robot Ship",
+     "year": "2020",
+     "picture": "A sleek three-hulled boat in a sunny harbour, covered in solar panels, nobody on deck",
+     "mood": "wow",
+     "line": "In 2020, scientists in England launched the Mayflower Autonomous Ship, a boat with no room for people.",
+     "howHard": "Before it sailed · engineers training the AI",
+     "sound": "Beep-boop, splash!",
+     "line2": "Instead of beds and a kitchen, it carried solar panels, science tools and an AI brain called the AI Captain.",
+     "mood2": "excited",
+     "art": [
+      "robot",
+      "sun"
+     ]
+    },
+    {
+     "title": "First Big Try",
+     "year": "2021",
+     "picture": "The robot ship slicing through sparkling waves while dolphins leap nearby",
+     "mood": "oops",
+     "line": "In June 2021, the robot ship set out to cross the Atlantic for the first time.",
+     "howHard": "Days at sea · the AI, watched from land",
+     "sound": "Whoosh-glug!",
+     "line2": "When a machine part had a problem, it turned back so engineers could make it stronger.",
      "mood2": "think",
      "art": [
-      "pencil",
+      "wrench",
       "thinking_face"
      ]
     },
     {
-     "title": "Machines check tests",
-     "year": "1937",
-     "picture": "have:s4_2",
-     "mood": "wow",
-     "line": "Then machines learned to mark tests. Fill in the bubbles with a pencil, and a machine checked them all in minutes!",
-     "howHard": "Minutes to check a pile",
-     "sound": "Machine whirr",
-     "line2": "But a machine could only say right or wrong. It could never tell you why you made a mistake.",
-     "mood2": "oops",
-     "art": [
-      "memo",
-      "cross_mark"
-     ]
-    },
-    {
-     "title": "Computers in class",
-     "year": "1990s",
-     "picture": "have:computer_woman",
+     "title": "Across the Atlantic",
+     "year": "2022",
+     "picture": "The robot ship gliding into Halifax harbour under a bright sky, seagulls overhead",
      "mood": "excited",
-     "line": "Then computers came to school. Children played learning games and watched videos about the world.",
-     "howHard": "One lesson for the whole class",
-     "sound": "Computer startup chime",
-     "line2": "But the games were the same for everyone. They didn't know which part you found tricky.",
-     "mood2": "think",
+     "line": "In June 2022, the ship reached Halifax in Canada after crossing the Atlantic with no crew on board.",
+     "howHard": "About 40 days · just the AI Captain",
+     "sound": "Hooray, splash!",
+     "line2": "The trip took about forty days. It stopped once for repairs, and a boat helped tow it into the harbour at the very end.",
+     "mood2": "laugh",
      "art": [
-      "desktop_computer",
-      "video_game"
+      "party_popper",
+      "water_wave"
      ]
     },
     {
-     "title": "Now, with AI",
+     "title": "Exploring Farther",
      "year": "Today",
-     "picture": "A tablet giving a picture hint",
-     "mood": "excited",
-     "line": "Today, an AI tutor can notice what you find tricky, and give you a hint, not just the answer.",
-     "howHard": "Practice just for you",
-     "sound": "Sparkle chime",
-     "line2": "It explains in a new way, with pictures, and lets you try again at your own speed. Every child gets help that fits them!",
+     "picture": "Two solar-powered robot boats on a calm evening ocean, little sensors glowing softly below",
+     "mood": "wow",
+     "line": "Today, robot boats help scientists map the sea floor and study the ocean.",
+     "howHard": "Weeks at sea · robot boats and scientists",
+     "sound": "Sonar ping!",
+     "line2": "They need no food or sleep, so they can explore parts of the ocean people rarely visit.",
      "mood2": "love",
      "art": [
-      "robot",
-      "graduation_cap"
+      "magnifying_glass_tilted_left",
+      "water_wave"
      ]
     }
    ],
    "benefits": [
     {
-     "name": "Smarter",
-     "text": "Practice changes to fit each child: not too easy, not too hard."
-    },
-    {
-     "name": "Faster",
-     "text": "Answers are checked instantly, so you learn from mistakes right away."
+     "name": "Automatic",
+     "text": "The AI Captain steers day and night by itself."
     },
     {
      "name": "Easier",
-     "text": "AI can read a lesson aloud or explain it another way."
+     "text": "Scientists study faraway ocean without months at sea."
     },
     {
-     "name": "Automatic",
-     "text": "Teachers see who needs help, without checking every page."
+     "name": "Smarter",
+     "text": "Its sensors test the ocean water all along the way."
+    },
+    {
+     "name": "Faster",
+     "text": "A robot boat can set off without gathering a big crew."
     }
    ],
-   "lastLine": "From writing in sand to an AI tutor that fits you. AI has grown so much, but teachers and friends still matter most!",
+   "lastLine": "From a big crew at sea to an AI Captain crossing the ocean. Wow, look how much AI has grown!",
    "facts": [
     {
-     "text": "Thinnai schools were small village schools held on the raised verandah of a house in South India.",
-     "source": "Tamil Nadu school history (State Council of Educational Research and Training)"
+     "text": "The AI Captain learned from over a million sea photos before it set sail.",
+     "source": "IBM Research"
     },
     {
-     "text": "In 1937 IBM began selling the 805 Test Scoring Machine, based on an idea by a teacher, Reynold Johnson.",
-     "source": "IBM History"
+     "text": "It was named after the famous Mayflower ship that crossed the Atlantic in 1620.",
+     "source": "IBM Newsroom"
+    },
+    {
+     "text": "It had an octopus chatbot friend called Artie, with seven arms, to help people learn about the ocean!",
+     "source": "IBM Newsroom"
     }
    ],
    "quiz": [
     {
-     "kind": "order",
-     "prompt": "Oldest first",
-     "answer": "verandah school → slate → test machine → AI practice"
-    },
-    {
      "kind": "choose",
-     "prompt": "What can AI do when a question is too hard?",
-     "answer": "Give a hint or an easier question",
+     "prompt": "Where did the robot ship arrive in 2022?",
+     "answer": "Halifax, Canada",
      "wrong": [
-      "Do it for you",
-      "Stop the lesson"
+      "Tokyo, Japan",
+      "Mumbai, India"
      ]
     },
     {
      "kind": "choose",
-     "prompt": "Where does learning happen?",
-     "answer": "In your head",
+     "prompt": "How did the AI Captain avoid bumping into other boats?",
+     "answer": "Cameras, radar and the rules of the sea",
      "wrong": [
-      "In the tablet",
-      "In the chalk"
+      "A big spotlight",
+      "Only sailing at night"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "What was the ship's main job?",
+     "answer": "Studying the ocean",
+     "wrong": [
+      "Carrying containers",
+      "Taking tourists on cruises"
      ]
     }
-   ]
+   ],
+   "how": {
+    "senses": "Six cameras, radar and weather sensors watch the waves, the wind and nearby boats.",
+    "thinks": "It follows the rules of the sea to pick the safest path.",
+    "acts": "It steers, changes speed and runs science tests by itself.",
+    "like": "It's like a tireless robot dolphin that knows every rule of the sea and carries a tiny science lab on its back.",
+    "bigKids": "The AI Captain uses computer vision, software trained on over a million sea pictures, to spot ships and dangers. A rule system that knows the international rules for avoiding collisions then chooses the steering, right on the ship, even with no internet.",
+    "little": "A smart boat steers itself!",
+    "team": "Scientists on land plan the missions and study the ocean data, while the AI does the long steering across the waves."
+   }
   },
   {
    "number": 5,
    "book": 1,
-   "title": "Reading and writing for everyone",
-   "question": "Have you ever wondered how people who could not see read their books, long ago?",
-   "then": "Waiting for someone to read to you",
-   "now": "Your phone reads and describes the world",
-   "museumObject": "A Braille book",
+   "title": "Trains That Hear Elephants",
+   "question": "Have you ever wondered how a cable under the ground can hear an elephant and help a train slow down in time?",
+   "then": "Eyes in the dark",
+   "now": "Alerts in seconds",
+   "museumObject": "A brass railway hand lantern",
    "stages": [
     {
-     "title": "Someone reads to you",
-     "year": "Long ago",
-     "picture": "have:s5_0",
+     "title": "Trains in the Forest",
+     "year": "2016",
+     "picture": "A train winding through a misty green Indian forest at dusk, the driver leaning forward to look out",
      "mood": "think",
-     "line": "Long ago, if you could not see, someone had to read every page to you, out loud.",
-     "howHard": "Always need a helper",
-     "sound": "Quiet room",
-     "line2": "You had to wait until a helper was free. You could not read your own letters or stories by yourself.",
+     "line": "Ten years ago, train drivers in India's forests had to peer into darkness and fog to spot wild elephants.",
+     "howHard": "All night · drivers and forest guards",
+     "sound": "Chugga-chugga, toot!",
+     "line2": "Heavy trains need a long way to stop, so spotting an elephant at the last second was very hard.",
      "mood2": "sad",
      "art": [
-      "open_book",
-      "crying_face"
+      "crescent_moon",
+      "eyes"
      ]
     },
     {
-     "title": "Braille",
-     "year": "1824",
-     "picture": "have:s5_1",
+     "title": "Listening Cables",
+     "year": "2022",
+     "picture": "A cutaway of an elephant family walking near the tracks, soft ripples travelling through the soil to a thin cable underground",
      "mood": "wow",
-     "line": "Then a boy named Louis Braille invented raised dots you can read with your fingertips! He was only fifteen.",
-     "howHard": "Read alone · special books",
-     "sound": "Paper rustle",
-     "line2": "Now people could read by touch, all by themselves. But only a few books were printed in Braille.",
+     "line": "In 2022, railway engineers in Northeast India put special listening cables beside forest tracks for the first time.",
+     "howHard": "All night · listening cables",
+     "sound": "Thump-thump!",
+     "line2": "The thin glass cables could feel tiny shakes in the ground when heavy feet walked nearby.",
      "mood2": "think",
      "art": [
-      "raised_hand",
-      "books"
-     ]
-    },
-    {
-     "title": "Talking books",
-     "year": "1930s",
-     "picture": "have:s5_2",
-     "mood": "happy",
-     "line": "Then came talking books: whole stories recorded, so you could play them and listen.",
-     "howHard": "Only recorded books",
-     "sound": "Record crackle",
-     "line2": "But someone had to read every book aloud into a microphone first, so there were never enough.",
-     "mood2": "think",
-     "art": [
-      "microphone",
-      "optical_disk"
-     ]
-    },
-    {
-     "title": "Screen readers",
-     "year": "1990s",
-     "picture": "A computer reading text aloud with headphones",
-     "mood": "excited",
-     "line": "Then computers learned to read the screen out loud. Any web page or email could be heard!",
-     "howHard": "Only typed words",
-     "sound": "Robot-like voice beep",
-     "line2": "But the computer could not read a photo, a street sign, or the menu in a restaurant.",
-     "mood2": "think",
-     "art": [
-      "desktop_computer",
+      "elephant",
       "speaker_high_volume"
      ]
     },
     {
-     "title": "Now, with AI",
-     "year": "Today",
-     "picture": "A phone camera pointed at a street sign",
+     "title": "Knowing an Elephant's Step",
+     "year": "2023",
+     "picture": "A smiling train driver in a bright cab looking at an alert screen and gently slowing the train",
      "mood": "excited",
-     "line": "Today, point your phone's camera at anything, and AI tells you what it sees: a sign, a menu, even your friend's smile!",
-     "howHard": "Instant · anywhere",
-     "sound": "Sparkle chime",
-     "line2": "AI reads printed pages aloud and describes pictures, so everyone can read and explore on their own.",
+     "line": "The AI knows the special shaking pattern of elephant footsteps and can tell it apart from other sounds.",
+     "howHard": "Seconds · the AI, then the driver",
+     "sound": "Beep, alert!",
+     "line2": "When elephants come near the rails, it sends an alert to the train driver, the station master and the control room.",
+     "mood2": "happy",
+     "art": [
+      "bell",
+      "locomotive"
+     ]
+    },
+    {
+     "title": "Guarding More Track",
+     "year": "2025",
+     "picture": "A herd of elephants, with a baby, crossing a quiet track safely while a train waits far down the line",
+     "mood": "happy",
+     "line": "By 2025, the listening cables were guarding 141 kilometres of forest track in Northeast India.",
+     "howHard": "Day and night · one control room",
+     "sound": "Trumpet-toot!",
+     "line2": "Railways approved over 1,100 kilometres more, so many more elephant paths could be protected.",
+     "mood2": "wow",
+     "art": [
+      "elephant",
+      "shield"
+     ]
+    },
+    {
+     "title": "All Across India",
+     "year": "Today",
+     "picture": "A sunny Indian forest, a train gliding along the tracks while elephants munch leaves by a river",
+     "mood": "excited",
+     "line": "Today, listening cables are approved for forest tracks in many parts of India, even in the south.",
+     "howHard": "Seconds · AI, drivers and forest teams",
+     "sound": "Choo-choo, hooray!",
+     "line2": "Trains and elephants can share the forest more safely than ever before.",
      "mood2": "love",
      "art": [
-      "camera",
-      "robot"
+      "elephant",
+      "high_speed_train"
      ]
     }
    ],
    "benefits": [
     {
+     "name": "Automatic",
+     "text": "The cables listen day and night, in any weather."
+    },
+    {
      "name": "Easier",
-     "text": "Point the phone at a sign, and AI reads it aloud."
+     "text": "Guards don't have to watch every dark track with a torch."
     },
     {
      "name": "Smarter",
-     "text": "AI can describe a photo: “Two children playing football.”"
-    },
-    {
-     "name": "Automatic",
-     "text": "Captions appear on videos by themselves."
+     "text": "It knows elephant footsteps from other shakes."
     },
     {
      "name": "Faster",
-     "text": "No waiting for a helper: read anything, anytime."
+     "text": "The alert reaches the driver in seconds, so the train can slow down early."
     }
    ],
-   "lastLine": "From waiting for a helper to AI eyes in your pocket. AI has grown to help everyone read the world!",
+   "lastLine": "From watching in the dark to cables that hear elephants. Wow, look how much AI has grown!",
    "facts": [
     {
-     "text": "Louis Braille published his raised-dot system in 1829, after starting work on it as a teenager in 1824.",
-     "source": "Royal National Institute of Blind People"
+     "text": "Listening cables guard 141 kilometres of forest track, and over 1,100 kilometres more have been approved.",
+     "source": "Ministry of Railways (PIB), March 2025"
     },
     {
-     "text": "Talking books for blind readers began in the 1930s on long-playing records.",
-     "source": "American Foundation for the Blind"
+     "text": "The system keeps the special footstep pattern of elephants, so it can recognise them.",
+     "source": "Ministry of Railways (PIB)"
+    },
+    {
+     "text": "In 2026, listening cables were approved for railway lines in many parts of India, including the south.",
+     "source": "Ministry of Railways (PIB), February 2026"
     }
    ],
    "quiz": [
     {
      "kind": "choose",
-     "prompt": "How old was Louis Braille when he invented his dots?",
-     "answer": "15",
+     "prompt": "How does the system know an elephant is near the tracks?",
+     "answer": "Buried cables feel its footsteps",
      "wrong": [
-      "5",
-      "40"
+      "Elephants wear glowing collars",
+      "Drones follow every train"
      ]
-    },
-    {
-     "kind": "order",
-     "prompt": "Oldest first",
-     "answer": "Braille → talking book → screen reader → AI camera"
     },
     {
      "kind": "choose",
-     "prompt": "What can AI do through a phone camera?",
-     "answer": "Say what it sees",
+     "prompt": "Who gets the alert?",
+     "answer": "The driver, the station master and the control room",
      "wrong": [
-      "Make it rain",
-      "Paint a picture"
+      "Only the passengers",
+      "Airport pilots"
+     ]
+    },
+    {
+     "kind": "choose",
+     "prompt": "Why does it work even in fog or heavy rain?",
+     "answer": "It feels the ground shaking instead of using eyes",
+     "wrong": [
+      "It melts the fog",
+      "Elephants only walk on sunny days"
      ]
     }
-   ]
+   ],
+   "how": {
+    "senses": "Buried glass cables feel tiny shakes in the ground near the tracks.",
+    "thinks": "It compares the shaking with the stored pattern of elephant footsteps.",
+    "acts": "It sends an instant alert to the driver, the station master and the control room.",
+    "like": "It's like putting your ear on a table and knowing straight away whether a cat or an elephant is walking across it.",
+    "bigKids": "The system uses Distributed Acoustic Sensing. Laser light inside a buried optical fibre changes when the ground shakes, and AI matches those shakes to the stored footstep signature of elephants.",
+    "little": "Magic cables hear elephant feet!",
+    "team": "The AI listens to the ground in the dark, and drivers and station masters use its alerts to slow down and keep elephants safe."
+   }
   },
   {
    "number": 6,

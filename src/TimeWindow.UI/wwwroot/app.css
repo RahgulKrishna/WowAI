@@ -876,3 +876,23 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .me-books .locked b { color: var(--soft); }
 .me-foot { text-align: center; color: var(--faint); font-size: 12px; font-weight: 700; padding: 22px 0 8px; flex: none; }
 .mini .m-ic, .stats .m-ic { color: #B4577A; }
+
+/* "How does the AI work?" (the AI-first stories): three steps, an everyday comparison, and what people still do */
+.how-head { display: flex; align-items: center; gap: 12px; margin: 14px 18px 4px; }
+.how-head .cap { color: var(--vD); }
+.how-head h2 { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.how-steps { list-style: none; margin: 10px 16px 0; padding: 0; display: grid; gap: 10px; }
+.how-steps li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); box-shadow: var(--sh1); border-radius: 20px; padding: 14px; }
+.how-steps i { flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--vL); color: var(--vD); }
+.how-steps b { display: block; font-size: 15px; }
+.how-steps span { display: block; font-size: 14px; line-height: 1.4; color: var(--soft); margin-top: 2px; }
+.how-like { margin: 12px 16px 0; padding: 14px 16px; border-radius: 20px; background: #FADCE6; color: #8E3F5E; font-weight: 700; font-size: 15px; line-height: 1.4; display: flex; gap: 10px; align-items: flex-start; }
+.how-like .ic { flex: none; margin-top: 1px; }
+.how-deep { margin: 10px 16px 0; padding: 14px 16px; border-radius: 20px; background: var(--surface); box-shadow: var(--sh1); font-size: 14px; line-height: 1.45; }
+.how-deep .cap { color: var(--vD); margin-bottom: 4px; }
+.how-team { margin: 12px 20px 0; display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.4; color: var(--soft); }
+.how-team .ic { flex: none; margin-top: 1px; color: var(--vD); }
+.how-little { display: flex; justify-content: center; gap: 14px; margin: 30px 16px 0; }
+.how-little > div { display: grid; justify-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--ink); }
+.how-little i { width: 76px; height: 76px; border-radius: 24px; display: grid; place-items: center; background: var(--vL); color: var(--vD); }
+.how-cap { text-align: center; font-size: 23px; font-weight: 800; margin: 26px 24px 0; line-height: 1.25; }

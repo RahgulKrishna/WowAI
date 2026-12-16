@@ -10,7 +10,7 @@ public static class Theme
     // the light look: each book has a soft pastel, a deeper ink for its text and a 3D picture (wwwroot/art, Fluent Emoji, MIT)
     private static readonly (string Tint, string Deep, string Art)[] Books =
     [
-        ("#FBE3EA", "#B4577A", "books"), ("#FDE6DE", "#B85C48", "rocket"), ("#E3F2EA", "#3F8A6C", "house"),
+        ("#FBE3EA", "#B4577A", "car"), ("#FDE6DE", "#B85C48", "rocket"), ("#E3F2EA", "#3F8A6C", "house"),
         ("#F6E0EE", "#9A4F7E", "palette"), ("#F7ECE6", "#8A6457", "microscope"),
     ];
 

@@ -112,7 +112,46 @@
             </div>
             <div class="foot">
                 <button class="btn bglass" style="width:56px" @onclick="SayAgain" aria-label="Hear it again"><Icon Name="spk" Size="22" /></button>
-                <button class="btn @(ai ? "bv" : "by") grow" @onclick="Next">@(lastBeat ? (ai ? "See how far we came" : "Travel on") : "Next") <Icon Name="arrow" Size="20" /></button>
+                <button class="btn @(ai ? "bv" : "by") grow" @onclick="Next">@(lastBeat ? (ai ? (_plan[_i + 1].Kind == StepKind.How ? "How does it work?" : "See how far we came") : "Travel on") : "Next") <Icon Name="arrow" Size="20" /></button>
+            </div>
+        </div>
+        break;
+
+    case StepKind.How:
+        @* The AI-first stories: how the AI does it, in three steps and an everyday comparison. *@
+        var how = _story.How!;
+        <div class="screen player how">
+            @Bar()
+            <div class="how-head">
+                <Sunny @ref="_sunny" Size="58" Mood="wow" />
+                <div><div class="cap">The clever part</div><h2>How does the AI work?</h2></div>
+            </div>
+            @if (little)
+            {
+                <div class="how-little">
+                    <div><i><Icon Name="mag" Size="30" /></i>Sees</div>
+                    <div><i><Icon Name="bulb" Size="30" /></i>Thinks</div>
+                    <div><i><Icon Name="bolt" Size="30" /></i>Helps</div>
+                </div>
+                <p class="how-cap">@how.Little</p>
+            }
+            else
+            {
+                <ol class="how-steps">
+                    <li><i><Icon Name="mag" Size="20" /></i><div><b>It senses</b><span>@how.Senses</span></div></li>
+                    <li><i><Icon Name="bulb" Size="20" /></i><div><b>It thinks</b><span>@how.Thinks</span></div></li>
+                    <li><i><Icon Name="bolt" Size="20" /></i><div><b>It acts</b><span>@how.Acts</span></div></li>
+                </ol>
+                <div class="how-like"><Icon Name="spark" Size="18" /><span>@how.Like</span></div>
+                @if (age == AgeMode.Innovator)
+                {
+                    <div class="how-deep"><div class="cap">For big kids</div>@how.BigKids</div>
+                }
+                <div class="how-team"><Icon Name="people" Size="16" /><span>@how.Team</span></div>
+            }
+            <div class="foot">
+                <button class="btn bglass" style="width:56px" @onclick="SayAgain" aria-label="Hear it again"><Icon Name="spk" Size="22" /></button>
+                <button class="btn bv grow" @onclick="Next">See how far we came <Icon Name="arrow" Size="20" /></button>
             </div>
         </div>
         break;
@@ -376,6 +415,7 @@
     {
         { Kind: StepKind.Start } => _story!.Question,
         { Kind: StepKind.Stage, Index: var s } => _beat == 1 && _story!.Stages[s].Line2 is { } two ? two : _story!.Stages[s].Line,
+        { Kind: StepKind.How } => _story!.How?.Said(State.Progress.Age == AgeMode.Little),
         { Kind: StepKind.ThenNow } => $"Then: {_story!.Then}. Now: {_story.Now}. {_story.LastLine}",
         { Kind: StepKind.Question } => _question?.Prompt,
         { Kind: StepKind.Complete } => $"Story complete! A new object for your museum: {_story!.MuseumObject}.",
@@ -453,6 +493,7 @@
         }
 
         Enter();
+        if (to.Kind == StepKind.How) Sfx("shimmer");
         if (to.Kind == StepKind.Complete) Sfx("chime");
         if (to.Kind == StepKind.Complete)
             await Finish();
@@ -604,7 +645,7 @@
                 @for (var k = 1; k <= steps; k++)
                 {
                     var kind = _plan[k];
-                    var colour = kind.Kind == StepKind.Stage && StoryPlan.IsAiStage(_story!, kind.Index) ? "var(--v)"
+                    var colour = (kind.Kind == StepKind.Stage && StoryPlan.IsAiStage(_story!, kind.Index)) || kind.Kind == StepKind.How ? "var(--v)"
                         : kind.Kind == StepKind.Question ? "var(--g)" : Theme.BookColour(_story!.Book);
                     <span style="@(k <= _i ? $"background:{colour}" : null)"></span>
                 }

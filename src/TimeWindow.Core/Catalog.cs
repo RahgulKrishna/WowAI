@@ -22,7 +22,7 @@ public sealed record Story(
     int Number, int Book, string Title, string Question, string Then, string Now, string MuseumObject,
     IReadOnlyList<Stage> Stages, IReadOnlyList<Benefit> Benefits, string LastLine,
     IReadOnlyList<Fact> Facts, IReadOnlyList<QuizItem> Quiz, string? Mission = null, string? Goal = null,
-    string? ComicCover = null)
+    string? ComicCover = null, HowItWorks? How = null)
 {
     /// <summary>The story's cover: its comic cover if it has one, otherwise the first stage photo.</summary>
     public string? Cover => ComicCover is { } c ? $"img/{c}.jpg" : Stages.Select(s => s.Photo).FirstOrDefault(p => p is not null);
@@ -60,6 +60,19 @@ public sealed record StageChoice(string Prompt, IReadOnlyList<string> Options);
 /// <summary>How Sunny says hello at the start of a story: Text shows the child's name ("{Name}"); Say is what the
 /// recorded voice says (no name, so it can be recorded once). First is for a child's very first story.</summary>
 public sealed record Greeting(string Text, string Say, bool First = false);
+
+/// <summary>How the story's AI works, shown after the stages: three steps (it senses, it thinks, it acts) and an
+/// everyday comparison. The AI-first stories (2016 to today) have it.</summary>
+/// <param name="Like">"It's like …": an everyday comparison.</param>
+/// <param name="BigKids">Two sentences with the real technical words, for Innovators (10–13).</param>
+/// <param name="Little">A caption of six words or fewer, for Little explorers (3–5).</param>
+/// <param name="Team">What people still do alongside the AI.</param>
+public sealed record HowItWorks(string Senses, string Thinks, string Acts, string Like, string BigKids, string Little, string Team)
+{
+    /// <summary>What Sunny says on the "How does the AI work?" screen (scripts/voice/record.py records the same).</summary>
+    public string Said(bool little) =>
+        little ? $"How does the AI work? {Little}" : $"How does the AI work? {Senses} {Thinks} {Acts} {Like}";
+}
 
 public sealed record Benefit(string Name, string Text);
 

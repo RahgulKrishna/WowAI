@@ -44,6 +44,10 @@ def lines() -> list[str]:
             out.append(st["line"])
             if st.get("line2"):
                 out.append(st["line2"])
+        # "How does the AI work?" (the AI-first stories): the same text as HowItWorks.Said in Catalog.cs
+        if how := s.get("how"):
+            out.append(f"How does the AI work? {how['little']}")
+            out.append(f"How does the AI work? {how['senses']} {how['thinks']} {how['acts']} {how['like']}")
         out.append(f"Then: {s['then']}. Now: {s['now']}. {s['lastLine']}")
         for q in s["quiz"]:
             if q["kind"] == "sort":

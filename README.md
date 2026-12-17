@@ -1,5 +1,7 @@
 # Time Window: project handoff (as of 2026-12-08)
 
+> **Newest handoff (2026-12-17): read [`handoff/START-HERE.md`](handoff/START-HERE.md) first.** It holds the current status, the owner's rules, the content and picture process, and what to do next. Where this README disagrees with it, START-HERE wins. This README stays for the older history.
+
 ## 0. Note to the next Claude (read this first)
 
 This project was started with Claude in a different Claude account (Claude desktop app, Code tab) on 2026-12-07 and 2026-12-08. The owner has now moved to a new account and connected this folder to you. You have no memory of that earlier work: this folder IS the memory. Everything from that session is here:
